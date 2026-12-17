@@ -323,7 +323,6 @@
     .skip { justify-self: end; }
     .race-winner { position: absolute; z-index: 2; top: calc(var(--top) + 196px); left: 0; width: 100%; font-weight: 700; }
     .race-event { position: absolute; z-index: 1; inset: 0; pointer-events: none; display: grid; place-items: center; }
-    .race-expiry { border: 3px solid #ffa5a0; padding: 3px 13px; color: #ffa5a0; background: rgba(34,22,30,.77); font-weight: 700; rotate: -13deg; animation: imprint 160ms var(--ease) both; }
     .battery { position: relative; width: 54px; height: 29px; border: 3px solid var(--cream); border-radius: 4px; background: rgba(34,22,30,.56); animation: battery-blink 800ms steps(1) both; }
     .battery::after { content: ""; position: absolute; top: 5px; left: 100%; width: 7px; height: 12px; background: var(--cream); }
     @keyframes battery-blink { 25%, 75%, 100% { opacity: 0; } 0%, 50% { opacity: 1; } }
@@ -1319,7 +1318,7 @@
     }
 
 
-    const silentHold = { 1: 400, 2: 300, 6: 300, 14: 600, 23: 600, 26: 500 };
+    const silentHold = { 1: 400, 2: 300, 6: 300, 14: 600, 19: 2700, 23: 600, 26: 500 };
     const eventAt = { break: .19, tangle: .17, expiry: .22, exit: .64, battery: .13, photo: .64 };
     const media = document.querySelector(".race-media");
     const poster = media.querySelector("img");
@@ -1493,7 +1492,6 @@
           if (event === "break") playEffect("snap");
           break;
         case "expiry":
-          run.overlay.innerHTML = '<strong class="race-expiry large">期限切れ</strong>';
           playEffect("stamp");
           vibrate(13);
           break;
