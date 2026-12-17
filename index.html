@@ -260,7 +260,7 @@
     .race-live, .race-live body { overflow: hidden; }
     .race { height: 100svh; position: relative; overflow: hidden; transition: opacity 600ms var(--ease); isolation: isolate; }
     .race.settled, .race-media.settled { opacity: 0; }
-    .race-live .nav { top: calc(var(--top) + 88px); padding-top: 0; }
+    .race-live .nav { top: calc(var(--top) + 62px); padding-top: 0; }
     .skip-spacer { height: 44px; }
     .race #screen-title { font-weight: 700; font-size: 16px; line-height: 1.4; white-space: nowrap; }
     .race-hud { position: relative; z-index: 2; padding: calc(var(--top) + 18px) max(var(--right), 13px) 0 max(var(--left), 13px); }
@@ -272,11 +272,16 @@
     @keyframes live-dot { from { opacity: .4; } }
     .distance { font-size: 16px; text-align: right; white-space: nowrap; }
     .distance strong { font: italic 500 20px/1 var(--latin); }
-    .rank-bibs { position: relative; width: 190px; height: 24px; margin: 1px 0 0 auto; }
-    .rank-bibs .bib { position: absolute; left: 0; top: 0; transition: transform 250ms var(--ease); }
-    .rank-bibs .chosen { background: var(--gold); box-shadow: var(--glow); }
-    .rank-bibs .retired { opacity: .45; }
-    .race-notices { display: grid; justify-items: end; gap: 3px; margin-top: 52px; }
+    .rank-tower.faded { opacity: 0; }
+    .rank-tower { transition: opacity 300ms linear; position: absolute; left: max(var(--left), 7px); top: calc(var(--top) + 64px); display: flex; gap: 4px; padding: 4px 5px 4px 6px; border-radius: 10px; background: rgba(34,22,30,.56); }
+    .rank-places { display: grid; grid-auto-rows: 29px; align-items: center; justify-items: center; width: 10px; font: italic 500 13px/1 var(--latin); }
+    .rank-bibs { position: relative; width: 52px; height: 232px; }
+    .rank-row { position: absolute; left: 0; top: 0; height: 29px; display: flex; align-items: center; gap: 4px; transition: transform 380ms var(--ease), opacity 250ms linear; }
+    .rank-row img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
+    .rank-row.chosen .bib { background: var(--gold); box-shadow: var(--glow); }
+    .rank-row.chosen img { border-color: var(--cream); box-shadow: var(--glow); }
+    .rank-row.retired { opacity: .4; }
+    .race-notices { display: grid; justify-items: end; gap: 3px; margin-top: 34px; }
     .withdrawn, .race-results { padding: 2px 7px; font-size: 13px; }
     .withdrawn { color: #8c141c; background: var(--cream); border-radius: 5px; text-shadow: none; }
     .review { position: absolute; left: 50%; top: calc(var(--top) + 110px); translate: -50% 0; font-size: 13px; white-space: nowrap; }
@@ -576,7 +581,10 @@
             </div>
             <p class="distance">残り <strong>1200m</strong></p>
           </div>
-          <div class="rank-bibs" role="img">${CONFIG.horses.map(entry => bib(entry, entry === horse ? "chosen" : "")).join("")}</div>
+          <div class="rank-tower">
+            <div class="rank-places" aria-hidden="true">${CONFIG.horses.map((entry, index) => `<i>${index + 1}</i>`).join("")}</div>
+            <div class="rank-bibs" role="img">${CONFIG.horses.map(entry => `<span class="rank-row${entry === horse ? " chosen" : ""}"><img src="img/h${entry.no}.webp" width="360" height="360" decoding="async" alt="">${bib(entry)}</span>`).join("")}</div>
+          </div>
           <div class="race-notices">
             <p class="withdrawn" hidden></p>
             <p class="glass race-results" hidden>1 着 8　2 着 7　3 着 5</p>
@@ -1401,7 +1409,7 @@
       run.rank.setAttribute("aria-label", `現在の順位 ${numbers.join("、")}`);
       numbers.forEach((value, index) => {
         const badge = run.rank.children[value - 1];
-        badge.style.transform = `translateX(${index * 24}px)`;
+        badge.style.transform = `translateY(${index * 29}px)`;
         badge.classList.toggle("retired", (value === 4 && run.withdrawals >= 1) || (value === 6 && run.withdrawals >= 2));
       });
       const remaining = Math.max(0, Math.round((CONFIG.race.distance - Math.max(...positions)) / 100) * 100);
@@ -1469,6 +1477,7 @@
       run.review.classList.remove("decided");
       run.withdrawn.hidden = true;
       run.winner.hidden = run.beat.number !== 27;
+      run.rank.parentElement.classList.toggle("faded", run.beat.number === 27);
       const phrases = run.beat.text.split("|").map(emoji);
       run.caption.innerHTML = `<p>${phrases.join("<br>")}</p>`;
       const paragraph = run.caption.firstElementChild;
