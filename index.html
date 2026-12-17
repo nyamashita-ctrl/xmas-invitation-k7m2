@@ -92,13 +92,41 @@
     a, button { color: inherit; font: inherit; text-shadow: inherit; -webkit-tap-highlight-color: transparent; }
     button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-    #screen-title:focus { outline: none; }
+    #screen-title:focus, #gate-title:focus { outline: none; }
     .fine { font-size: 13px; color: var(--muted); }
     .latin { font: italic 500 20px/1.4 var(--latin); letter-spacing: .09em; }
     .ph { display: inline-block; max-width: 100%; }
     .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
     .ribbon { display: block; width: min(55%, 235px); height: 25px; margin: 5px auto; color: var(--gold); }
     .glass { background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(10px); border-radius: 14px; }
+
+    .gate {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center;
+      background: rgba(24,15,27,.46); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: opacity 600ms var(--ease);
+    }
+    .gate.open { opacity: 0; pointer-events: none; }
+    .gate-inner {
+      --key: clamp(52px, 10svh, 68px);
+      width: min(100%, var(--width)); display: grid; justify-items: center;
+      padding: calc(var(--top) + 16px) var(--gutter) calc(var(--bottom) + 16px);
+    }
+    .gate-lock { width: 40px; height: 48px; color: var(--gold); overflow: visible; filter: drop-shadow(0 0 9px rgba(233,201,141,.35)); }
+    .gate-lock .shackle { transform-box: view-box; transform-origin: 34px 23px; transition: transform 350ms var(--ease); }
+    .gate.solved .shackle { transform: translateY(-4px) rotate(32deg); }
+    .gate .headline { margin-top: 8px; }
+    .gate-dots { display: flex; gap: 16px; margin-top: 14px; }
+    .gate-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--gold); transition: background 120ms linear; }
+    .gate-dots i.on { background: var(--gold); box-shadow: var(--glow); }
+    .gate-note { min-height: 1.8em; margin-top: 6px; }
+    .gate-keys { display: grid; grid-template-columns: repeat(3, var(--key)); gap: 10px 24px; margin-top: 4px; }
+    .gate-keys button {
+      width: var(--key); height: var(--key); border-radius: 50%; background: var(--glass); border: 1px solid var(--edge);
+      font: italic 500 30px/1 var(--latin); transition: transform 100ms var(--ease), filter 100ms var(--ease);
+    }
+    .gate-keys button:active { transform: scale(.94); filter: brightness(1.5); }
+    .gate-keys .gate-delete { grid-column: 3; background: none; border-color: transparent; font: 500 13px/1 var(--serif); }
+    .gate-keys [data-key="0"] { grid-column: 2; }
 
     .scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
     .scene-inner { position: absolute; inset: 0; max-width: var(--width); margin-inline: auto; overflow: hidden; }
@@ -347,6 +375,30 @@
   </div>
   <div class="foil" aria-hidden="true"></div>
   <div class="errors" hidden><div class="error-stack"></div></div>
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <div class="gate-inner">
+      <svg class="gate-lock" viewBox="0 0 48 58" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="shackle" d="M14 26V16a10 10 0 0 1 20 0v10"/>
+        <rect x="6" y="26" width="36" height="28" rx="6"/>
+        <path d="M24 37v7"/>
+      </svg>
+      <p class="headline" id="gate-title" tabindex="-1"></p>
+      <svg class="ribbon" viewBox="0 0 240 32" aria-hidden="true" focusable="false">
+        <path d="M2 4C31 24 66 8 92 15m56 0c26-7 61 9 90-11M117 14C98-3 97 2 98 14c.5 9 12 6 19 1m6-1c19-17 20-12 19 0-.5 9-12 6-19 1m-6 2-15 13 3-7m18-6 15 13-3-7"
+          fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="15" rx="2.5" ry="3.3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      </svg>
+      <p>ふたりの記念日を、<span class="ph">数字 4 けたで。</span></p>
+      <div class="gate-dots" role="img" aria-label="入力 0 けた"><i></i><i></i><i></i><i></i></div>
+      <p class="fine gate-note" role="status"></p>
+      <div class="gate-keys">
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" data-key="0">0</button><button type="button" class="gate-delete" data-key="delete">けす</button>
+      </div>
+    </div>
+  </div>
   <script>
 
     const app = document.getElementById("app");
@@ -398,6 +450,18 @@
         }
       } catch {}
       return newSession();
+    }
+
+    const gate = document.querySelector(".gate");
+    const gateKey = "akichan-cup-gate";
+    const gateDigest = "2e5ed72b3fb2873db37208e0e498044ec287492b1e5dbb5b239f13d25b6e6109";
+
+    function gatePassed() {
+      try { return sessionStorage.getItem(gateKey) === "1"; } catch { return false; }
+    }
+
+    if (!gatePassed()) {
+      try { sessionStorage.removeItem(storageKey); } catch {}
     }
 
     let session = loadSession();
@@ -2480,8 +2544,80 @@
     window.addEventListener("pageshow", event => {
       if (event.persisted && !document.hidden) resumePlayback();
     });
+    function startGate() {
+      const frame = document.getElementById("frame");
+      const dots = gate.querySelector(".gate-dots");
+      const note = gate.querySelector(".gate-note");
+      const misses = ["ちがうよ🥺", "それ、誰との記念日？🥺", "付き合った日を、月と日の 4 けたで"];
+      let code = "";
+      let missed = 0;
+      let checking = false;
+
+      function paint() {
+        [...dots.children].forEach((dot, index) => dot.classList.toggle("on", index < code.length));
+        dots.setAttribute("aria-label", `入力 ${code.length} けた`);
+      }
+
+      async function matches(text) {
+        try {
+          const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`akichan-cup:${text}`));
+          return Array.from(new Uint8Array(bytes), part => part.toString(16).padStart(2, "0")).join("") === gateDigest;
+        } catch {
+          return false;
+        }
+      }
+
+      async function press(key) {
+        if (checking) return;
+        if (key === "delete") code = code.slice(0, -1);
+        else if (code.length < 4) code += key;
+        paint();
+        if (code.length < 4) return;
+        checking = true;
+        if (await matches(code)) {
+          try { sessionStorage.setItem(gateKey, "1"); } catch {}
+          gate.classList.add("solved");
+          note.innerHTML = emoji("正解🥰");
+          vibrate(13);
+          setTimeout(() => {
+            gate.classList.add("open");
+            frame.inert = false;
+            document.removeEventListener("keydown", type);
+            document.getElementById("screen-title")?.focus({ preventScroll: true });
+            setTimeout(() => { gate.hidden = true; }, 650);
+          }, reducedMotion.matches ? 300 : 800);
+          return;
+        }
+        note.innerHTML = emoji(misses[Math.min(missed, misses.length - 1)]);
+        missed += 1;
+        vibrate(27);
+        if (!reducedMotion.matches) shake(dots, 300);
+        setTimeout(() => {
+          code = "";
+          paint();
+          checking = false;
+        }, 450);
+      }
+
+      function type(event) {
+        if (/^[0-9]$/.test(event.key)) press(event.key);
+        else if (event.key === "Backspace") press("delete");
+      }
+
+      gate.querySelector("#gate-title").textContent = `${CONFIG.name}専用です`;
+      gate.hidden = false;
+      frame.inert = true;
+      gate.addEventListener("click", event => {
+        const key = event.target.closest("[data-key]");
+        if (key) press(key.dataset.key);
+      });
+      document.addEventListener("keydown", type);
+      gate.querySelector("#gate-title").focus({ preventScroll: true });
+    }
+
     loadAudioManifest();
     restore();
+    if (!gatePassed()) startGate();
     if (CONFIG.notifyUrl) session.jobs.forEach(deliver);
 
   </script>
