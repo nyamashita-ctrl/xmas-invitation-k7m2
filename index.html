@@ -1987,33 +1987,28 @@
     });
 
     function tease(button) {
-      const first = !session.stats.kirai;
+      if (session.stats.kirai) {
+        if (performance.now() >= acceptAfter) answerFirst("きらいじゃない", "つまり、好きってことね🥰", 1700);
+        return;
+      }
       trick(button, async signal => {
-        countTrick(first ? "打ち間違いかな？" : "聞こえなかった🥺");
-        if (first) {
-          const label = button.firstElementChild;
-          const previous = label.textContent;
-          const next = "きらいじゃない";
-          if (!reducedMotion.matches) {
-            button.classList.add("typing");
-            for (let index = previous.length - 1; index >= 0; index -= 1) {
-              if (!await wait(250 / previous.length, signal)) return;
-              label.textContent = previous.slice(0, index);
-            }
-            for (let index = 1; index <= next.length; index += 1) {
-              if (!await wait(450 / next.length, signal)) return;
-              label.textContent = next.slice(0, index);
-            }
-            button.classList.remove("typing");
+        countTrick("打ち間違いかな？直しといたよ");
+        const label = button.firstElementChild;
+        const previous = label.textContent;
+        const next = "きらいじゃない";
+        if (!reducedMotion.matches) {
+          button.classList.add("typing");
+          for (let index = previous.length - 1; index >= 0; index -= 1) {
+            if (!await wait(250 / previous.length, signal)) return;
+            label.textContent = previous.slice(0, index);
           }
-          label.textContent = next;
-          return;
+          for (let index = 1; index <= next.length; index += 1) {
+            if (!await wait(450 / next.length, signal)) return;
+            label.textContent = next.slice(0, index);
+          }
+          button.classList.remove("typing");
         }
-        await errorWindows("「きらい」は品切れです。", "OK", 1, signal);
-        if (signal.aborted) return;
-        button.style.pointerEvents = "none";
-        motion(button, [{ transform: "scale(1)" }, { transform: "scale(0)", opacity: 0 }], 200, { fill: "forwards" });
-        if (reducedMotion.matches || await wait(200, signal)) button.remove();
+        label.textContent = next;
       });
     }
 
@@ -2201,29 +2196,12 @@
 
     function santaNo(button) {
       const next = session.stats.santaNo + 1;
-      const notes = ["ほんとに？🥺", "もう一回考えて", "トナカイは俺がやるから", ""];
       trick(button, async signal => {
         const label = button.firstElementChild;
         const choice = button.parentElement;
-        countTrick(notes[next - 1]);
         switch (next) {
           case 1: {
-            if (reducedMotion.matches) label.textContent = "はい";
-            else {
-              label.className = "slot-window";
-              label.innerHTML = '<span class="slot-strip" aria-hidden="true"><span>いいえ</span><span>はい</span><span>もちろん</span><span>いいえ</span><span>はい</span><span>もちろん</span><span>いいえ</span><span>はい</span></span>';
-              button.setAttribute("aria-label", "いいえ");
-              motion(label.firstElementChild, [{ transform: "none" }, { transform: "translateY(-196px)" }],
-                1100, { fill: "forwards" });
-              if (!await wait(1100, signal)) return;
-            }
-            if (!await wait(1200, signal)) return;
-            label.className = "";
-            label.textContent = "いいえ";
-            button.removeAttribute("aria-label");
-            break;
-          }
-          case 2: {
+            countTrick("「いいえ」、凍っちゃった");
             const ice = document.createElement("span");
             ice.className = "ice";
             ice.setAttribute("aria-hidden", "true");
@@ -2238,7 +2216,8 @@
             app.querySelectorAll(".actions button").forEach(option => { option.inert = false; });
             break;
           }
-          case 3: {
+          case 2: {
+            countTrick("あ、トナカイ");
             choice.insertAdjacentHTML("beforeend", '<img class="reindeer-carry" src="img/h4.webp" width="360" height="360" decoding="async" alt="">');
             const deer = choice.lastElementChild;
             const right = app.firstElementChild.clientWidth;
@@ -2253,15 +2232,31 @@
               if (!await wait(1600, signal)) return;
             }
             deer.remove();
-            if (!await wait(1000, signal)) return;
+            react("「いいえ」、持ってかれちゃった");
+            if (!await wait(1300, signal)) return;
             button.getAnimations().forEach(animation => animation.cancel());
             button.style.visibility = "";
+            motion(button, [{ opacity: 0 }, { opacity: 1 }], 250);
+            react("……返してくれた");
             break;
           }
-          case 4:
-            app.querySelector(".question-footer .actions").innerHTML =
-              action("はい", "yes") + action("もちろん", "yes") + action("よろこんで", "yes");
+          default: {
+            countTrick("では、抽選で決めます");
+            if (!reducedMotion.matches) {
+              label.className = "slot-window";
+              label.innerHTML = '<span class="slot-strip" aria-hidden="true"><span>いいえ</span><span>はい</span><span>もちろん</span><span>よろこんで</span><span>いいえ</span><span>はい</span><span>もちろん</span><span>はい</span></span>';
+              button.setAttribute("aria-label", "抽選中");
+              motion(label.firstElementChild, [{ transform: "none" }, { transform: "translateY(-196px)" }],
+                1500, { fill: "forwards", easing: "cubic-bezier(.12,.7,.2,1)" });
+              if (!await wait(1700, signal)) return;
+            }
+            label.className = "";
+            label.textContent = "はい";
+            button.removeAttribute("aria-label");
+            button.dataset.action = "yes";
+            react("抽選の結果、「はい」に決まりました🎅");
             break;
+          }
         }
       });
     }
@@ -2281,12 +2276,12 @@
       transitionTimer = setTimeout(() => go("q1"), reducedMotion.matches ? 0 : 320);
     }
 
-    function answerFirst(choice, reaction) {
+    function answerFirst(choice, reaction, pause = 1000) {
       busy = true;
       session.q1 = choice;
       save();
       react(reaction);
-      transitionTimer = setTimeout(() => go("q2"), 1000);
+      transitionTimer = setTimeout(() => go("q2"), pause);
     }
 
     function trust() {
