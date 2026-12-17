@@ -57,1066 +57,302 @@
       message: "いつも不安にさせちゃって\nほんとにごめんね🥺\n\nあきちゃんのこと\n本当に本当に大好きだよ\n忙しくて連絡や電話が\n遅くなっちゃう日も\nあきちゃんへの気持ちは\n変わらないからね\n\n軽井沢の2日間\nずっと一緒にいられて\n俺はほんとにすごく幸せだった！\n\n不安にさせないように\nこれからも「好き」は\nちゃんと伝えていくね❤️"
     };
   </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
-      --bg: #241117;
-      --paper: #f5ecdd;
-      --ink: #352128;
-      --muted: #6e514c;
-      --gold: #e2c490;
-      --bronze: #876142;
-      --line: #bd9e79;
-      --red: #562332;
-      --serif: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "Apple Color Emoji", serif;
-      --display: "Cormorant Garamond", Georgia, serif;
-      --ease: cubic-bezier(.2,.7,.25,1);
+      --cream: #f7eedc;
+      --muted: rgba(247,238,220,.78);
+      --gold: #e9c98d;
+      --edge: rgba(233,201,141,.55);
+      --glow: 0 0 18px rgba(233,201,141,.35);
+      --red: linear-gradient(#b8242c, #8c141c);
+      --glass: rgba(34,22,30,.52);
+      --ease: cubic-bezier(.22,.61,.36,1);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --latin: "Cormorant Garamond", Georgia, serif;
+      --shade: 0 1px 12px rgba(20,10,20,.55);
+      --width: 430px;
+      --gutter: 24px;
+      --top: env(safe-area-inset-top, 0px);
+      --bottom: env(safe-area-inset-bottom, 0px);
+      --left: env(safe-area-inset-left, 0px);
+      --right: env(safe-area-inset-right, 0px);
     }
-    *, ::before, ::after { box-sizing: border-box; }
-    html { min-width: 0; touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-    body {
-      margin: 0;
-      color: var(--paper);
-      background:
-        radial-gradient(ellipse at 50% 7%, #ad83532b 0%, transparent 58%),
-        radial-gradient(ellipse at 48% 100%, #a8784a24 0%, transparent 53%),
-        var(--bg);
-      font-family: var(--serif);
-      line-height: 1.9;
-      line-break: strict;
-      font-variant-numeric: tabular-nums;
-      overflow-wrap: anywhere;
-    }
-    h1, h2, p, figure { margin: 0; }
-    button, a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    button {
-      font: inherit;
-      color: inherit;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      cursor: pointer;
-    }
-    :is(button, a):focus-visible { outline: 2px solid #8d4a22; outline-offset: 4px; }
+    *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .shell {
-      min-height: 100vh;
-      min-height: 100dvh;
-      width: min(100%, 430px);
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      padding: 0 max(12px, env(safe-area-inset-right))
-        calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    html { background: #24161e; }
+    body { margin: 0; color: var(--cream); font: 500 16px/1.8 var(--serif); text-shadow: var(--shade); }
+    h1, h2, h3, p, blockquote { margin: 0; }
+    h1, h2, .headline { font-size: 30px; line-height: 1.4; letter-spacing: .04em; font-weight: 700; }
+    h3, .large { font-size: 20px; line-height: 1.4; }
+    a, button { color: inherit; font: inherit; text-shadow: inherit; -webkit-tap-highlight-color: transparent; }
+    button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    #screen-title:focus { outline: none; }
+    .fine { font-size: 13px; color: var(--muted); }
+    .latin { font: italic 500 20px/1.4 var(--latin); letter-spacing: .09em; }
+    .ph { display: inline-block; max-width: 100%; }
+    .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+    .ribbon { display: block; width: min(55%, 235px); height: 25px; margin: 5px auto; color: var(--gold); }
+    .glass { background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(10px); border-radius: 14px; }
+
+    .scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .scene-inner { position: absolute; inset: 0; max-width: var(--width); margin-inline: auto; overflow: hidden; }
+    .photo, .scene-inner::after, .race-media, .race-media img, .race-media video, .race-media::after {
+      position: absolute; inset: 0; width: 100%; height: 100%;
     }
-    .masthead, .colophon {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      width: 100%;
-      color: var(--gold);
-      text-align: center;
-      font: 600 .78rem/1.25 var(--display);
-      letter-spacing: .19em;
-      text-transform: uppercase;
+    .photo { background: center 60% / cover no-repeat; opacity: 0; }
+    .photo.current { opacity: 1; transition: opacity 400ms var(--ease); }
+    .scene-outer .photo { filter: blur(24px) brightness(.54); scale: 1.13; }
+    .scene-inner::after, .race-media::after {
+      content: ""; background: linear-gradient(rgba(24,15,27,.42), transparent 44%, transparent 62%, rgba(24,15,27,.6));
     }
-    .masthead::before, .masthead::after, .colophon::before, .colophon::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, #a87e62);
+    .scene-inner::after { z-index: 1; }
+    .snow, .foil { position: fixed; inset: 0; width: min(100%, var(--width)); height: 100%; margin-inline: auto; pointer-events: none; }
+    .snow { z-index: 2; }
+    .foil { z-index: 8; overflow: hidden; }
+    .foil i { position: absolute; left: var(--x); top: -12px; width: var(--size); height: calc(var(--size) * 1.5); background: var(--gold); animation: confetti var(--duration) var(--delay) linear both; }
+    .foil i:nth-child(even) { background: var(--cream); }
+    @keyframes confetti { to { transform: translate(var(--drift), 95svh) rotate(420deg); opacity: 0; } }
+
+    #frame { position: relative; z-index: 3; width: min(100%, var(--width)); margin-inline: auto; text-align: center; }
+    .nav, .bet-dock { position: fixed; width: min(100%, var(--width)); left: 50%; translate: -50% 0; }
+    .nav {
+      z-index: 10; top: 0; padding: var(--top) max(14px, var(--right)) 0 max(14px, var(--left));
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
     }
-    .masthead::after, .colophon::after { transform: scaleX(-1); }
-    .masthead {
-      position: sticky;
-      top: 0;
-      z-index: 12;
-      pointer-events: none;
-      flex: 0 0 auto;
-      min-height: calc(55px + env(safe-area-inset-top));
-      padding: env(safe-area-inset-top) 0 7px;
-      background: linear-gradient(#301921 76%, #30192100);
-    }
-    .masthead { padding-inline: 76px; }
-    .masthead > span { font-size: clamp(.62rem, 2.4vw, .78rem); }
-    .masthead:has(.back:not([hidden])) > span { display: none; }
-    .masthead-mark { display: none; width: 13px; height: 13px; }
-    .masthead:has(.back:not([hidden])) > .masthead-mark { display: block; }
-    .masthead > span { white-space: nowrap; }
-    @media (max-width: 374px) {
-      .masthead > span { display: none; }
-      .masthead > .masthead-mark { display: block; }
-    }
-    .back {
-      position: absolute;
-      left: 0;
-      bottom: 7px;
-      pointer-events: auto;
-      min-width: 72px;
-      min-height: 44px;
-      padding: 0 9px;
-      border: 0;
-      background: #301921;
-      color: var(--gold);
-      font-size: .74rem;
-      letter-spacing: .04em;
-    }
-    .back:focus-visible { outline-color: var(--gold); outline-offset: -2px; }
-    .back:active { background: #5d3540; transform: translateY(1px); }
-    .viewport-edges {
-      position: fixed;
-      inset: env(safe-area-inset-top) env(safe-area-inset-right)
-        env(safe-area-inset-bottom) env(safe-area-inset-left);
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .colophon { padding: 17px 0 5px; gap: 10px; }
-    .colophon svg { width: 17px; height: 17px; }
-    .shell { position: relative; z-index: 1; }
-    #ambient-snow { position: fixed; inset: 0; pointer-events: none; }
-    .shell::before, .shell::after { content: ""; flex: 4 0 0; }
-    .shell::before { order: 1; }
-    main { order: 2; container-type: inline-size; }
-    .shell::after { order: 3; flex-grow: 6; }
-    .colophon { order: 4; }
-    .sheet {
-      --padding: clamp(18px, 6cqi, 26px);
-      position: relative;
-      isolation: isolate;
-      color-scheme: light;
-      color: var(--ink);
-      background:
-        repeating-linear-gradient(106deg, #77533207 0 1px, transparent 1px 5px),
-        radial-gradient(ellipse at 48% 5%, #fff9ed, transparent 70%),
-        linear-gradient(140deg, #f6eedf, #efe1cb);
-      box-shadow: 0 20px 54px #10070b59;
-      padding: clamp(26px, 8cqi, 34px) var(--padding);
-      text-align: center;
-      min-width: 0;
-      transform-origin: left center;
-      animation: turn-in .45s var(--ease) backwards;
-    }
-    .sheet::before, .sheet::after {
-      content: "";
-      position: absolute;
-      inset: 7px;
-      border: 1px solid #b38c60;
-      pointer-events: none;
-      z-index: -1;
-    }
-    .sheet::after {
-      inset: 11px;
-      border-color: #bd9e7970;
-      background:
-        linear-gradient(var(--bronze), var(--bronze)) top left / 9px 1px,
-        linear-gradient(var(--bronze), var(--bronze)) top right / 9px 1px,
-        linear-gradient(var(--bronze), var(--bronze)) bottom left / 9px 1px,
-        linear-gradient(var(--bronze), var(--bronze)) bottom right / 9px 1px;
-      background-repeat: no-repeat;
-    }
-    .sheet.backwards { --turn: -1; }
-    @keyframes turn-in {
-      from { opacity: .25; transform: perspective(850px) translateY(calc(10px * var(--turn, 1))) rotateY(calc(-9deg * var(--turn, 1))); }
-      to { opacity: 1; transform: none; }
-    }
-    .kicker {
-      color: var(--bronze);
-      font: 600 .91rem/1.15 var(--display);
-      letter-spacing: .15em;
-    }
-    .flourish {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      margin: 12px auto 16px;
-      color: var(--bronze);
-    }
-    .flourish::before, .flourish::after { content: ""; width: 26px; height: 1px; background: var(--line); }
-    .flourish svg { width: 15px; height: 15px; }
-    h1, h2 { font-weight: 600; letter-spacing: .065em; }
-    h1 { font-size: clamp(1.54rem, 8cqi, 2.1rem); line-height: 1.58; }
-    h2 { font-size: clamp(1.22rem, 6.2cqi, 1.56rem); line-height: 1.72; }
-    .ph { display: inline-block; white-space: nowrap; }
-    .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; line-height: 1; vertical-align: -.06em; }
-    h1, h2, .certificate p { text-wrap: balance; }
-    .sheet :is(h1,h2):focus { outline: none; }
-    .body-copy { margin: 13px auto 0; max-width: 30em; font-size: .9rem; line-height: 2.12; color: var(--muted); text-wrap: balance; }
-    .micro { font-size: .73rem; color: var(--muted); letter-spacing: .04em; }
-    .actions { display: grid; gap: 11px; margin: 24px auto 0; max-width: 440px; }
+    .nav button { pointer-events: auto; }
+    .nav .sound-toggle { margin-left: auto; }
+    .text-button { min-height: 44px; min-width: 44px; padding: 0 7px; font-size: 13px; }
     .action {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      min-height: 49px;
-      min-width: 0;
-      padding: 11px 15px;
-      border: 1px solid var(--red);
-      border-radius: 0;
-      background: var(--red);
-      color: #fff5e8;
-      box-shadow: inset 0 0 0 2px #fff4db27;
-      font-size: .92rem;
-      font-weight: 600;
-      letter-spacing: .07em;
-      transition: background-color .25s, border-color .25s, transform .25s var(--ease);
+      width: 100%; max-width: 340px; min-height: 60px; padding: 5px 10px; margin-inline: auto;
+      display: flex; justify-content: center; align-items: center; text-decoration: none;
+      background: var(--red); border: 1.5px solid var(--gold); border-radius: 999px;
+      font-size: 20px; font-weight: 700; line-height: 1.4;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), var(--glow);
+      transition: transform 100ms var(--ease), filter 100ms var(--ease);
     }
-    .action.secondary { background: #fff7e735; color: var(--red); border-color: #9e735b; box-shadow: none; }
-    .arrow { width: 19px; height: 9px; flex: 0 0 auto; }
-    @media (hover: hover) {
-      .action:hover { background: #703347; border-color: #703347; }
-      .action.secondary:hover { background: #ead4be; border-color: var(--red); }
+    .action:active { transform: scale(.98); filter: brightness(.88); }
+    .actions { display: grid; gap: 14px; width: 100%; max-width: 340px; margin-inline: auto; }
+    .screen {
+      position: relative; padding: calc(var(--top) + 56px) max(var(--right), var(--gutter)) calc(var(--bottom) + 24px) max(var(--left), var(--gutter));
+      animation: arrive 320ms var(--ease) backwards;
     }
-    .action:active { transform: translateY(1px); background: #743d4d; border-color: #743d4d; }
-    .action.secondary:active { background: #e1c7aa; border-color: var(--red); }
-    a.action {
-      padding-inline: 9px;
-      gap: 8px;
-      font-size: .83rem;
-      letter-spacing: .025em;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    a.action .arrow { width: 16px; }
-    .cover { padding-top: clamp(28px, 8.4cqi, 38px); }
-    .cover::before { inset: 8px; }
-    .cover::after { inset: 12px; }
-    .cover .kicker { font-size: clamp(1.03rem, 5cqi, 1.26rem); text-transform: none; letter-spacing: .12em; }
-    .cover .actions { max-width: 305px; margin-top: 19px; }
-    .cover-detail { margin-top: 15px; color: var(--bronze); font: italic 500 .93rem/1.35 var(--display); letter-spacing: .045em; }
-    .question-intro { font-size: .8rem; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
-    .reaction { min-height: 1.8em; margin: 10px 0 -4px; color: var(--red); font-size: .84rem; }
-    .reaction.speaking { animation: ink-in .35s var(--ease) both; }
-    .first-actions .tease { background: #f7ebd9; border-style: dashed; }
-    .tease .flip { display: inline-block; animation: flip .32s var(--ease) both; }
-    @keyframes flip {
-      from { opacity: .3; transform: perspective(100px) rotateY(-90deg); }
-      to { opacity: 1; transform: none; }
-    }
-    .escape-stage {
-      min-height: 91px;
-      margin: 13px auto -5px;
-      padding-top: 12px;
-      border-top: 1px solid #bd9e7955;
-    }
-    .runner {
-      --runner-width: 172px;
-      width: var(--runner-width);
-      height: 75px;
-      margin-inline: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-    }
-    .runner .action { width: 100%; flex: 0 0 auto; padding-inline: 8px; pointer-events: auto; }
-    .runner.loose { position: fixed; z-index: 11; margin: 0; }
-    .runner.loose .secondary { background: #f7ecd9; box-shadow: 0 10px 22px #12060a57; }
-    .runner.loose .secondary:active { background: #e1c7aa; }
-    .runner-note {
-      width: max-content;
-      margin-top: 5px;
-      padding: 2px 7px;
-      background: #351b24;
-      color: #f7e8cc;
-      box-shadow: 0 2px 8px #24111729;
-      font-size: .67rem;
-      line-height: 1.55;
-      white-space: nowrap;
-    }
-    .runner-note:empty { padding: 0; }
-    .cert-name { font-size: 1.02rem; letter-spacing: .22em; margin-bottom: 12px; }
-    .certificate {
-      position: relative;
-      margin: 20px auto 0;
-      max-width: 474px;
-      padding: 22px 13px 65px;
-      border: 3px double var(--line);
-      background: #fffaec70;
-    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+    .portrait-screen { height: 100svh; display: flex; flex-direction: column; }
+    .cover { padding-top: calc(var(--top) + clamp(56px, 7.3svh, 100px)); }
+    .cover .body-copy { margin-top: 10px; }
+    .cover-controls { width: 100%; margin: auto auto clamp(0px, 5.5svh, 56px); }
+    .cover-sound { margin-top: 4px; }
+    .question { overflow: clip; }
+    .question .question-intro { line-height: 1.5; }
+    .question h2 { margin-top: 4px; }
+    .question-footer { margin-top: auto; position: relative; }
+    .question-footer .reaction { min-height: 21px; margin-top: 6px; line-height: 1.55; }
+    .q1, .q2, .q3 { padding-bottom: calc(var(--bottom) + clamp(10px, 4svh, 45px)); }
+    .choice { position: relative; }
+    .choice .action { position: relative; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .split .action { min-width: 0; padding-inline: 2px; }
+    .typing > span::after { content: ""; display: inline-block; height: 1em; border-left: 1px solid; vertical-align: -.14em; margin-left: 2px; }
+    .hold-ring { position: absolute; inset: 3px 5px; width: calc(100% - 10px); height: calc(100% - 6px); pointer-events: none; overflow: visible; }
+    .hold-ring rect { fill: none; stroke: var(--cream); stroke-width: 2px; stroke-dasharray: 100; stroke-dashoffset: 100; vector-effect: non-scaling-stroke; }
+    .snow-cap { position: absolute; inset: -8px -3px 0; pointer-events: none; background: linear-gradient(#fff, #d7dbe8); clip-path: polygon(1% 90%, 5% 59%, 13% 42%, 23% 47%, 35% 20%, 47% 32%, 61% 10%, 73% 34%, 83% 26%, 93% 57%, 99% 91%, 95% 100%, 5% 100%); }
+    .ice { position: absolute; inset: 0; pointer-events: auto; border-radius: 999px; border: 3px solid #ecf7ff; background: linear-gradient(65deg, transparent 37%, #effaff 37.4%, transparent 38.2%), linear-gradient(125deg, transparent 62%, #effaff 62.4%, transparent 63%), rgba(173,217,253,.52); }
+    .reindeer-carry { position: absolute; width: 72px; height: 72px; border: 1.5px solid var(--gold); border-radius: 50%; right: 4px; top: -6px; pointer-events: none; }
+    .slot-window { display: block; height: 28px; overflow: hidden; }
+    .slot-strip { display: grid; grid-auto-rows: 28px; justify-items: center; }
+
+    .errors { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(20,10,20,.42); }
+    .error-stack { width: min(calc(100% - 60px), 326px); display: grid; }
+    .error-window { grid-area: 1 / 1; position: relative; overflow: hidden; text-align: left; box-shadow: var(--glow); background: rgba(34,22,30,.88); translate: var(--offset) var(--offset); animation: pop 200ms var(--ease) both; }
+    .error-title { padding: 5px 12px; border-bottom: 1px solid var(--edge); color: var(--cream); }
+    .error-title span { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--red); }
+    .error-copy { padding: 12px 15px 0; }
+    .error-window .action { min-height: 44px; width: auto; min-width: 76px; margin: 10px 12px 12px auto; font-size: 16px; }
+    @keyframes pop { from { opacity: 0; transform: scale(.93); } }
+
+    .centered { justify-content: center; gap: 14px; }
+    .certificate { text-align: left; position: relative; padding: 20px 16px 66px; }
     .certificate p + p { margin-top: 8px; }
+    .certificate h2 { text-align: center; font-size: 20px; margin-bottom: 12px; }
     .stamp {
-      position: absolute;
-      right: 12px;
-      bottom: 9px;
-      display: grid;
-      place-items: center;
-      width: 50px;
-      height: 50px;
-      border: 3px double #993e45;
-      border-radius: 50%;
-      color: #993e45;
-      font-weight: 700;
-      font-size: .8rem;
-      transform: rotate(-13deg);
-      mask-image: repeating-conic-gradient(#000 0 8deg, #000b 8deg 11deg, #000 11deg 16deg);
-      box-shadow: inset 0 0 0 1px #a8424938;
-      animation: stamp-in .5s var(--ease) .22s both;
+      display: inline-grid; place-items: center; position: absolute; right: 13px; bottom: 11px;
+      min-width: 54px; height: 54px; border: 2px solid currentColor; border-radius: 50%;
+      color: #ffa5a0; font-size: 20px; font-weight: 700; rotate: -13deg;
+      animation: imprint 200ms var(--ease) both;
     }
-    .certificate .record { margin-top: 13px; line-height: 1.7; }
-    @keyframes stamp-in {
-      from { opacity: 0; transform: scale(2.1) rotate(8deg); }
-      72% { opacity: 1; transform: scale(.94) rotate(-15deg); }
-    }
-    .santa-actions { justify-items: center; }
-    .yes {
-      width: var(--yes-width, 82%);
-      min-height: var(--yes-height, 49px);
-      font-size: var(--yes-size, 1rem);
-      transition: width .36s var(--ease), min-height .36s var(--ease), font-size .36s var(--ease), background-color .25s;
-    }
-    .no {
-      position: relative;
-      width: var(--no-width, 100%);
-      min-height: var(--no-height, 49px);
-      padding: 4px;
-      font-size: var(--no-size, .92rem);
-      letter-spacing: 0;
-      transition: width .36s var(--ease), min-height .36s var(--ease), font-size .36s var(--ease), opacity .26s, transform .26s;
-    }
-    .no::before {
-      content: "";
-      position: absolute;
-      inset: calc(min(0px, var(--no-height, 49px) - 44px) / 2) 0;
-    }
-    .no.vanish { opacity: 0; transform: scale(.2); pointer-events: none; }
-    .result-reaction { color: var(--red); font-size: .92rem; }
-    .result .actions { margin-top: 21px; }
-    .ticket {
-      --ticket-paper: #f8edd5;
-      position: relative;
-      margin: 16px auto 0;
-      max-width: 490px;
-      border: 1px solid #9e7951;
-      padding: 4px;
-      background: repeating-linear-gradient(103deg, #7955320a 0 1px, transparent 1px 6px), var(--ticket-paper);
-      overflow: hidden;
-      box-shadow: 0 8px 21px #4c281c23;
-      animation: ticket-in .9s var(--ease) .34s both;
-    }
-    .ticket-face, .ticket-stub { border: 1px solid #b4986d; }
-    .ticket-face {
-      position: relative;
-      padding: 15px 10px 16px;
-      border-bottom: 0;
-      background: radial-gradient(ellipse at top, #fff8e8, transparent 80%);
-    }
-    .ticket-face > svg { color: var(--bronze); width: 24px; height: 24px; }
-    .occasion { color: var(--red); font: italic 600 clamp(1.16rem, 5.6cqi, 1.45rem)/1.22 var(--display); text-wrap: balance; }
-    .ticket h2 { margin-top: 9px; font-size: clamp(1.1rem, 5.55cqi, 1.48rem); letter-spacing: .04em; }
-    .ticket-name { margin-top: 5px; font-size: .85rem; }
-    .ticket-face .micro { margin-top: 7px; }
-    .ticket-stub {
-      position: relative;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 0 10px;
-      padding: 9px 11px;
-      border-top: 1px dashed #a37b54;
-      text-align: right;
-    }
-    .ticket-stub::before, .ticket-stub::after {
-      position: absolute;
-      content: "";
-      width: 15px;
-      height: 15px;
-      top: -8px;
-      border: 1px solid #9e7951;
-      border-radius: 50%;
-      background: #f5ead8;
-    }
-    .ticket-stub::before { left: -12px; }
-    .ticket-stub::after { right: -12px; }
-    .serial { grid-row: span 2; text-align: left; color: var(--bronze); font: 600 1rem/1.2 var(--display); letter-spacing: .07em; }
-    .letter {
-      text-align: left;
-      margin: 19px auto 0;
-      max-width: 440px;
-      border-left: 1px solid var(--line);
-      padding-left: 12px;
-      font-size: .84rem;
-      line-height: 2;
-    }
-    .letter p { white-space: pre-wrap; }
-    .letter .gap { height: .9em; }
-    .letter :is(p, footer) { opacity: 0; }
-    .letter :is(p, footer).inked { opacity: 1; animation: ink-in .7s var(--ease) var(--ink-at, 0s) both; }
-    .letter footer { margin-top: 5px; text-align: right; color: var(--muted); }
-    .notification { margin-top: 15px; line-height: 1.75; text-wrap: balance; }
-    .notification:empty { display: none; }
-    .notification[data-status="sending"]::before {
-      content: "";
-      display: inline-block;
-      width: .55em;
-      height: .55em;
-      margin-right: .55em;
-      border: 1px solid var(--bronze);
-      transform: rotate(45deg);
-      background: var(--gold);
-      vertical-align: .1em;
-      animation: glimmer 1.2s ease-in-out infinite alternate;
-    }
-    @keyframes glimmer { to { opacity: .35; } }
-    @keyframes ink-in { from { opacity: 0; transform: translateY(5px); } }
-    @keyframes ticket-in {
-      from { opacity: 0; transform: translateY(17px) rotate(-2deg) scale(.97); }
-    }
-    .foil {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 3;
-    }
-    .foil i {
-      position: absolute;
-      top: -14px;
-      left: var(--x);
-      width: var(--size);
-      height: calc(var(--size) * var(--shape));
-      opacity: 0;
-      background: linear-gradient(120deg, #fff9da 5%, #bf9354 38%, #f4d58f 58%, #8b6637);
-      clip-path: polygon(7% 0, 100% 12%, 91% 100%, 0 83%);
-      animation: fall var(--duration) linear var(--delay) both;
-    }
-    .foil i:nth-child(3n) { background: linear-gradient(125deg, #f9e2aa, #fff8d9 50%, #a9783d); }
-    .foil i:nth-child(5n) { clip-path: polygon(46% 0, 100% 25%, 69% 100%, 0 69%); }
-    @keyframes fall {
-      8%, 62% { opacity: .86; }
-      to { opacity: 0; transform: translate(var(--drift), 101dvh) rotate(var(--spin)) rotateY(var(--turns)); }
-    }
-    .bib {
-      display: inline-grid;
-      place-items: center;
-      flex: none;
-      width: 1.6rem;
-      height: 1.6rem;
-      border: 1px solid #614949;
-      color: var(--frame-ink, #fff7e7);
-      background: var(--frame);
-      box-shadow: inset 0 0 0 1px #fff4d94a;
-      font: 600 1.02rem/1 var(--display);
-    }
-    .frame-1 { --frame: #fff8e9; --frame-ink: #472e36; }
-    .frame-2 { --frame: #2c252a; }
-    .frame-3 { --frame: #a03f48; }
-    .frame-4 { --frame: #345776; }
-    .frame-5 { --frame: #e0b955; --frame-ink: #362321; }
-    .frame-6 { --frame: #40614e; }
-    .frame-7 { --frame: #d88852; --frame-ink: #362321; }
-    .frame-8 { --frame: #e7aabb; --frame-ink: #472e36; }
-    .bet { padding: 15px clamp(11px, 4cqi, 19px) 16px; }
-    .bet .question-intro { margin-bottom: 1px; }
-    .entry-paper { margin-top: 8px; border-top: 3px double #997658; border-bottom: 3px double #997658; }
-    .entry-title { margin-top: 6px; color: var(--red); font-size: clamp(.78rem, 4.4cqi, 1rem); font-weight: 700; }
-    .entry-details { margin: 2px auto 7px; font-size: clamp(.60rem, 3.22cqi, .77rem); color: var(--muted); line-height: 1.7; }
-    .entry-columns, .race-entry {
-      display: grid;
-      grid-template-columns: 23px clamp(43px, 14.2cqi, 52px) minmax(0, 1fr) clamp(40px, 12cqi, 50px) 15px;
-      align-items: center;
-      gap: 4px;
-      padding-inline: 5px;
-    }
-    .entry-columns {
-      min-height: 23px;
-      color: #fbebcf;
-      background: #613643;
-      font-size: .62rem;
-      letter-spacing: .1em;
-    }
-    .entry-columns span:nth-child(2) { grid-column: span 2; text-align: left; padding-left: 5px; }
+    @keyframes imprint { from { opacity: 0; scale: 1.6; } }
+    .accepted { padding-top: calc(var(--top) + 104px); gap: 8px; }
+    .accepted > .actions { margin-top: auto; margin-bottom: clamp(10px, 4svh, 45px); }
+    .prelude { gap: clamp(5px, 1.4svh, 15px); }
+    .prelude .ribbon { margin-block: 0; }
+    .prelude > .actions { margin-top: auto; }
+    .lineup-faces { list-style: none; margin: auto; padding: 0; display: grid; grid-template-columns: repeat(4, 64px); gap: 7px clamp(3px, 1.5vw, 13px); }
+    .lineup-faces li { position: relative; width: 64px; height: 64px; }
+    .lineup-faces img { width: 100%; height: 100%; object-fit: cover; border: 1.5px solid var(--gold); border-radius: 50%; }
+    .bib { display: inline-grid; min-width: 21px; height: 22px; place-items: center; background: var(--cream); color: #2c1e23; text-shadow: none; border-radius: 5px; font-size: 13px; font-weight: 700; line-height: 1; }
+    .lineup-faces .bib { position: absolute; right: 0; bottom: 0; }
+    .entry-details { margin: 6px 0 16px; }
+    .entries { display: grid; gap: 7px; }
     .race-entry {
-      position: relative;
-      width: 100%;
-      min-height: 56px;
-      padding-block: 1px;
-      border: 0;
-      border-radius: 0;
-      border-bottom: 1px solid #b99a7b;
-      background: #fff7e84c;
-      text-align: left;
-      line-height: 1.45;
-      transition: background .2s, box-shadow .2s;
+      display: grid; grid-template-columns: 56px 21px minmax(0,1fr) auto; gap: 6px; align-items: center;
+      position: relative; width: 100%; min-height: 64px; padding: 3px 7px 3px 3px; text-align: left; line-height: 1.4;
     }
-    .race-entry:nth-child(odd) { background: #ecdcc4a1; }
-    .race-entry:hover { background: #fff6e3; }
-    .race-entry:last-child { border-bottom: 0; }
-    .race-entry:focus-visible { z-index: 1; outline-offset: -2px; }
-    .race-entry .bib { width: 23px; height: 23px; }
-    .entry-portrait { display: block; width: 100%; aspect-ratio: 1; }
-    .entry-copy { display: grid; min-width: 0; gap: 1px; color: var(--muted); font-size: clamp(.57rem, 2.8cqi, .70rem); }
-    .entry-copy strong { color: var(--ink); font-size: clamp(.68rem, 3.55cqi, .90rem); font-weight: 700; }
-    .entry-copy .ph { white-space: normal; }
-    .entry-weight { font-size: .9em; }
-    .entry-odds { color: #693946; font: 600 clamp(.83rem, 4.2cqi, 1.08rem)/1.2 var(--display); text-align: center; white-space: nowrap; }
-    .entry-odds small { font: 500 .58rem var(--serif); margin-left: 2px; }
-    .entry-odds.words { font: 600 clamp(.59rem, 3.2cqi, .73rem)/1.3 var(--serif); }
-    .entry-mark { color: #853e4e; font-size: 1rem; text-align: center; }
-    .race-entry[aria-pressed="true"] { background: #fff2d5; box-shadow: inset 0 0 0 2px #ab792e; }
-    .bet-stamp {
-      display: none;
-      position: absolute; z-index: 1; bottom: 2px; right: 1px;
-      padding: 1px 4px 2px; color: #a22f2c; background: #fff2d5;
-      border: 3px double currentColor; font-size: .75rem; font-weight: 700; line-height: 1.15;
-      transform: rotate(-11deg); pointer-events: none;
-    }
-    .race-entry[aria-pressed="true"] .bet-stamp { display: block; animation: bet-imprint .3s var(--ease) both; }
-    @keyframes bet-imprint { from { opacity: .45; transform: rotate(-11deg) scale(1.25); } }
-    .entry-note { margin-top: 12px; font-size: .66rem; }
-    .bet-ready .shell { padding-bottom: calc(145px + env(safe-area-inset-bottom)); }
-    .bet-dock {
-      position: fixed;
-      z-index: 13;
-      bottom: 0;
-      left: 50%;
-      width: min(100%, 406px);
-      padding: 7px max(10px, env(safe-area-inset-right)) calc(9px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-      border: 1px solid #a37a52;
-      border-top: 3px double #a37a52;
-      background: #f4e8d4;
-      box-shadow: 0 -8px 23px #28151b47;
-      transform: translateX(-50%);
-      text-align: center;
-    }
-    .bet-dock .micro { line-height: 1.35; margin: 2px 0 5px; }
-    .bet-dock .action { width: 100%; min-height: 44px; padding-block: 6px; }
-    .sound-choice { display: grid; grid-template-columns: 1fr 1fr; }
-    .sound-choice button { min-height: 44px; border: 1px solid #a48264; background: #fff8e8; font-size: .75rem; }
-    .sound-choice button + button { border-left: 0; }
-    .sound-choice button[aria-pressed="true"] { background: #63404b; color: #fff3db; }
+    .race-entry img, .wager-selection img { width: 56px; height: 56px; object-fit: cover; border-radius: 11px; }
+    .entry-copy strong { display: block; font-weight: 700; }
+    .entry-copy .fine { display: block; line-height: 1.4; }
+    .note-line { display: block; }
+    .entry-odds { justify-self: end; white-space: nowrap; }
+    .entry-mark { font-size: 13px; color: var(--gold); }
+    .race-entry[aria-pressed="true"] { padding-block: 14px 7px; background: var(--red); border-color: var(--gold); box-shadow: var(--glow); }
+    .bet-stamp { display: none; position: absolute; top: 0; right: 8px; font-size: 13px; line-height: 1.15; color: var(--gold); }
+    [aria-pressed="true"] > .bet-stamp { display: block; }
+    .entry-note { margin-top: 16px; }
+    .bet-ready .bet { padding-bottom: calc(var(--bottom) + 154px); }
+    .bet-dock { z-index: 9; bottom: 0; border-radius: 14px 14px 0 0; padding: 5px var(--gutter) calc(var(--bottom) + 9px); }
+    .sound-choice { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+    .sound-choice button { border-radius: 999px; border: 1px solid transparent; }
+    .sound-choice [aria-pressed="true"] { border-color: var(--edge); background: rgba(233,201,141,.14); }
 
-    .race-live { overflow: hidden; overscroll-behavior: none; }
-    .race-live .shell { height: 100dvh; }
-    .race-live main { flex: 1; display: grid; min-height: 0; margin: 0; }
-    .race-live .shell::before, .race-live .shell::after, .race-live .colophon { display: none; }
-    .sound-toggle {
-      position: absolute; right: 0; bottom: 7px; min-height: 44px; min-width: 44px; pointer-events: auto;
-      display: flex; align-items: center; gap: 4px; padding-inline: 6px;
-      color: #f5dfb7; background: transparent; border: 0; font-size: .62rem;
-    }
-    .sound-toggle svg { width: 18px; height: 18px; }
-    .sound-toggle[aria-pressed="true"] { --sound-slash: 0; }
-    .sound-toggle[aria-pressed="false"] { --sound-waves: 0; }
-    .sound-slash { opacity: var(--sound-slash, 1); }
-    .sound-waves { opacity: var(--sound-waves, 1); }
-    .race {
-      display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
-      min-height: 0; padding: 0; background: none; color: #f8e8cd; box-shadow: none; animation: none;
-    }
-    .race::before, .race::after { display: none; }
-    .broadcast-stage {
-      width: 100%; position: relative; isolation: isolate; overflow: hidden;
-      flex: 1 1 0; min-height: 0;
-      border: 1px solid #bd966b; background: #d6bca9;
-      box-shadow: 0 8px 23px #150a125c;
-    }
-    .race-live .shell { width: min(100%, max(430px, calc((100dvh - 173px) * .75 + 24px))); }
-    .broadcast-head {
-      position: absolute; z-index: 4; inset: 0 0 auto; display: flex;
-      justify-content: space-between; align-items: flex-start; gap: 3px; padding: 7px;
-      background: linear-gradient(#2a1725c7, transparent); text-align: left; pointer-events: none;
-    }
-    .broadcast-title, .broadcast-data {
-      color: #ffebc7; background: #271724ed;
-      border: 1px solid #c6a17b; box-shadow: 0 2px 8px #24121b40;
-    }
-    .broadcast-title { padding: 2px 6px 4px; }
-    .broadcast-title .on-air { display: block; font-size: .56rem; color: #f5cba3; letter-spacing: .13em; }
-    .broadcast-title .on-air::before {
-      content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 4px;
-      border-radius: 50%; background: #e28783; box-shadow: 0 0 5px #f78484;
-    }
-    .broadcast-title h2 { font-size: clamp(.64rem, 3.8cqi, 1rem); line-height: 1.35; white-space: nowrap; }
-    .broadcast-data { position: relative; padding: 3px 4px 4px; text-align: right; }
-    .distance { color: #f2d09a; font-size: .65rem; line-height: 1.16; white-space: nowrap; }
-    .distance strong { font: 600 clamp(1.12rem, 5.6cqi, 1.46rem)/1 var(--display); padding-inline: 2px; }
-    .rank-bibs { --badge: clamp(15px, 5cqi, 20px); position: relative; width: calc(var(--badge) * 8 + 14px); height: 17px; margin-top: 3px; }
-    .rank-bibs .bib {
-      position: absolute; left: 0; top: 0; width: var(--badge); height: 17px;
-      font-size: .82rem; transition: transform .52s var(--ease), opacity .35s;
-    }
-    .rank-bibs .retired { opacity: .4; }
-    .race-review { position: absolute; top: calc(100% + 4px); right: 0; }
-    .course, .camera { position: absolute; inset: 0; }
-    .course { overflow: hidden; isolation: isolate; }
-    .camera { transform-origin: 0 0; }
-    .far-land {
-      position: absolute; inset: 0 auto auto 0; width: 205%; height: 46%;
-      background: linear-gradient(#6b5665, #d7b2a5 65%, #e5d3c5);
-    }
-    .art-far .far-land { background: url("art/far.webp") left center / 100% 100% no-repeat; }
-    .far-land::after {
-      content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease;
-    }
-    .art-far2 .far-land::after { background: url("art/far2.webp") center / 100% 100% no-repeat; }
-    .course[data-stretch] .far-land::after { opacity: 1; }
-    .spectators {
-      position: absolute; z-index: 13; inset: auto 0 -3.2%; height: 16%;
-      display: flex; opacity: 0; transition: opacity .45s; pointer-events: none;
-      --bounce: -3px;
-    }
-    .course[data-stretch] .spectators { opacity: 1; }
-    .course:is([data-beat="25"], [data-beat="26"]) .spectators { --bounce: -7px; }
-    .art-crowd .spectators i {
-      flex: 1;
-      background: url("art/crowd.webp") bottom / 100% 205% no-repeat;
-    }
-    .course[data-stretch] .spectators i { animation: crowd-bounce .4s ease-in-out infinite; }
-    .course[data-stretch] .spectators i + i { animation-delay: -.17s; }
-    @keyframes crowd-bounce { 50% { transform: translateY(var(--bounce)); } }
-    .turf { display: flex; position: absolute; inset: 46% auto 0 0; width: 222.222%; }
-    .turf i {
-      flex: 0 0 50%;
-      background: repeating-linear-gradient(0deg, #a7866418 0 1px, transparent 1px 18px),
-        linear-gradient(#d2bda2, #ead8b9);
-    }
-    .art-turf .turf i { background: url("art/turf.webp") center / 100% 100% no-repeat; }
-    .rear-fence, .front-fence {
-      position: absolute; left: 0; width: 200%; --spans: 8.333333%;
-      background-repeat: repeat-x; pointer-events: none;
-    }
-    .rear-fence {
-      z-index: 2; top: 43%; height: 6%;
-      background-image:
-        linear-gradient(transparent 17%, #ffefdb 17% 26%, #a78e84 26% 36%, transparent 36% 54%,
-          #ffefdb 54% 61%, #af9687 61% 70%, transparent 70%),
-        linear-gradient(90deg, #ffefdb 0 4%, #9c837b 4% 8%, transparent 8%);
-      background-size: 100% 100%, var(--spans) 100%;
-    }
-    .front-fence {
-      z-index: 12; bottom: -2%; height: 9%; filter: blur(1.3px); opacity: .82;
-      background-image:
-        linear-gradient(transparent 20%, #aa8984 20% 25%, #59414a 25% 42%, transparent 42% 65%, #5d4247 65% 78%, transparent 78%),
-        linear-gradient(90deg, #593f46 0 8%, transparent 8%);
-      background-size: 100% 100%, var(--spans) 100%;
-    }
-    .start-gate, .goal-post {
-      position: absolute; z-index: 3; pointer-events: none;
-      background-position: center bottom; background-repeat: no-repeat; background-size: 100% 100%;
-    }
-    .start-gate { top: 30%; left: 5%; width: 94%; height: 65%; }
-    .art-gate .start-gate { background-image: url("art/gate.webp"); }
-    .goal-post { top: 30%; bottom: 12%; left: 52%; width: 48%; opacity: 0; }
-    .art-goal .goal-post { background-image: url("art/goal.webp"); }
-    .race-horse {
-      position: absolute; top: 0; left: 0; z-index: calc(3 + var(--lane));
-      width: 22.5cqi; height: 0; transform-origin: left top;
-    }
-    .race-horse.featured { z-index: 14; }
-    .race-horse.behind-rail { z-index: 1; }
-    .race-horse.looking .asset-reindeer_look img { animation: stride-frames 1s steps(2) infinite; }
-    .horse-bag { z-index: 10; }
-    .stride { position: absolute; bottom: -1px; width: 100%; aspect-ratio: 1; left: -50%; }
-    .horse-body { position: absolute; inset: 0; transform: scale(var(--variant-size, 1)); transform-origin: bottom; }
-    .horse-body .sprite { position: absolute; inset: 0; }
-    .horse-body .variant { opacity: 0; }
-    .course[data-broken] .horse-snack .sprite, .course[data-tangled] .horse-jewel .sprite,
-    .course[data-hauling] .horse-love .sprite { opacity: 0; }
-    .course[data-broken] .horse-snack .variant, .course[data-tangled] .horse-jewel .variant,
-    .course[data-hauling] .horse-love .variant { opacity: 1; }
-    .race-horse.moving img.two-frames { animation: stride-frames var(--stride-time) steps(2) infinite; }
-    .race-horse.moving .stride { animation: stride-lift var(--stride-time) steps(2) infinite; }
-    .course[data-beat="26"] .race-horse.moving img.two-frames,
-    .course[data-beat="26"] .race-horse.moving .stride { animation-duration: calc(var(--stride-time) / .35); }
-    .race-horse.reverse .horse-body { scale: -1 1; }
-    @keyframes stride-frames { to { transform: translateX(-100%); } }
-    @keyframes stride-lift { to { transform: translateY(-6px); } }
-    .hoof-shadow {
-      position: absolute; left: -37%; top: -4px; width: 74%; height: 9px; border-radius: 50%;
-      background: radial-gradient(ellipse, #48293538 45%, #48293525 65%, transparent 74%);
-    }
-    .powder { position: absolute; left: -30%; top: -7px; opacity: 0; }
-    .moving .powder { opacity: 1; }
-    .powder i {
-      position: absolute; width: 3px; height: 3px; background: #fff9ee; border-radius: 50%;
-      box-shadow: 0 0 2px #fff6df;
-      animation: powder .5s ease-out infinite;
-    }
-    .powder i:nth-child(2n) { margin-left: 9px; animation-delay: -.3s; }
-    .powder i:nth-child(3n) { margin-top: 4px; animation-delay: -.18s; }
-    .reverse .powder { left: 30%; scale: -1 1; }
-    @keyframes powder { from { opacity: .8; } to { opacity: 0; transform: translate(-15px, -8px) scale(1.6); } }
-    .saddlecloth {
-      position: absolute; display: flex; gap: 2px; left: 24%; top: 49%;
-      transform: scale(1.03); transform-origin: left;
-    }
-    .saddlecloth .bib {
-      width: clamp(14px, 4.3cqi, 19px); height: clamp(14px, 4.3cqi, 19px); font-size: .8rem;
-      border-color: #785e4b; box-shadow: 1px 1px 1px #23121b60;
-    }
-    .horse-reindeer .saddlecloth { left: 32%; top: 53%; }
-    .horse-bag .saddlecloth { left: 43%; top: 58%; }
-    .course[data-broken] .horse-snack .saddlecloth { left: 0%; top: 65%; }
-    .horse-love .saddlecloth .frame-8 { display: none; }
-    .course[data-hauling] .horse-love .saddlecloth { top: 57%; left: 33%; }
-    .course[data-hauling] .horse-love .saddlecloth .frame-8 { display: grid; }
-    .horse-body .alternate { opacity: 0; }
-    .course[data-beat="4"] .horse-love .asset-love,
-    .race-horse.looking .asset-reindeer,
-    .course[data-flat] .horse-secret .asset-secret,
-    .course[data-snowed] .horse-bag .asset-bag { opacity: 0; }
-    .course[data-beat="4"] .horse-love .asset-love_cry,
-    .race-horse.looking .asset-reindeer_look,
-    .course[data-flat] .horse-secret .asset-secret_dead,
-    .course[data-snowed] .horse-bag .asset-bag_snow { opacity: 1; }
-    .expiry, .glints { position: absolute; opacity: 0; pointer-events: none; }
-    .course[data-expired] .expiry {
-      top: 33%; left: 28%; color: #9b2b2f; background: #fff1d9df; border: 3px double;
-      padding: 0 3px; font-size: clamp(.48rem, 2.75cqi, .73rem); line-height: 1.5;
-      font-weight: 700; white-space: nowrap; opacity: 1; transform: rotate(-12deg);
-      animation: stamp-in .44s var(--ease) both;
-    }
-    .course[data-beat="8"] .glints {
-      top: 2%; right: 21%; white-space: nowrap; color: #fff2b4; font-size: .86rem;
-      text-shadow: 0 0 6px #e9ad51; animation: glints .68s ease-out infinite;
-    }
-    @keyframes glints { 35% { opacity: 1; } to { transform: translate(-12px,-7px); opacity: 0; } }
-    .selection-flag {
-      position: absolute; top: 0; left: 0; z-index: 3; padding: 1px 4px;
-      color: #ffe6ac; background: #402432; border: 1px solid #bea273;
-      font-size: .64rem; line-height: 1.45; white-space: nowrap; pointer-events: none;
-    }
-    .selection-flag[data-edge="left"] span { display: inline-block; transform: rotate(90deg); }
-    .selection-flag[data-edge="right"] span { display: inline-block; transform: rotate(-90deg); }
-    .horse-nameplates { position: absolute; z-index: 5; inset: auto 0 0; height: 33px; pointer-events: none; }
-    .horse-nameplate {
-      position: absolute; inset: 0 auto 0 0; display: flex; align-items: center; gap: 7px;
-      background: #291823f0; color: #fff0d3; padding: 0 10px 0 7px;
-      border-top: 1px solid #c19b74; border-right: 1px solid #c19b74; border-left: 5px solid var(--frame);
-      font-size: clamp(.61rem, 3.3cqi, .82rem); white-space: nowrap;
-      opacity: 0; transform: translateX(-105%); transition: transform .35s var(--ease), opacity .23s ease;
-    }
-    .horse-nameplate.on-air { opacity: 1; transform: none; transition-delay: .11s; }
-    .horse-nameplate strong { color: #ffd69c; font-size: 1.13em; }
-    .horse-nameplate .bib { width: 19px; height: 19px; }
-    .signal-noise, .speed-lines, .photo-flash, .photo-finish { position: absolute; inset: 0; pointer-events: none; }
-    .signal-noise {
-      z-index: 14; opacity: 0;
-      background: repeating-linear-gradient(0deg, #1b0c28bd 0 2px, transparent 2px 5px),
-        linear-gradient(transparent 25%, #ff5b9f73 25% 38%, transparent 38% 66%, #56dfdb91 66% 79%, transparent 79%);
-      mix-blend-mode: hard-light;
-    }
-    .course[data-beat="12"] .signal-noise { animation: interference .25s steps(1) 3; }
-    .course[data-beat="12"] .camera { animation: signal-shift .25s steps(1) 3; }
-    @keyframes interference {
-      0%, 52% { opacity: .92; transform: translateY(4px); }
-      23%, 73% { opacity: .26; transform: translateY(-5px); }
-      88% { opacity: 0; }
-    }
-    @keyframes signal-shift {
-      0%, 52% { translate: -7px 0; }
-      23%, 73% { translate: 9px 0; }
-      88% { translate: 0; }
-    }
-    .speed-lines { z-index: 13; overflow: hidden; opacity: 0; }
-    .course[data-beat="25"] .speed-lines { opacity: .68; }
-    .speed-lines i {
-      position: absolute; left: 100%; top: var(--y); width: var(--length); height: 1px;
-      background: linear-gradient(90deg, transparent, #fff9e6 80%); animation: speed .65s var(--delay) linear infinite;
-    }
-    @keyframes speed { to { transform: translateX(-110cqi); } }
-    .photo-flash { z-index: 8; background: #fff9ed; opacity: 0; }
-    .photo-flash.flash { animation: exposure .45s ease-out both; }
-    @keyframes exposure { 15% { opacity: .86; } }
-    .photo-finish { z-index: 6; inset: 62px 8px 8px; border: 2px solid #fff5e3; box-shadow: 0 0 0 5px #3b23373b; }
-    .photo-finish .photo-winner {
-      position: absolute; right: 4%; bottom: 14%; width: min(41%, 180px); aspect-ratio: 720 / 684;
-      filter: drop-shadow(0 3px 10px #34202b80);
-    }
-    .photo-finish > span:last-child {
-      position: absolute; bottom: 0; left: 0; background: #fff1d8; color: #4d293d;
-      border-inline-end: 3px solid #bb8d50; padding: 3px 9px;
-      font-size: clamp(.72rem, 4cqi, .94rem); font-weight: 700;
-    }
-    .course:is([data-paused], [data-freeze]) *, .race-paused .foil i { animation-play-state: paused !important; }
-    .broadcast-footer { flex: 0 0 auto; min-width: 0; }
-    .commentary-box, .finish-board { border: 1px solid #ad8860; background: #281820; }
-    .commentary-bar {
-      display: flex; justify-content: space-between; align-items: center; height: 32px;
-      padding: 0 7px; border-bottom: 1px solid #896049; background: linear-gradient(95deg, #513041, #39202b);
-    }
-    .commentary-bar > span:first-child { padding: 1px 7px; background: #e3c494; color: #402431; font-size: .65rem; font-weight: 700; letter-spacing: .13em; }
-    .course-data { color: #e8c9a1; font-size: .66rem; margin-left: auto; }
-    .skip-race { min-height: 44px; position: relative; padding: 0 4px; margin-left: 9px; border: 0; background: transparent; color: #ffe3b6; font-size: .67rem; }
-    .caption-line { display: grid; align-content: center; min-height: 70px; padding: 5px 8px; text-align: left; }
-    .caption-line p { font-size: clamp(.77rem, 3.9cqi, .99rem); line-height: 1.5; animation: ink-in .26s var(--ease) both; }
-    .caption-line .ph { max-width: 100%; white-space: normal; overflow-wrap: normal; }
-    .caption-line mark { color: #f5cd83; background: none; }
-    .finish-board {
-      padding: 6px 7px 7px; color: #ffce84; animation: ink-in .44s var(--ease) both;
-      background: radial-gradient(circle, #ffce8017 .55px, transparent .8px) 0 0 / 4px 4px, #261920;
-    }
-    .finish-heading { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #996f58; padding-bottom: 4px; color: #e7c596; font-size: .65rem; letter-spacing: .12em; }
-    .lamp {
-      display: inline-block; padding: 1px 8px 2px; color: #fff5e2; background: #813445;
-      border: 1px solid #b97671; box-shadow: inset 0 0 7px #f5857957, 0 0 7px #e7776654;
-      font-size: .69rem; font-weight: 700; line-height: 1.5; letter-spacing: .12em;
-    }
-    .payout-lamp:not(.decided) { background: #315372; border-color: #7d9cb4; }
-    .finish-table { overflow: auto; }
-    .finish-board table { width: 100%; border-collapse: collapse; font-size: clamp(.62rem, 3.1cqi, .82rem); }
-    .finish-board :is(td, th) { height: 23px; border-bottom: 1px solid #7f5b526b; padding: 0 3px; white-space: nowrap; }
-    .finish-board td:last-child { text-align: right; color: #ebbb7c; font-size: .89em; }
-    .finish-board th { text-align: left; font-weight: 600; }
-    .finish-heading .lamp { animation: board-row .38s ease both; }
-    .finish-board tr { animation: board-row .45s ease-out calc(var(--row) * .12s) both; }
-    .finish-board tr:first-child { color: #fff0bc; background: #a678362b; }
-    .finish-board .bib { width: 17px; height: 17px; font-size: .79rem; vertical-align: middle; }
-    .finish-bag { width: 33px; height: 31px; margin-left: auto; }
-    .finish-board .action { width: 100%; min-height: 44px; margin-top: 5px; padding-block: 4px; border-color: #b98765; }
-    @keyframes board-row { from { opacity: .11; } 62% { opacity: .85; } }
+    .payout { min-height: 100svh; }
+    .wager-ticket { position: relative; margin-top: 22px; padding: 24px 12px 12px; text-align: left; }
+    .wager-serial { position: absolute; right: 9px; top: 2px; }
+    .wager-selection { display: flex; align-items: center; gap: 9px; line-height: 1.45; padding-right: 78px; }
+    .wager-stamp { position: absolute; right: 10px; bottom: 5px; rotate: -13deg; font-size: 20px; font-weight: 700; border: 2px solid currentColor; border-radius: 8px; background: rgba(34,22,30,.88); padding: 2px 6px; animation: imprint 200ms var(--ease) both; }
+    .hit-stamp { color: #ffa5a0; }
+    .miss-stamp { color: #d2cbca; }
+    .payout-sequence, .payout-final { margin-top: 22px; }
+    .payout-final .actions { margin-top: 14px; }
+    .payout-prize { font-weight: 700; }
+    .payout-card { padding: 14px 12px; }
+    .payout-bonus { margin-top: 4px; line-height: 1.6; }
+    .lamp { display: inline-block; padding: 2px 12px; border: 1px solid var(--gold); border-radius: 999px; background: var(--red); }
+    .lamp.decided { background: #295442; }
+    .payout-message { margin-top: 5px; min-height: 3.6em; }
 
-    .wager-ticket {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      margin: 17px auto 0;
-      padding: 9px 5px;
-      border: 3px double #a58464;
-      background: repeating-linear-gradient(55deg, #b997742b 0 1px, transparent 1px 5px), #fbf1db;
-      font-size: clamp(.7rem, 3.8cqi, .89rem);
+    .result { padding: 0; }
+    .result-hero {
+      height: 100svh; display: flex; flex-direction: column; align-items: center;
+      padding: calc(var(--top) + clamp(48px, 7svh, 78px)) max(var(--left), var(--gutter)) calc(var(--bottom) + 24px) max(var(--right), var(--gutter));
     }
-    .losing-ticket { filter: saturate(.5); animation: lose-ticket .55s var(--ease) both; }
-    @keyframes lose-ticket { 25%,65% { transform: translateX(-3px); filter: saturate(1); } 45%,85% { transform: translateX(3px); } }
-    .payout-sequence { margin-top: 12px; min-height: 80px; }
-    .miss-text { color: #725a57; font-size: 1.2rem; }
-    .payout-message { margin-top: 5px; font-size: .83rem; color: var(--red); }
-    .payout-final { margin-top: 13px; }
-    .hit-stamp {
-      display: inline-block;
-      padding: 2px 12px 5px;
-      border: 4px double #977039;
-      color: #82561f;
-      background: repeating-linear-gradient(106deg, #fff9e56e 0 1px, transparent 1px 6px), #ebcc87;
-      box-shadow: inset 0 0 0 2px #fff1b88c;
-      font-size: clamp(1.62rem, 8cqi, 2rem);
-      font-weight: 700;
-      line-height: 1.36;
-      transform: rotate(-9deg);
-      animation: stamp-in .52s var(--ease) both;
-    }
-    .payout-prize { margin: 10px 0 5px; font-size: clamp(.79rem, 4.1cqi, .98rem); font-weight: 700; }
+    .result-hero .large, .result-hero .fine { margin-top: 5px; }
+    .result-hint { margin-top: auto; }
+    .result-hint span { display: block; animation: down-once 900ms var(--ease) 500ms both; }
+    @keyframes down-once { from { translate: 0 -7px; } }
+    .result-details { padding: 24px var(--gutter) calc(var(--bottom) + 24px); background: linear-gradient(transparent, rgba(24,15,27,.76)); }
+    .letter { padding: 28px; text-align: left; line-height: 2; }
+    .letter .gap { height: 1em; }
+    .result-details .fine, .result-details .actions { margin-top: 12px; }
+    #notification:empty { display: none; }
+    .result-details .actions { gap: 4px; }
 
-    .sheet:not(.race) {
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23paper)' opacity='.13' d='M0 0h160v160H0z'/%3E%3C/svg%3E"),
-        radial-gradient(ellipse at 46% 26%, #fff8ec 18%, transparent 78%), #eee0c9;
-      box-shadow: inset 0 0 29px #88603932, 0 20px 54px #10070b59;
+    .race-media { z-index: 2; transition: opacity 600ms var(--ease); overflow: hidden; background: #24161e; }
+    .race-media img, .race-media video { object-fit: cover; object-position: 50% 60%; }
+    .race-media video { opacity: 0; transition: opacity 180ms var(--ease); }
+    .race-media video.visible { opacity: 1; }
+    .race-media::after { z-index: 3; }
+    .race-live .scene-inner::after, .race-live .snow { display: none; }
+    .race-live, .race-live body { overflow: hidden; }
+    .race { height: 100svh; position: relative; overflow: hidden; transition: opacity 600ms var(--ease); isolation: isolate; }
+    .race.settled, .race-media.settled { opacity: 0; }
+    .race-live .nav { top: calc(var(--top) + 88px); padding-top: 0; }
+    .skip-spacer { height: 44px; }
+    .race #screen-title { font-weight: 700; font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .race-hud { position: relative; z-index: 2; padding: calc(var(--top) + 18px) max(var(--right), 13px) 0 max(var(--left), 13px); }
+    .broadcast-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 5px; }
+    .broadcast-name { display: flex; align-items: center; gap: 5px; }
+    .broadcast-head .ribbon { width: 95%; height: 18px; }
+    .live { padding: 1px 7px; font: italic 500 13px/1.65 var(--latin); white-space: nowrap; }
+    .live i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; vertical-align: .2em; background: var(--cream); animation: live-dot 1.6s ease-in-out infinite alternate; }
+    @keyframes live-dot { from { opacity: .4; } }
+    .distance { font-size: 16px; text-align: right; white-space: nowrap; }
+    .distance strong { font: italic 500 20px/1 var(--latin); }
+    .rank-bibs { position: relative; width: 190px; height: 24px; margin: 1px 0 0 auto; }
+    .rank-bibs .bib { position: absolute; left: 0; top: 0; transition: transform 250ms var(--ease); }
+    .rank-bibs .chosen { background: var(--gold); box-shadow: var(--glow); }
+    .rank-bibs .retired { opacity: .45; }
+    .race-notices { display: grid; justify-items: end; gap: 3px; margin-top: 52px; }
+    .withdrawn, .race-results { padding: 2px 7px; font-size: 13px; }
+    .withdrawn { color: #8c141c; background: var(--cream); border-radius: 5px; text-shadow: none; }
+    .review { position: absolute; left: 50%; top: calc(var(--top) + 110px); translate: -50% 0; font-size: 13px; white-space: nowrap; }
+    .race-bottom {
+      position: absolute; z-index: 2; inset: auto max(13px, var(--right)) calc(var(--bottom) + 10px) max(13px, var(--left));
+      display: grid; gap: 4px; justify-items: center;
     }
-    .sheet::before {
-      background:
-        radial-gradient(closest-side, #b58b58 65%, transparent 75%) top left / 6px 6px,
-        radial-gradient(closest-side, #b58b58 65%, transparent 75%) top right / 6px 6px,
-        radial-gradient(closest-side, #b58b58 65%, transparent 75%) bottom left / 6px 6px,
-        radial-gradient(closest-side, #b58b58 65%, transparent 75%) bottom right / 6px 6px;
-      background-repeat: no-repeat;
-    }
-    .sheet > :is(.kicker, .question-intro, .flourish, h1, h2) { animation: ink-in .36s .05s var(--ease) backwards; }
-    .sheet > :is(.body-copy, .cover-greeting, .certificate, .entry-paper, .ticket) { animation: ink-in .38s .12s var(--ease) backwards; }
-    .sheet > .actions { animation: ink-in .35s .20s var(--ease) backwards; }
-    .ph { max-width: 100%; white-space: normal; overflow-wrap: normal; }
-    .cover h1 {
-      color: #78512c;
-      background: linear-gradient(112deg, #78512c 33%, #b48847 43%, #fff0ad 48%, #a27338 54%, #78512c 66%) 100% / 310% 100%;
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      animation: ink-in .36s .05s var(--ease) backwards, gilt 8s ease-in-out infinite;
-    }
-    @keyframes gilt { 0%, 34% { background-position-x: 100%; } 73%, 100% { background-position-x: 0%; } }
-    .cover-greeting { margin-top: 12px; letter-spacing: 0; color: #682d40; font-weight: 700; font-size: clamp(.91rem, 5cqi, 1.12rem); }
-    .cover .body-copy { margin-top: 3px; }
-    .cover-gift { position: relative; width: 46%; margin: 2px auto 0; }
-    .cover-gift::before {
-      content: ""; position: absolute; inset: auto 10% 4% 10%; height: 12%;
-      background: radial-gradient(ellipse, #76513e40, transparent 72%);
-    }
-    .cover-gift .sprite { scale: 1.12; animation: gift-float 5s ease-in-out infinite; }
-    @keyframes gift-float { 50% { transform: translateY(-6px) rotate(-1deg); } }
-    .cover .seal-actions { margin-top: 1px; justify-content: center; }
-    .seal {
-      display: flex; align-items: end; justify-content: center; isolation: isolate; position: relative;
-      width: 92px; height: 112px; padding: 0; border: 0; background: transparent;
-      color: var(--red); font-weight: 700; font-size: .76rem; line-height: 1.25;
-    }
-    .seal::before {
-      content: ""; position: absolute; inset: 4px 4px 24px; border: 1px solid #af7b35;
-      border-radius: 50%; opacity: 0; pointer-events: none;
-      animation: seal-ring 2.4s ease-out infinite;
-    }
-    @keyframes seal-ring {
-      12% { opacity: .8; } 75%, 100% { transform: scale(1.29); opacity: 0; }
-    }
-    .opening .seal::before { animation: none; }
-    .seal i {
-      position: absolute; inset: 0 0 20px; z-index: -1; pointer-events: none; border-radius: 50%;
-      background: radial-gradient(circle at 37% 27%, #a8535e, #7b3045 54%, #421827);
-      filter: drop-shadow(0 3px 3px #4f273e57);
-    }
-    .art-seal .seal i { background: url("art/seal.webp") center / contain no-repeat; }
-    .cover-sound {
-      min-height: 44px; padding: 0 9px; border: 0; background: transparent;
-      color: #754b47; font-size: .74rem; text-decoration: underline; text-underline-offset: 4px;
-    }
-    .cover-sound:active { transform: translateY(1px); }
-    .cover-detail { margin-top: 1px; }
-    .paper-corners { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-    .art-corner .paper-corners::before, .art-corner .paper-corners::after {
-      content: ""; position: absolute; top: 3px; width: 56px; aspect-ratio: 360 / 355;
-      background: url("art/corner.webp") center / contain no-repeat;
-    }
-    .paper-corners::before { left: 3px; }
-    .paper-corners::after { right: 3px; transform: scaleX(-1); }
-    .peek {
-      position: absolute; right: 11%; top: -47px; width: 76px; height: 55px;
-      overflow: hidden; pointer-events: none;
-    }
-    .peek-screen .shell::before { min-height: 51px; }
-    .peek .two-frames, .pledge-portrait .two-frames { animation: stride-frames 1s steps(2) infinite; }
-    .pledge-portrait { width: min(50%, 148px); margin: -10px auto 4px; }
-    .seal i:first-child { clip-path: polygon(0 0, 58% 0, 47% 32%, 55% 49%, 42% 71%, 49% 100%, 0 100%); }
-    .seal i:nth-child(2) { clip-path: polygon(57% 0, 100% 0, 100% 100%, 48% 100%, 41% 71%, 54% 49%, 46% 32%); }
-    .opening .seal i:first-child { --split: -1; }
-    .opening .seal i:nth-child(2) { --split: 1; }
-    .opening .seal i { animation: seal-break .74s var(--ease) forwards; }
-    .opening .seal span { animation: seal-ink .4s ease forwards; }
-    .opening.cover { overflow: hidden; animation: open-card .9s var(--ease) forwards; }
-    @keyframes seal-break { to { opacity: 0; transform: translate(calc(22px * var(--split)), 16px) rotate(calc(23deg * var(--split))); } }
-    @keyframes seal-ink { to { opacity: 0; transform: translateY(3px); } }
-    @keyframes open-card {
-      52% { transform: none; }
-      to { transform: perspective(650px) rotateY(-14deg) translateY(-11px); opacity: .22; }
-    }
-    .snow { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
-    .course .snow { z-index: 12; }
-    #ambient-snow .distant i { --drop: 53vh; }
-    #ambient-snow .near i { --drop: 68vh; }
-    .snow i {
-      position: absolute; left: var(--x); top: var(--y); width: 2px; height: 2px;
-      background: #fff5e6; border-radius: 50%; opacity: .42; box-shadow: 0 0 3px #ece0d4;
-      animation: snowfall var(--fall) var(--delay) linear infinite;
-    }
-    .snow.near i { width: 4px; height: 4px; --wind: -31px; --drop: 108px; }
-    .snow.near i:nth-child(4n) { width: 5px; height: 5px; filter: blur(.6px); }
-    @keyframes snowfall {
-      from { opacity: 0; transform: translate(12px, -30px); }
-      28%, 72% { opacity: .78; }
-      to { opacity: 0; transform: translate(var(--wind, -20px), var(--drop, 69px)); }
-    }
-    .sprite {
-      display: block; position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1;
-    }
-    .sprite::before {
-      content: ""; position: absolute; inset: 25%; background: var(--frame, #d1ac71);
-      border-radius: 50%; border: 1px solid #775b50a5;
-    }
-    .sprite img {
-      position: absolute; inset: 0 auto auto 0; width: 100%; height: 100%; max-width: none; opacity: 0;
-    }
-    .sprite img.two-frames { width: 200%; }
-    .sprite.is-loaded::before { opacity: 0; }
-    .sprite.is-loaded img { opacity: 1; }
-    .sprite img { object-fit: contain; }
-    .sprite img.two-frames { object-fit: fill; }
-    .prelude .kicker { font: 600 .82rem/1.5 var(--serif); letter-spacing: .07em; }
-    .prelude .body-copy { font-size: clamp(.78rem, 3.95cqi, .91rem); }
-    .paddock {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 64px)); justify-content: center;
-      gap: 7px 5px; margin-top: 15px; padding: 5px 3px 9px;
-      border-block: 1px solid #b69468; background: linear-gradient(0deg, #b8946e22, transparent 45%, #fff5e355);
-    }
-    .paddock-label {
-      grid-column: 1 / -1; color: var(--bronze); font-size: .72rem; letter-spacing: .12em;
-    }
-    .paddock .sprite { background: radial-gradient(ellipse 48% 12% at 50% 93%, #80544149, transparent); }
-    .paddock .bib { width: 20px; height: 19px; margin-top: 2px; }
-    .paddock .sprite:has(.two-frames) { animation: stride-lift 1s steps(2) var(--delay) infinite; }
-    .paddock .two-frames { animation: stride-frames 1s steps(2) var(--delay) infinite; }
+    .caption-line { width: 100%; min-height: 4.5em; display: grid; place-items: center; padding: 6px 7px; line-height: 1.45; }
+    .caption-line p { animation: caption-in 150ms var(--ease) both; }
+    @keyframes caption-in { from { opacity: 0; } }
+    .skip { justify-self: end; }
+    .race-winner { position: absolute; z-index: 2; top: calc(var(--top) + 196px); left: 0; width: 100%; font-weight: 700; }
+    .race-event { position: absolute; z-index: 1; inset: 0; pointer-events: none; display: grid; place-items: center; }
+    .race-expiry { border: 3px solid #ffa5a0; padding: 3px 13px; color: #ffa5a0; background: rgba(34,22,30,.77); font-weight: 700; rotate: -13deg; animation: imprint 160ms var(--ease) both; }
+    .battery { position: relative; width: 54px; height: 29px; border: 3px solid var(--cream); border-radius: 4px; background: rgba(34,22,30,.56); animation: battery-blink 800ms steps(1) both; }
+    .battery::after { content: ""; position: absolute; top: 5px; left: 100%; width: 7px; height: 12px; background: var(--cream); }
+    @keyframes battery-blink { 25%, 75%, 100% { opacity: 0; } 0%, 50% { opacity: 1; } }
+    .race-flash { animation: flash 120ms linear both; }
+    .race-finish-flash { animation: flash 120ms linear 2 both; }
+    @keyframes flash { from { background: rgba(255,255,255,.86); } to { background: transparent; } }
+    .race-noise { background: repeating-linear-gradient(transparent 0 3px, rgba(250,247,255,.3) 4px 5px), repeating-conic-gradient(rgba(108,62,103,.55) 0% 25%, rgba(28,19,26,.5) 0% 50%) 0 0 / 49px 25px; animation: interference 400ms steps(1) 3 both; }
+    @keyframes interference { 0% { opacity: .72; } 29%, 100% { opacity: 0; } }
+    .race-paused .race * { animation-play-state: paused; }
+
     @media (max-width: 350px) {
-      .prelude { padding-block: 20px; }
-      .prelude .body-copy { margin-top: 10px; line-height: 1.75; }
-      .prelude .actions { margin-top: 15px; }
+      h1, h2, .headline { font-size: 26px; }
+      .entry-copy strong { overflow-wrap: anywhere; }
+      .race-entry { grid-template-columns: 56px 21px minmax(0,1fr) auto; gap: 4px; }
     }
-    .race-entry::after {
-      content: ""; position: absolute; inset: 0; opacity: 0; pointer-events: none;
-      background: linear-gradient(101deg, transparent, #f8e2a0a0 45%, #fffbdfb8 58%, transparent 88%);
+    @media (max-height: 650px) {
+      .cover { padding-top: calc(var(--top) + 49px); }
+      .cover-controls { margin-bottom: 0; }
+      .question, .prelude { padding-top: calc(var(--top) + 45px); }
+      .prelude { gap: 3px; }
+      .prelude .ribbon { height: 14px; }
+      .prelude .body-copy { line-height: 1.5; }
     }
-    .entry-intro .race-entry::after { animation: show-entry .52s calc(var(--row) * .11s) both; }
-    @keyframes show-entry { 42% { opacity: .8; } }
-    .race-entry:active, .seal:active, .sound-choice button:active,
-    .sound-toggle:active, .skip-race:active { translate: 0 1px; }
-    .wager-ticket {
-      position: relative; display: block; min-height: 118px; width: calc(100% + 12px); margin-inline: -6px; padding: 4px 9px 31px;
-      background: #fff3d8;
-    }
-    .wager-ticket::before, .wager-ticket::after {
-      content: ""; position: absolute; top: 20px; width: 10px; height: 10px;
-      border: 1px solid #ac8c68; border-radius: 50%; background: #f2e6d1;
-    }
-    .wager-ticket::before { left: -6px; }
-    .wager-ticket::after { right: -6px; }
-    .wager-serial { display: block; font: 600 .81rem/1.6 var(--display); letter-spacing: .11em; color: #77563d; border-bottom: 1px dashed #997455; }
-    .wager-selection { display: flex; align-items: center; gap: 6px; padding-top: 5px; text-align: left; }
-    .wager-portrait { flex: 0 0 56px; width: 56px; }
-    .wager-stamp { position: absolute; right: 8%; bottom: -9px; }
-    .wager-stamp.hit-stamp { font-size: 1.33rem; }
-    .miss-stamp {
-      color: #493b41; border: 3px double; padding: 1px 7px; font-weight: 700;
-      font-size: 1.03rem; line-height: 1.6; transform: rotate(-9deg); animation: stamp-in .38s var(--ease) both;
-    }
-    .payout-final { margin-top: 24px; }
-    .ticket-face > .ticket-bag { width: 62%; aspect-ratio: 720 / 684; margin: 0 auto; }
-    .letter {
-      padding: .78rem 10px .9rem 14px; border: 1px solid #c0a47b;
-      background: repeating-linear-gradient(transparent 0 calc(1.68rem - 1px), #b995772e calc(1.68rem - 1px) 1.68rem) 0 .65rem, #fff8e984;
-    }
-    .letter .gap { height: 1.68rem; }
     @media (prefers-reduced-motion: reduce) {
-      *, ::before, ::after { animation: none !important; transition: none !important; }
-      .foil { display: none; }
+      *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+      .snow { display: none; }
     }
   </style>
 </head>
 <body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c1.2 7.4 4.6 10.8 12 12-7.4 1.2-10.8 4.6-12 12C10.8 16.6 7.4 13.2 0 12 7.4 10.8 10.8 7.4 12 0Z" fill="currentColor"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 12"><path d="M1 6h21m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
-    <symbol id="speaker" viewBox="0 0 24 24">
-      <path d="M3 9h4l5-4v14l-5-4H3Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.3"/>
-      <path class="sound-waves" d="M15 9q4 3 0 6m3-9q7 6 0 12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"/>
-      <path class="sound-slash" d="m15 9 6 6m0-6-6 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.3"/>
-    </symbol>
-  </svg>
-  <div id="ambient-snow" aria-hidden="true"></div>
-  <div class="shell">
-    <header class="masthead">
-      <button class="back" id="back" type="button" hidden>← もどる</button>
-      <button class="sound-toggle" type="button" data-action="toggleSound" aria-label="音なし">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#speaker"/></svg><span>音なし</span>
-      </button>
-      <span lang="en">Private Correspondence</span>
-      <svg class="masthead-mark" aria-hidden="true"><use href="#spark"/></svg>
-    </header>
-    <main id="app"></main>
-    <footer class="colophon" aria-hidden="true"><svg><use href="#spark"/></svg></footer>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-outer"><div class="photo"></div><div class="photo"></div></div>
+    <div class="scene-inner">
+      <div class="photo"></div><div class="photo"></div>
+      <div class="race-media" hidden>
+        <img width="720" height="1280" decoding="async" alt="">
+        <video muted playsinline preload="auto" disablepictureinpicture></video>
+        <video muted playsinline preload="auto" disablepictureinpicture></video>
+      </div>
+    </div>
   </div>
-  <div class="foil" id="foil" aria-hidden="true"></div>
-  <div class="viewport-edges" id="viewport-edges" aria-hidden="true"></div>
-  <noscript><p>招待状を開くには、ブラウザで JavaScript を有効にしてください。</p></noscript>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div id="frame">
+    <nav class="nav" aria-label="操作">
+      <button type="button" id="back" class="text-button" hidden>← もどる</button>
+      <button type="button" class="text-button sound-toggle" data-action="toggleSound">♪ <span>音なし</span></button>
+    </nav>
+    <main id="app"></main>
+  </div>
+  <div class="foil" aria-hidden="true"></div>
+  <div class="errors" hidden><div class="error-stack"></div></div>
   <script>
-    "use strict";
 
     const app = document.getElementById("app");
     const back = document.getElementById("back");
-    const foil = document.getElementById("foil");
-    const edges = document.getElementById("viewport-edges");
-    const viewport = window.visualViewport;
+    const nav = back.parentElement;
+    const foil = document.querySelector(".foil");
+    const errors = document.querySelector(".errors");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const storageKey = "akichan-cup-v3";
+    const easing = "cubic-bezier(.22,.61,.36,1)";
+    const storageKey = "akichan-cup-v5";
+
     const routeOrder = ["cover", "q1", "q2", "certificate", "q3", "accepted", "prelude", "bet", "race", "payout", "result"];
     const hashes = ["cover", "q1", "q2", "q3", "prelude", "bet", "race", "payout", "result"];
     const escapeNotes = [
@@ -1124,7 +360,6 @@
       "潔白だから押せない仕様です", "粘るねえ笑", "あきちゃん、しつこいぞ🥺", "そろそろ信じてみない？",
       "次で最後ね", "ということで、潔白です🥰"
     ];
-    const noLabels = ["いいえ", "ほんとに？🥺", "もう一回考えて", "トナカイは俺がやるから", "心の中でコスプレはナシ", "……"];
 
     function newSession() {
       const random = crypto.getRandomValues(new Uint32Array(4));
@@ -1167,10 +402,6 @@
     let availableAt = 0;
     let transitionTimer;
     let foilTimer;
-    let flyingRunner;
-    let runnerAnimation;
-    let pointerFled = false;
-    let keyboardRunner = null;
 
     function save() {
       try { sessionStorage.setItem(storageKey, JSON.stringify(session)); } catch {}
@@ -1188,13 +419,6 @@
       return text.replace(/🥰|🥺|😌|☺️|❤️|🎅/gu, '<span class="emoji">$&</span>');
     }
 
-    function icon(id, className = "") {
-      return `<svg class="${className}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
-    }
-
-    function action(label, command, classes = "", arrow = false) {
-      return `<button type="button" class="action ${classes}" data-action="${command}"><span>${emoji(label)}</span>${arrow ? icon("arrow", "arrow") : ""}</button>`;
-    }
 
     function ph(text) {
       return text.split("<br>").map(line => line.includes("|")
@@ -1202,277 +426,179 @@
         : emoji(line)).join("<br>");
     }
 
-    function heading(label, title, tag = "h2", intro = "") {
-      return `<p class="kicker" lang="en">${label}</p>
-        <div class="flourish">${icon("spark")}</div>
-        ${route === "accepted" ? horseArt("pledge", "pledge-portrait") : ""}
-        ${intro ? `<p class="question-intro">${intro}</p>` : ""}
-        <${tag} id="screen-title" tabindex="-1">${ph(title)}</${tag}>`;
+
+    function action(label, command, classes = "") {
+      return `<button type="button" class="action ${classes}" data-action="${command}"><span>${emoji(label)}</span></button>`;
     }
 
-    function question(number, title, content, intro = "") {
-      return heading(`No. 0${number} / 03`, title, "h2", intro) + content;
+    function textButton(label, command, classes = "") {
+      return `<button type="button" class="text-button ${classes}" data-action="${command}">${label}</button>`;
+    }
+
+    function ribbon() {
+      return `<svg class="ribbon" viewBox="0 0 240 32" aria-hidden="true" focusable="false">
+        <path d="M2 4C31 24 66 8 92 15m56 0c26-7 61 9 90-11M117 14C98-3 97 2 98 14c.5 9 12 6 19 1m6-1c19-17 20-12 19 0-.5 9-12 6-19 1m-6 2-15 13 3-7m18-6 15 13-3-7"
+          fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="15" rx="2.5" ry="3.3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      </svg>`;
+    }
+
+    function title(text, tag = "h2") {
+      return `<${tag} id="screen-title" tabindex="-1">${ph(text)}</${tag}>`;
+    }
+
+    function portrait(horse) {
+      return `<img src="img/h${horse.no}.webp" width="360" height="360" decoding="async" alt="">`;
+    }
+
+    function buttons(content) {
+      return `<div class="actions">${content}</div>`;
     }
 
     function cover() {
-      loadArt("gift");
-      return `<div class="paper-corners" aria-hidden="true"></div>
-        ${heading("A Private Invitation", `${name}へ`, "h1")}
-        <h2 class="cover-greeting">${emoji("クリスマスプレゼントだよ🥰")}</h2>
+      return `${title(`${name}へ`, "h1")}${ribbon()}
+        <p class="headline">${ph("クリスマス|プレゼントだよ🥰")}</p>
         <p class="body-copy">${ph("何がもらえるか、|楽しみにしててね。")}</p>
-        <figure class="cover-gift">${horseArt("gift")}</figure>
-        <div class="actions seal-actions">
-          <button type="button" class="seal" data-action="open"><i></i><i></i><span>あける</span></button>
-        </div>
-        <button type="button" class="cover-sound" data-action="toggleSound">♪ 音ありで楽しむ</button>
-        <p class="cover-detail" lang="en">Christmas 2026</p>`;
+        <div class="cover-controls">
+          ${action("あける", "open")}
+          ${textButton("♪ 音ありで楽しむ", "toggleSound", "cover-sound")}
+        </div>`;
+    }
+
+    function question(number, text, choices, intro = "") {
+      return `<p class="latin" lang="en">QUESTION ${number} / 3</p>${ribbon()}${intro}${title(text)}
+        <div class="question-footer">${buttons(choices)}<p class="fine reaction" role="status"></p></div>`;
     }
 
     function firstQuestion() {
-      const kirai = session.stats.kirai;
-      const tease = ["きらい😌", "ほんとは？", "大好き"][kirai];
-      return question(1, `まず確認です。<br>${name}は、|${from}のこと|好きですか？`,
-        `<div class="actions first-actions">
-          ${action("好き", "like")}
-          ${action("大好き", "love", "secondary")}
-          ${action(tease, "tease", "secondary tease")}
-        </div>
-        <p class="reaction" role="status">${kirai === 1 ? emoji("聞こえなかった🥺") : ""}</p>`, ph("プレゼントの前に、|ちょっとだけ質問です。"));
+      return question(1, `まず確認です。<br>${name}は、<br>彼氏（${from}）|のこと|好きですか？`,
+        action("好き", "like") + action("大好き", "love") + action("きらい", "tease"),
+        '<p class="fine question-intro">プレゼントの前に、ちょっとだけ質問です。</p>');
+    }
+
+    function suspectChoice() {
+      return `<div class="choice suspect-choice">${action("怪しいぞ☺️", "suspect")}</div>`;
     }
 
     function secondQuestion() {
-      const count = session.stats.ayashii;
-      return question(2, `正直に答えてね。<br>${from}のこと、|疑ってますか？`,
-        `<div class="actions">${action("信じてる", "trust")}</div>
-        <div class="escape-stage">
-          <div class="runner">
-            ${action(count === 10 ? "信じてる" : "怪しいぞ☺️", "runner", count === 10 ? "" : "secondary")}
-            <span class="runner-note" role="status">${emoji(escapeNotes[count])}</span>
-          </div>
-        </div>`);
+      return question(2, `正直に答えてね。<br>彼氏（${from}）|のこと|疑ってますか？`,
+        action("信じてる", "trust") + suspectChoice());
     }
 
     function certificate() {
       const count = session.stats.ayashii;
       const record = count ? `なお「怪しいぞ」を|${count}回押そうとした|記録が残っています。` : "一発で信じてくれました🥺";
-      return question(2, "潔白証明書", `<div class="certificate">
-        <p class="cert-name">${from} 殿</p>
-        <p>上記の者、浮気の事実は<br>一切ないことを証明します。</p>
-        <p class="micro">発行: ${name}（本人の意思により）</p>
-        <p class="micro record">${ph(record)}</p>
+      return `<div class="certificate glass">
+        ${title("潔白証明書")}
+        <p class="large">${from} 殿</p>
+        <p>${ph("上記の者、浮気の事実は|一切ないことを証明します。")}</p>
+        <p class="fine">発行: ${name}（本人の意思により）</p>
+        <p class="fine">${ph(record)}</p>
         <span class="stamp">潔白</span>
-      </div>
-      <div class="actions">${action("次へ", "next", "", true)}</div>`);
+      </div>${buttons(action("次へ", "next"))}`;
     }
 
     function thirdQuestion() {
-      const count = session.stats.santaNo;
-      return question(3, "クリスマス、|サンタさんのコスプレ|してくれますか？",
-        `<div class="actions santa-actions">
-          ${action("はい", "yes", "yes")}
-          ${count < noLabels.length ? action(noLabels[count], "no", "secondary no") : ""}
-        </div>`);
+      return question(3, "クリスマス、<br>サンタさんのコスプレ<br>してくれますか？",
+        action("はい", "yes") + `<div class="choice no-choice">${action("いいえ", "no")}</div>`);
     }
 
     function accepted() {
-      return question(3, "やったああああ🎅<br>言質いただきました。",
-        `<p class="body-copy">（めちゃくちゃ喜んでいます）</p>
-        <div class="actions">${action("次へ", "next", "", true)}</div>`);
+      return `${title("やったああああ🎅<br>言質いただきました。")}
+        <p>（めちゃくちゃ喜んでいます）</p>${buttons(action("次へ", "next"))}`;
     }
 
     function horseById(id) {
       return CONFIG.horses.find(horse => horse.id === id);
     }
 
-    const frameColors = ["#fff8e9", "#2c252a", "#a03f48", "#345776", "#e0b955", "#40614e", "#d88852", "#e7aabb"];
-    const artRequests = new Map();
-    const twoFrameArt = new Set([
-      "snack", "jewel", "coupon", "reindeer", "pledge", "secret", "love",
-      "snack_broken", "jewel_tangled", "love_carry", "reindeer_look"
-    ]);
-
-    function loadArt(id) {
-      if (artRequests.has(id)) return;
-      const image = new Image();
-      image.src = `art/${id}.webp`;
-      artRequests.set(id, image);
-      image.decode().then(() => document.documentElement.classList.add(`art-${id}`), () => {});
-    }
-
-    function preloadArt() {
-      CONFIG.horses.forEach(({ id }) => loadArt(id));
-      [...twoFrameArt, "gift", "far", "far2", "turf", "gate", "goal", "crowd",
-        "bag_snow", "love_cry", "secret_dead", "winner", "seal", "corner"].forEach(loadArt);
-    }
-
-    function horseArt(id, className = "") {
-      const twoFrames = twoFrameArt.has(id);
-      return `<span class="sprite asset-${id} ${className}" aria-hidden="true">
-        <img alt="" decoding="async" src="art/${id}.webp" ${twoFrames ? 'class="two-frames"' : ""}></span>`;
-    }
-
-    // Keep the frame-colored fallback in place until the image is decoded.
-    function revealSprites() {
-      app.querySelectorAll(".sprite img").forEach(image => {
-        image.decode().then(() => image.parentElement.classList.add("is-loaded"), () => {});
-      });
-    }
-
-    function snowfall(ambient = false) {
-      return ["distant", "near"].map((layer, depth) => `<div class="snow ${layer}" aria-hidden="true">
-        ${Array.from({ length: depth ? 12 : 23 }, (_, i) =>
-          `<i style="--x:${(i * 37 + 5 + depth * 24) % 100}%;--y:${(i * 43 + 11) % 100}%;--fall:${ambient ? (depth ? 14 : 23) + i % 7 : (depth ? 6 : 9) + i % 5}s;--delay:-${i * .81}s"></i>`
-        ).join("")}</div>`).join("");
+    function bib(horse, classes = "") {
+      return `<span class="bib ${classes}">${horse.no}</span>`;
     }
 
     function prelude() {
-      return `${heading("質問は、ここまで。", "プレゼントは、|レースで決めます。")}
-        <p class="body-copy">${ph("プレゼント候補の 8 頭が走って、|1 着になった馬が、|あきちゃんのクリスマスプレゼントになります。")}</p>
-        <p class="body-copy">${ph("あきちゃんは、勝つと思う馬に|賭けてください。")}</p>
-        <div class="paddock"><p class="paddock-label">出走 8 頭</p>${CONFIG.horses.map(horse =>
-          `<div aria-hidden="true" style="--frame:${frameColors[horse.no - 1]};--delay:-${horse.no * .13}s">${horseArt(horse.id)}${bib(horse)}</div>`
-        ).join("")}</div>
-        <div class="actions">${action("出馬表を見る", "next", "", true)}</div>`;
-    }
-
-    function bib(horse) {
-      return `<span class="bib frame-${horse.no}">${horse.no}</span>`;
+      const faces = CONFIG.horses.map(horse => `<li>${portrait(horse)}${bib(horse)}</li>`).join("");
+      return `<p class="fine">質問は、ここまで。</p>
+        ${title("プレゼントは、<br>レースで決めます。")}${ribbon()}
+        <p class="body-copy">${ph("プレゼント候補の 8 頭が走って、<br>1 着になった馬が、<br>あきちゃんの|クリスマスプレゼントになります。")}</p>
+        <p class="large"><strong>${ph("欲しいプレゼント（馬）に|賭けてください。")}</strong></p>
+        <ol class="lineup-faces">${faces}</ol>
+        ${buttons(action("出馬表を見る", "next"))}`;
     }
 
     function betting() {
-      const { title, subtitle, distance, weather, going } = CONFIG.race;
+      const { title: raceTitle, distance, weather, going } = CONFIG.race;
       const cards = CONFIG.horses.map(horse => {
-        const numericOdds = Number.isFinite(Number(horse.odds));
-        return `<button type="button" class="race-entry"
-          data-action="pickHorse" data-horse="${horse.id}" style="--frame:${frameColors[horse.no - 1]};--row:${horse.no}" aria-pressed="false">
-          ${bib(horse)}${horseArt(horse.id, "entry-portrait")}
-          <span class="entry-copy"><strong>${horse.name}</strong><span>${ph(horse.note)}</span>
-            ${horse.id === "love" ? '<span class="entry-weight">馬体重　重い（前走比 ＋∞）</span>' : ""}</span>
-          <span class="entry-odds${numericOdds ? "" : " words"}">${horse.odds}${numericOdds ? "<small>倍</small>" : ""}</span>
-          <span class="entry-mark">${horse.mark}</span><span class="bet-stamp" aria-hidden="true">単勝</span>
+        const odds = Number.isFinite(Number(horse.odds)) ? `${horse.odds}倍` : horse.odds;
+        const note = (horse.note + (horse.id === "love" ? "|馬体重　重い（前走比 ＋∞）" : ""))
+          .split("|").map(part => `<span class="note-line">${part}</span>`).join("");
+        return `<button type="button" class="glass race-entry" data-action="pickHorse" data-horse="${horse.id}" aria-pressed="false">
+          ${portrait(horse)}${bib(horse)}
+          <span class="entry-copy"><strong>${horse.name}</strong><span class="fine">${note}</span></span>
+          <span class="entry-odds"><span class="entry-mark">${horse.mark}</span> ${odds}</span>
+          <span class="bet-stamp" aria-hidden="true">単勝</span>
         </button>`;
       }).join("");
-      return `<p class="question-intro">${title} 出馬表</p>
-        <h2 id="screen-title" tabindex="-1">どの馬に賭ける？</h2>
-        <div class="entry-paper">
-          <p class="entry-title">${title}（${subtitle}）</p>
-          <p class="entry-details">芝 ${distance}m　天候: ${weather}　馬場: ${going}</p>
-          <div class="entry-columns" aria-hidden="true"><span>枠</span><span>出走馬</span><span>単勝</span><span>印</span></div>
-          ${cards}
-        </div>
-        <p class="micro entry-note">${ph("※ 本紙予想には、主催者の|強い希望が含まれています。")}</p>
-        <div class="bet-dock" hidden>
+      return `<p class="fine">${raceTitle} 出馬表</p>${ribbon()}${title("どの馬に賭ける？")}
+        <p class="fine entry-details">芝 ${distance}m　天候: ${weather}　馬場: ${going}</p>
+        <div class="entries" role="group" aria-label="出走馬">${cards}</div>
+        <p class="fine entry-note">${ph("※ 本紙予想には、主催者の|強い希望が含まれています。")}</p>
+        <div class="glass bet-dock" hidden>
           <div class="sound-choice" role="group" aria-label="実況の音">
-            <button type="button" data-action="betSound" data-sound="on">実況の音あり</button>
-            <button type="button" data-action="betSound" data-sound="off">音なし</button>
+            <button type="button" class="text-button" data-action="betSound" data-sound="on">実況の音あり</button>
+            <button type="button" class="text-button" data-action="betSound" data-sound="off">音なし</button>
           </div>
-          <p class="micro">※ 音が出ます</p>
-          ${action("この馬で勝負する", "startBet", "", true)}
+          ${action("この馬で勝負する", "startBet")}
         </div>`;
     }
 
     function paintBet() {
+      const pick = horseById(session.pick);
       app.querySelectorAll(".race-entry").forEach(card => {
-        card.setAttribute("aria-pressed", Boolean(session.pick && card.dataset.horse === session.pick));
+        card.setAttribute("aria-pressed", pick?.id === card.dataset.horse);
       });
       app.querySelectorAll("[data-sound]").forEach(button => {
         button.setAttribute("aria-pressed", (button.dataset.sound === "on") === session.sound);
       });
-      app.querySelector(".bet-dock").hidden = !horseById(session.pick);
-      document.body.classList.toggle("bet-ready", Boolean(horseById(session.pick)));
+      app.querySelector(".bet-dock").hidden = !pick;
+      document.body.classList.toggle("bet-ready", Boolean(pick));
     }
 
-    function raceHorse(horse) {
-      const { id, no } = horse;
-      const effects = {
-        jewel: '<span class="glints">✧　✦　✧</span>',
-        coupon: '<span class="expiry">期限切れ</span>'
-      };
-      const variant = { snack: "snack_broken", jewel: "jewel_tangled", love: "love_carry" }[id];
-      const alternate = { bag: "bag_snow", love: "love_cry", reindeer: "reindeer_look", secret: "secret_dead" }[id];
-      return `<div class="race-horse horse-${id}" style="--lane:${no};--frame:${frameColors[no - 1]}">
-        <span class="hoof-shadow"></span>
-        ${id === "bag" ? "" : '<span class="powder"><i></i><i></i><i></i></span>'}
-        <div class="stride">
-          <div class="horse-body">${horseArt(id)}${variant ? horseArt(variant, "variant") : ""}${alternate ? horseArt(alternate, "alternate") : ""}</div>
-          <span class="saddlecloth">${bib(horse)}${id === "love" ? bib(horseById("bag")) : ""}</span>
-          ${effects[id] || ""}
-        </div>
-      </div>`;
-    }
-
-    function winterCourse() {
-      return `<div class="course" aria-hidden="true">
-        <div class="camera">
-          <div class="far-land"></div>
-          <div class="turf"><i></i><i></i></div>
-          <div class="rear-fence"></div>
-          <div class="start-gate"></div>
-          <div class="goal-post"></div>
-          ${CONFIG.horses.map(raceHorse).join("")}
-          <div class="front-fence"></div>
-        </div>
-        ${snowfall()}
-        <div class="spectators"><i></i><i></i></div>
-        <div class="speed-lines">${Array.from({ length: 9 }, (_, i) => `<i style="--y:${28 + i * 7}%;--delay:-${i * .09}s;--length:${8 + i % 4 * 7}%"></i>`).join("")}</div>
-        <div class="signal-noise"></div>
-      </div>`;
-    }
-
-    const finish = [
-      ["bag", "", ""], ["love", "", "一心同体"], ["pledge", "", "満足"],
-      ["jewel", "", "からまり"], ["snack", "（2本）", "折れ"], ["coupon", "", "期限切れ"],
-      ["secret", "", "電池切れ"], ["reindeer", "", "サンタ捜索中", "中止"]
-    ];
+    const finishOrder = [8, 7, 5, 2, 1, 3, 6, 4];
 
     function raceScreen() {
-      const finishRows = finish.map(([id, suffix, margin, status], rank) => {
-        const horse = horseById(id);
-        return `<tr style="--row:${rank}"><td>${status || rank + 1}</td><td>${bib(horse)}</td>
-          <th scope="row">${horse.name}${suffix}</th>
-          <td>${rank === 0 ? horseArt("winner", "finish-bag") : margin}</td></tr>`;
-      }).join("");
-      const lowerThirds = CONFIG.horses.map(horse => `<div class="horse-nameplate frame-${horse.no}">
-        ${bib(horse)}<b>${horse.name}</b><span>単勝 <strong>${horse.odds}</strong></span></div>`).join("");
-      return `<figure class="broadcast-stage">
-          ${winterCourse()}
-          <header class="broadcast-head">
-            <div class="broadcast-title"><span class="on-air">生中継</span>
-              <h2 id="screen-title" tabindex="-1">${CONFIG.race.title}</h2></div>
-            <div class="broadcast-data"><p class="distance">残り <strong>1,225</strong>m</p>
-              <div class="rank-bibs" role="img" aria-label="現在の順位">${CONFIG.horses.map(bib).join("")}</div>
-              <span class="race-review lamp" hidden>審議</span>
+      const horse = selected();
+      return `<header class="race-hud">
+          <div class="broadcast-head">
+            <div>
+              <div class="broadcast-name"><span class="live lamp"><i></i> LIVE</span>${title(CONFIG.race.title)}</div>
+              ${ribbon()}
             </div>
-          </header>
-          <span class="selection-flag" aria-hidden="true"><span>▼</span> あきちゃんの馬券</span>
-          <div class="horse-nameplates" aria-hidden="true">${lowerThirds}</div>
-          <div class="photo-finish" hidden>${horseArt("winner", "photo-winner")}<span>1着 ${horseById(CONFIG.race.winner).no} ${horseById(CONFIG.race.winner).name}</span></div>
-          <div class="photo-flash" aria-hidden="true"></div>
-        </figure>
-        <div class="broadcast-footer">
-          <div class="commentary-box">
-            <div class="commentary-bar"><span>実況</span><span class="course-data">芝 1,225m ／ 雪</span>
-              <button type="button" class="skip-race" data-action="skipRace" ${session.seenRace ? "" : "hidden"}>レースを飛ばす</button>
-            </div>
-            <div class="caption-line" aria-live="${session.sound ? "off" : "polite"}" aria-atomic="true"></div>
+            <p class="distance">残り <strong>1200m</strong></p>
           </div>
-          <div class="finish-board" hidden>
-            <div class="finish-heading"><span class="lamp">確定</span><span>着順・着差</span></div>
-            <div class="finish-table"><table aria-label="確定した着順と着差"><tbody>${finishRows}</tbody></table></div>
-            ${action("払戻しへ", "showPayout", "", true)}
+          <div class="rank-bibs" role="img">${CONFIG.horses.map(entry => bib(entry, entry === horse ? "chosen" : "")).join("")}</div>
+          <div class="race-notices">
+            <p class="withdrawn" hidden></p>
+            <p class="glass race-results" hidden>1 着 8　2 着 7　3 着 5</p>
           </div>
+          <p class="lamp review" hidden>審議</p>
+        </header>
+        <div class="race-event" aria-hidden="true"></div>
+        <div class="race-winner large" hidden>優勝　ロエベノカゴバッグ${ribbon()}</div>
+        <div class="race-bottom">
+          <p class="fine">あなたの馬券: ${horse.no}番 ${horse.name}</p>
+          <div class="caption-line glass" aria-live="polite"></div>
+          ${session.seenRace ? textButton("飛ばす", "skipRace", "skip") : '<div class="skip-spacer" aria-hidden="true"></div>'}
         </div>`;
     }
 
     function payout() {
-      const horse = horseById(session.bet);
+      const horse = selected();
       const hit = horse.id === CONFIG.race.winner;
-      return `<p class="kicker">${CONFIG.race.title}</p>
-        <div class="flourish">${icon("spark")}</div>
-        <h2 id="screen-title" tabindex="-1">払戻し</h2>
-        <div class="wager-ticket ${hit ? "" : "losing-ticket"}">
-          <span class="wager-serial" lang="en">No. ${CONFIG.ticketNo}</span>
-          <div class="wager-selection">${horseArt(horse.id, "wager-portrait")}${bib(horse)}<span>単勝 ${horse.no}番 ${horse.name}</span></div>
+      return `<p class="fine">${CONFIG.race.title}</p>${title("払戻し")}${ribbon()}
+        <div class="wager-ticket glass">
+          <span class="fine wager-serial" lang="en">No. ${CONFIG.ticketNo}</span>
+          <div class="wager-selection">${portrait(horse)}<span>単勝 ${horse.no}番<br><strong>${horse.name}</strong></span></div>
           <span class="wager-stamp ${hit ? "hit-stamp" : "miss-stamp"}">${hit ? "的中" : "ハズレ"}</span>
         </div>
         <div class="payout-sequence" ${hit ? "hidden" : ""}>
@@ -1480,43 +606,33 @@
           <p class="payout-message" role="status"></p>
         </div>
         <div class="payout-final" hidden>
-          <p class="payout-prize">払戻金: ${CONFIG.prize.ticketTitle} 1個</p>
-          <p class="micro">${ph(hit ? "さすが、あきちゃん。|お目が高い。" : horse.bonus)}</p>
-          <div class="actions">${action("払戻しを受け取る", "takePrize", "", true)}</div>
+          <div class="glass payout-card">
+            <p class="large payout-prize">払戻金: ${CONFIG.prize.ticketTitle} 1個</p>
+            <p class="payout-bonus">${ph(hit ? "さすが、あきちゃん。|お目が高い。" : horse.bonus)}</p>
+          </div>
+          ${buttons(action("払戻しを受け取る", "takePrize"))}
         </div>`;
     }
 
     function result() {
       const { ticketTitle, ticketNote, handover } = CONFIG.prize;
       const link = `https://line.me/R/share?text=${encodeURIComponent(`あきちゃん杯、${selected().name}に賭けたよ！`)}`;
-      const lines = CONFIG.message.split(/\r\n|\r|\n/);
-      const letter = lines.map(line => line
+      const letter = CONFIG.message.split(/\r\n|\r|\n/).map(line => line
         ? `<p>${emoji(escapeHTML(line))}</p>`
-        : `<p class="gap" aria-hidden="true"></p>`).join("");
-      return `<div class="paper-corners" aria-hidden="true"></div><p class="kicker" lang="en">${escapeHTML(CONFIG.ticketLabel)}</p>
-        <div class="flourish">${icon("spark")}</div>
-        <p class="result-reaction">${emoji("おめでとう🥰")}</p>
-        <div class="ticket">
-          <div class="ticket-face">
-            <p class="occasion" lang="en">${escapeHTML(CONFIG.occasion)}</p>
-            <h2 id="screen-title" tabindex="-1">${escapeHTML(ticketTitle)}</h2>
-            <p class="ticket-name">${name} さま</p>
-            ${horseArt("winner", "ticket-bag")}
-            <p class="micro">${escapeHTML(ticketNote)}</p>
-            <p class="micro">${escapeHTML(handover)}</p>
-          </div>
-          <div class="ticket-stub">
-            <span class="serial" lang="en">No. ${escapeHTML(CONFIG.ticketNo)}</span>
-            <span class="micro">有効期限: ずっと</span>
-            <span class="micro">発行: 主催者</span>
-          </div>
+        : '<p class="gap" aria-hidden="true"></p>').join("");
+      return `<div class="result-hero">
+          <p class="latin" lang="en">${escapeHTML(CONFIG.occasion)}</p>
+          ${ribbon()}${title(escapeHTML(ticketTitle))}
+          <p class="large">${name} さま</p>
+          <p class="fine">${escapeHTML(ticketNote)}</p>
+          <p class="result-hint">${emoji("おめでとう🥰")}<span aria-hidden="true">↓</span></p>
         </div>
-        <blockquote class="letter">${letter}</blockquote>
-        <p class="micro notification" id="notification" role="status"></p>
-        <div class="actions">
-          <a class="action" id="share" href="${link}">LINE で報告する${icon("arrow", "arrow")}</a>
-          ${action("もう一度レースを見る", "replay", "secondary")}
-          ${action("最初からやり直す", "restart", "secondary")}
+        <div class="result-details">
+          <blockquote class="letter glass">${letter}</blockquote>
+          <p class="fine">${escapeHTML(handover)}<br>No. ${CONFIG.ticketNo}　有効期限: ずっと　発行: 主催者</p>
+          <p class="fine" id="notification" role="status"></p>
+          ${buttons(`<a class="action" href="${link}">LINE で報告する</a>
+            ${textButton("もう一度レースを見る", "replay")}${textButton("最初からやり直す", "restart")}`)}
         </div>`;
     }
 
@@ -1526,32 +642,113 @@
     };
 
     function celebrate() {
-      if (reducedMotion.matches) return;
+      if (reducedMotion.matches || session.celebrated) return;
+      session.celebrated = true;
+      save();
       const pieces = document.createDocumentFragment();
-      for (let index = 0; index < 69; index += 1) {
+      for (let index = 0; index < 36; index += 1) {
         const fleck = document.createElement("i");
         fleck.style.setProperty("--x", `${Math.random() * 100}%`);
-        fleck.style.setProperty("--size", `${2 + Math.random() * 5}px`);
-        fleck.style.setProperty("--shape", .6 + Math.random() * 1.6);
-        fleck.style.setProperty("--duration", `${1.4 + Math.random() * 1.05}s`);
+        fleck.style.setProperty("--size", `${2 + Math.random() * 4}px`);
+        fleck.style.setProperty("--duration", `${1.4 + Math.random()}s`);
         fleck.style.setProperty("--delay", `${Math.random() * .5}s`);
-        fleck.style.setProperty("--drift", `${Math.random() * 150 - 75}px`);
-        fleck.style.setProperty("--spin", `${Math.random() * 880 - 440}deg`);
-        fleck.style.setProperty("--turns", `${320 + Math.random() * 740}deg`);
+        fleck.style.setProperty("--drift", `${Math.random() * 110 - 55}px`);
         pieces.append(fleck);
       }
       foil.replaceChildren(pieces);
       foilTimer = setTimeout(() => foil.replaceChildren(), 3000);
     }
 
+    const giftPhoto = "img/bg_gift.webp";
+    const coursePhoto = "img/bg_course.webp";
+    const winnerPhoto = "img/winner.webp";
+    const photoLayers = [...document.querySelectorAll(".scene-outer, .scene-inner")]
+      .map(layer => [...layer.querySelectorAll(":scope > .photo")]);
+    let scenePhoto;
+    let photoLayer = 0;
+    let photoRevision = 0;
+    let photoFadeTimer;
+    const photoRequests = new Map();
+
+    function setScene(view) {
+      const photo = view === "result" ? winnerPhoto :
+        ["prelude", "bet", "race", "payout"].includes(view) ? coursePhoto : giftPhoto;
+      if (photo === scenePhoto) return;
+      scenePhoto = photo;
+      const revision = ++photoRevision;
+      const paint = url => {
+        if (revision !== photoRevision) return;
+        clearTimeout(photoFadeTimer);
+        const nextLayer = photoLayer;
+        photoLayers.forEach(layers => {
+          const incoming = layers[nextLayer];
+          const outgoing = layers[1 - nextLayer];
+          incoming.style.backgroundImage = `url("${url}")`;
+          incoming.style.zIndex = 1;
+          outgoing.style.zIndex = 0;
+          incoming.classList.add("current");
+        });
+        photoLayer = 1 - nextLayer;
+        photoFadeTimer = setTimeout(() => {
+          photoLayers.forEach(layers => layers[1 - nextLayer].classList.remove("current"));
+        }, reducedMotion.matches ? 0 : 400);
+      };
+      requestPhoto(photo).then(paint);
+    }
+
+    function requestPhoto(photo) {
+      if (!photoRequests.has(photo)) {
+        photoRequests.set(photo, new Promise(resolve => {
+          const image = new Image(900, 1603);
+          image.decoding = "async";
+          image.onload = () => resolve(photo);
+          image.onerror = () => resolve(giftPhoto);
+          image.src = photo;
+        }));
+      }
+      return photoRequests.get(photo);
+    }
+
+    const canvas = document.querySelector(".snow");
+    const snow = canvas.getContext("2d");
+    const flakes = Array.from({ length: 48 }, () => ({
+      x: Math.random(), y: Math.random(), size: .55 + Math.random() * 1.55,
+      speed: .012 + Math.random() * .027, alpha: .18 + Math.random() * .63
+    }));
+    let snowFrame = 0;
+    let snowTime = 0;
+
+    function drawSnow(now) {
+      const dt = snowTime ? Math.min((now - snowTime) / 1000, .05) : 0;
+      snowTime = now;
+      const { width, height } = canvas;
+      snow.clearRect(0, 0, width, height);
+      for (const flake of flakes) {
+        flake.x = (flake.x + dt * flake.speed * .4) % 1;
+        flake.y = (flake.y + dt * flake.speed) % 1;
+        snow.fillStyle = `rgba(255,250,238,${flake.alpha})`;
+        snow.beginPath();
+        snow.arc(flake.x * width, flake.y * height, flake.size, 0, Math.PI * 2);
+        snow.fill();
+      }
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    function syncSnow() {
+      cancelAnimationFrame(snowFrame);
+      snowTime = 0;
+      if (reducedMotion.matches || document.hidden || route === "race") return;
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    addEventListener("resize", syncSnow);
+    document.addEventListener("visibilitychange", syncSnow);
+    reducedMotion.addEventListener("change", syncSnow);
+
     const startPositions = CONFIG.horses.map(() => 0);
-    const horseIndex = id => CONFIG.horses.findIndex(horse => horse.id === id);
-    const carrierIndex = horseIndex(CONFIG.race.carrier);
-    const winnerIndex = horseIndex(CONFIG.race.winner);
-    const reindeerIndex = horseIndex("reindeer");
-    const secretIndex = horseIndex("secret");
     const selected = () => horseById(session.bet);
-    const numberFormat = new Intl.NumberFormat("ja-JP");
 
     function raceScript() {
       const { ayashii, kirai } = session.stats;
@@ -1590,6 +787,7 @@
         [27, "背負っていたアイガヘビーキュウ、|まだ離しません。|重い。愛が重い。", [1145, 1176, 1132, 926, 1203, 928, 1300, 1300], 3200]
       ].map(([number, text, positions, minimum, event]) => ({ number, text, positions, minimum, event, clip: clipId(number, horse.id, ayashii) }));
     }
+
 
     const recordings = new Map();
     const effects = new Map();
@@ -1990,9 +1188,9 @@
       navigator.vibrate?.(duration);
     }
 
-    function playCommentary(beat) {
+    function playCommentary(beat, offset = 0) {
       const recording = recordings.get(beat.clip);
-      if (!recording?.buffer || !soundOutput() || soundContext.state !== "running") return null;
+      if (!recording?.buffer || offset >= recording.buffer.duration || !soundOutput() || soundContext.state !== "running") return null;
       const source = soundContext.createBufferSource();
       const voiceGain = soundContext.createGain();
       source.buffer = recording.buffer;
@@ -2007,7 +1205,7 @@
         voiceGain.disconnect();
       };
       commentary = source;
-      source.start();
+      source.start(0, offset);
       return Math.max(beat.minimum, (Math.max(recording.seconds, source.buffer.duration) + .35) * 1000);
     }
 
@@ -2020,13 +1218,14 @@
       const coverButton = app.querySelector(".cover-sound");
       if (coverButton) {
         coverButton.setAttribute("aria-pressed", session.sound);
-        coverButton.textContent = session.sound ? "♪ 音あり" : "♪ 音ありで楽しむ";
+        coverButton.textContent = session.sound ? "♪ 音あり" : session.coverSoundSet ? "音なし" : "♪ 音ありで楽しむ";
       }
       race?.caption.setAttribute("aria-live", session.sound ? "off" : "polite");
       if (route === "bet") paintBet();
     }
 
     function setSound(enabled) {
+      if (route === "cover") session.coverSoundSet = true;
       if (enabled === session.sound) {
         if (enabled) primeSound();
         return;
@@ -2047,57 +1246,202 @@
       }
     }
 
-    const mix = (from, to, t) => from + (to - from) * t;
-    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
-    const ease = t => t * t * (3 - 2 * t);
-    const phase = (value, from, to) => ease(clamp((value - from) / (to - from), 0, 1));
-    const gateX = [.29, .50, .70, .33, .56, .74, .39, .63];
-    // A short hold on these shots keeps the subtitle-only race above 75 seconds even without either conditional beat.
+
     const silentHold = { 1: 400, 2: 300, 6: 300, 14: 600, 23: 600, 26: 500 };
-    const laneOffsets = [.05, -.13, .055, -.17, .07, -.16, .025, 0];
-    const featured = {
-      7: "snack", 8: "jewel", 9: "coupon", 10: "reindeer", 11: "pledge", 12: "secret", 13: "love",
-      14: "bag", 16: "snack", 17: "jewel", 18: "coupon", 19: "reindeer", 20: "secret", 21: "pledge"
-    };
+    const eventAt = { break: .19, tangle: .17, expiry: .22, exit: .64, battery: .13, photo: .64 };
+    const media = document.querySelector(".race-media");
+    const poster = media.querySelector("img");
+    const videos = [...media.querySelectorAll("video")];
+    const stills = new Map();
+    const clips = new Map();
+    let mediaPrefetch;
+    let priorityStill;
+    let suspendedRace;
+    let settleTimer;
+    let videoIndex = 0;
+
+    function cutId(number) {
+      const cut = number === 15 && session.bet === CONFIG.race.winner ? 14 : number;
+      return `c${String(cut).padStart(2, "0")}`;
+    }
+
+    async function fetchCut(id, extension) {
+      try {
+        const response = await fetch(`video/${id}.${extension}`);
+        if (!response.ok) return null;
+        const blob = await response.blob();
+        if (blob.type.startsWith("text/") || !blob.size) return null;
+        return URL.createObjectURL(blob);
+      } catch {
+        return null;
+      }
+    }
+
+    function readStill(id, urgent = false) {
+      if (stills.has(id)) return stills.get(id);
+      if (urgent && priorityStill) return null;
+      const item = { url: null };
+      item.ready = fetchCut(id, "webp").then(url => {
+        item.url = url;
+        if (priorityStill === item) priorityStill = null;
+        return url;
+      });
+      stills.set(id, item);
+      if (urgent) priorityStill = item;
+      return item;
+    }
+
+    function whenIdle() {
+      return new Promise(resolve => {
+        if ("requestIdleCallback" in window) requestIdleCallback(resolve, { timeout: 500 });
+        else setTimeout(resolve, 20);
+      });
+    }
+
+    function prefetchVideo() {
+      if (location.protocol === "file:") return;
+      mediaPrefetch ??= (async () => {
+        const saveData = () => navigator.connection?.saveData;
+        const manifest = saveData() ? Promise.resolve(null) : fetch("video/manifest.json")
+          .then(response => response.ok ? response.json() : null).catch(() => null);
+        const ids = Array.from({ length: 27 }, (_, index) => `c${String(index + 1).padStart(2, "0")}`);
+        for (const id of ids) {
+          await whenIdle();
+          const url = await readStill(id).ready;
+          if (url && race?.cut === id && !race.finished) setPoster(race, url);
+        }
+        const { clips: available } = await manifest || {};
+        for (const id of ids) {
+          if (saveData()) break;
+          if (!Number.isFinite(available?.[id]) || available[id] <= 0) continue;
+          await whenIdle();
+          const url = await fetchCut(id, "mp4");
+          if (url) clips.set(id, url);
+        }
+      })();
+    }
+
+    function playVideo(video) {
+      video.play()?.catch(() => {});
+    }
+
+    function unlockVideo() {
+      videos.forEach(playVideo);
+    }
+
+    function clearVideo(video) {
+      video.onplaying = video.onseeked = video.onerror = null;
+      video.pause();
+      video.classList.remove("visible");
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
+    }
+
+    function setPoster(run, url) {
+      if (race !== run || (poster.getAttribute("src") === url && run.posterZoom)) return;
+      run.posterZoom?.cancel();
+      poster.onerror = () => {
+        poster.onerror = null;
+        poster.src = coursePhoto;
+      };
+      poster.src = url;
+      if (run.index < 0 || reducedMotion.matches) return;
+      run.posterZoom = poster.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }],
+        { duration: run.duration, fill: "forwards", easing });
+      run.posterZoom.currentTime = run.elapsed;
+      if (document.hidden) run.posterZoom.pause();
+    }
+
+    function showCut(run, number, { stillOnly = false, offset = 0, freeze = false } = {}) {
+      const id = cutId(number);
+      run.cut = id;
+      run.posterZoom?.cancel();
+      run.posterZoom = null;
+      const still = location.protocol === "file:" ? null : readStill(id, true);
+      setPoster(run, still?.url || (location.protocol === "file:" ? `video/${id}.webp` : coursePhoto));
+      if (still && !still.url) still.ready.then(url => {
+        if (url && run.cut === id) setPoster(run, url);
+      });
+
+      const outgoing = run.video;
+      if (outgoing) {
+        outgoing.onplaying = outgoing.onseeked = null;
+        outgoing.pause();
+        outgoing.classList.remove("visible");
+        outgoing.style.zIndex = 1;
+      }
+      run.video = null;
+      run.videoFrozen = freeze;
+      const url = !stillOnly && !navigator.connection?.saveData && clips.get(id);
+      if (!url) return;
+      const video = videos[videoIndex];
+      videoIndex = (videoIndex + 1) % videos.length;
+      clearVideo(video);
+      run.video = video;
+      video.style.zIndex = 2;
+      video.muted = true;
+      const reveal = () => {
+        if (race === run && run.video === video) video.classList.add("visible");
+      };
+      if (freeze) video.onseeked = reveal;
+      else video.onplaying = reveal;
+      video.onerror = () => video.classList.remove("visible");
+      video.src = url;
+      if (offset > 0) video.currentTime = offset;
+      if (!freeze && !document.hidden) playVideo(video);
+    }
+
+    function displayRank(run, number, positions) {
+      const order = [...CONFIG.horses].sort((a, b) =>
+        positions[b.no - 1] - positions[a.no - 1] ||
+        ((a.no === 8 && number >= 23) ? -1 : (b.no === 8 && number >= 23) ? 1 : a.no - b.no));
+      const numbers = number >= 26 ? finishOrder : order.map(horse => horse.no);
+      run.rank.setAttribute("aria-label", `現在の順位 ${numbers.join("、")}`);
+      numbers.forEach((value, index) => {
+        const badge = run.rank.children[value - 1];
+        badge.style.transform = `translateX(${index * 24}px)`;
+        badge.classList.toggle("retired", (value === 4 && run.withdrawals >= 1) || (value === 6 && run.withdrawals >= 2));
+      });
+      const remaining = Math.max(0, Math.round((CONFIG.race.distance - Math.max(...positions)) / 100) * 100);
+      run.distance.innerHTML = number >= 26 ? "確定" : `残り <strong>${remaining}m</strong>`;
+    }
 
     function courseEvent(run, event) {
-      const { course } = run;
+      const motion = !reducedMotion.matches;
       switch (event) {
         case "gate":
-          course.dataset.running = "";
+          if (motion) run.overlay.classList.add("race-flash");
           playEffect("gate");
           break;
         case "break":
-          course.dataset.broken = "";
-          playEffect("snap");
-          break;
         case "tangle":
-          course.dataset.tangled = "";
+          if (motion) shake(media, 200);
+          if (event === "break") playEffect("snap");
           break;
         case "expiry":
-          course.dataset.expired = "";
+          run.overlay.innerHTML = '<strong class="race-expiry large">期限切れ</strong>';
           playEffect("stamp");
           vibrate(13);
           break;
         case "exit":
-          course.dataset.retired = "";
-          break;
         case "battery":
-          course.dataset.flat = "";
-          playEffect("powerdown");
-          break;
-        case "walk":
-          course.dataset.walking = "";
-          break;
-        case "carry":
-          course.dataset.hauling = "";
+          run.withdrawals = event === "exit" ? 1 : 2;
+          run.withdrawn.textContent = `競走中止　${event === "exit" ? 4 : 6}番`;
+          run.withdrawn.hidden = false;
+          if (event === "battery") {
+            if (motion) run.overlay.innerHTML = '<span class="battery"></span>';
+            playEffect("powerdown");
+          }
+          displayRank(run, run.beat.number, run.beat.positions);
           break;
         case "review":
           run.review.hidden = false;
           break;
         case "photo":
-          course.dataset.finished = "";
-          if (!reducedMotion.matches) run.flash.classList.add("flash");
+          if (motion) run.overlay.classList.add("race-finish-flash");
+          run.results.hidden = false;
           playEffect("roar");
           playEffect("shutter");
           run.crossed = true;
@@ -2110,235 +1454,35 @@
       }
     }
 
-    function beatCaption(text) {
-      const horse = selected();
-      return `<p>${ph(text.replaceAll(horse.name, `<mark>${horse.name}</mark>`))}</p>`;
-    }
-
     function startBeat(run, index) {
       run.index = index;
-      run.previous = run.beat || run.script[0];
       run.beat = run.script[index];
       run.elapsed = 0;
-      run.fromLens = run.lens;
       run.eventFired = false;
       run.nextHoof = 0;
-      if (run.beat.number === 14) run.course.dataset.snowed = "";
-      if (run.beat.number === 22) run.course.dataset.stretch = "";
-      run.course.dataset.beat = run.beat.number;
+      run.overlay.className = "race-event";
+      run.overlay.replaceChildren();
+      run.live.innerHTML = run.beat.number === 12 ? "調整中" : "<i></i> LIVE";
+      if (run.beat.number === 12 && !reducedMotion.matches) run.overlay.classList.add("race-noise");
       run.review.hidden = true;
-      run.photo.hidden = true;
-      run.course.removeAttribute("data-freeze");
-      run.nameplates.forEach((plate, i) => {
-        plate.classList.toggle("on-air", run.beat.number >= 7 && run.beat.number <= 14 &&
-          CONFIG.horses[i].id === featured[run.beat.number]);
-      });
-      run.caption.innerHTML = beatCaption(run.beat.text);
+      run.review.textContent = "審議";
+      run.review.classList.remove("decided");
+      run.withdrawn.hidden = true;
+      run.winner.hidden = run.beat.number !== 27;
+      const phrases = run.beat.text.split("|").map(emoji);
+      run.caption.innerHTML = `<p>${phrases.join("<br>")}</p>`;
+      const paragraph = run.caption.firstElementChild;
+      const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
+      if (paragraph.offsetHeight > lineHeight * 3 + 1) {
+        paragraph.innerHTML = phrases.join("<wbr>");
+        paragraph.style.textWrap = "balance";
+      }
       run.duration = playCommentary(run.beat) ?? (run.beat.minimum + (silentHold[run.beat.number] || 0));
+      displayRank(run, run.beat.number, run.beat.positions);
+      showCut(run, run.beat.number);
       syncRaceLoops();
       syncMusic();
       refreshMix(.04);
-    }
-
-    function displayRank(run, positions) {
-      const retired = run.course.hasAttribute("data-retired");
-      const hauling = run.course.hasAttribute("data-hauling");
-      const order = positions.map((_, index) => index).sort((a, b) => {
-        if (retired && (a === reindeerIndex || b === reindeerIndex)) return a === reindeerIndex ? 1 : -1;
-        const gap = positions[b] - positions[a];
-        if (gap) return gap;
-        if (hauling && (a === winnerIndex || b === winnerIndex)) return a === winnerIndex ? -1 : 1;
-        return a - b;
-      });
-      if (run.course.hasAttribute("data-finished")) {
-        order.splice(0, order.length, ...finish.map(([id]) => horseIndex(id)));
-      }
-      const numbers = order.map(index => CONFIG.horses[index].no);
-      const label = numbers.join("、") + (retired ? "、4番は競走中止" : "");
-      if (run.rank.dataset.order === label) return;
-      run.rank.dataset.order = label;
-      run.rank.setAttribute("aria-label", `現在の順位 ${label}`);
-      numbers.forEach((number, i) => {
-        const badge = run.rank.children[number - 1];
-        badge.style.transform = `translateX(${i * 100}%) translateX(${i * 2}px)`;
-        badge.classList.toggle("retired", retired && number === CONFIG.horses[reindeerIndex].no);
-      });
-    }
-
-    function focusHorse(number) {
-      return featured[number] || (number === 4 ? "love" : number === 15 ? session.bet :
-        [23, 25, 26, 27].includes(number) ? CONFIG.race.carrier : null);
-    }
-
-    function cameraLens(run, placements, progress) {
-      const number = run.beat.number;
-      if (reducedMotion.matches || run.finished) return [1, 0, 0];
-      let zoom = 1;
-      let target = { x: .5, y: .53 };
-      const focus = focusHorse(number);
-      if (focus) {
-        zoom = number === 23 ? mix(1.62, 1.38, phase(progress, .45, .95)) :
-          number === 26 ? 1.26 : number === 27 ? mix(1.26, 1, progress) :
-          number === 25 ? 1.52 : 1.7;
-        target = placements[horseIndex(focus)];
-      } else if (number <= 5) {
-        zoom = number === 1 ? mix(1, 1.08, progress) : number === 2 ? mix(1.08, 1.19, progress) : 1.29;
-        target = { x: number === 3 ? mix(.65, .34, progress) : number === 5 ? mix(.36, .64, progress) : .52, y: .9165 - .16 / zoom };
-      }
-      if (number === 26) target = { x: .72, y: .79 };
-      const x = clamp(.50 - target.x * zoom, 1 - zoom - .08, .06);
-      const feet = Math.min(.77 * run.height, run.height - 49) / run.height;
-      const y = clamp(feet - target.y * zoom, 1 - zoom, 0);
-      const arriving = phase(run.elapsed, 0, 620);
-      return [zoom, x, y].map((value, index) => mix(run.fromLens[index], value, arriving));
-    }
-
-    function trackFrame(run, positions, progress) {
-      const number = run.beat.number;
-      const lead = Math.max(...positions);
-      const gateBlend = number < 6 ? 0 : number === 6 ? phase(progress, 0, .67) : 1;
-      const rearShot = beat => beat.number === 14 || beat.number === 23 ||
-        (beat.number === 15 && session.bet === CONFIG.race.winner);
-      let rear = mix(Number(rearShot(run.previous) && run.previous.number !== 23), Number(rearShot(run.beat)),
-        phase(run.elapsed, 0, 660));
-      if (number === 22) rear = .84 * phase(progress, .68, 1);
-      if (number === 23) rear = mix(.84, 1, phase(run.elapsed, 0, 620)) * (1 - phase(progress, .40, .95));
-      const start = mix(.52 - lead * .0106, .52, rear);
-      const bagX = mix(gateX[winnerIndex], start + .06, gateBlend);
-      const scrollingLead = lead * (1 - rear);
-      const drift = run.turfTravel + (lead - Math.max(...run.previous.positions)) * (number === 25 ? 1.6 : 1);
-      const turfOffset = ((drift * .0041 - rear * 1.15) % 1 + 1) % 1;
-      const frontOffset = ((drift * .005 - rear * 1.4) % 1 + 1) % 1;
-      const skyline = run.finished ? 1 : clamp((drift / 1314) * (1 - rear) + rear * .04, 0, 1);
-      run.far.style.transform = `translateX(${-skyline * 51.22}%)`;
-      run.turf.style.transform = `translateX(${-50 * turfOffset}%)`;
-      run.rearFence.style.transform = `translateX(${-100 * ((turfOffset * 6) % 1) / 12}%)`;
-      run.frontFence.style.transform = `translateX(${-100 * ((frontOffset * 6) % 1) / 12}%)`;
-      run.gate.style.transform = `translateX(${(start - .52) * run.width}px)`;
-      run.gate.style.opacity = run.finished ? 0 : 1;
-      const homeStretch = number === 25 ? phase(progress, .25, 1) : Number(number > 25);
-      const winDistance = CONFIG.race.distance;
-      const line = mix(1.06, .76, homeStretch) - (number === 27 ? .25 * progress : 0);
-      run.goal.style.transform = `translateX(${(line - .76) * run.width}px)`;
-      run.goal.style.opacity = number >= 25 ? 1 : 0;
-
-      const lane = index => mix(.68 + index * .0335, .535 + index * .0545, gateBlend);
-      const exiting = number === 19 ? phase(run.elapsed, 1400, run.duration * .94) : Number(number > 19);
-      const carrying = run.course.hasAttribute("data-hauling");
-      const meeting = number === 22 ? phase(progress, .65, 1) :
-        number === 23 ? 1 - phase(progress, .35, .84) : 0;
-      const reverse = (number === 22 && progress > .06) || (number === 23 && !carrying);
-      const spot = number === 19 && run.elapsed < 1400;
-      const focus = focusHorse(number);
-      const placements = run.runners.map((runner, index) => {
-        const gap = positions[index] - scrollingLead;
-        const compress = gap < -240 ? -.72 + (gap + 240) * .0017 : gap * .003;
-        const field = .75 + compress + laneOffsets[index] * (1 - rear);
-        let x = mix(gateX[index], field, gateBlend);
-        let y = lane(index);
-        let scale = mix(.78, 1.12, index / (run.runners.length - 1));
-        let opacity = 1;
-        if (index === winnerIndex) {
-          x = bagX;
-          opacity = carrying ? 0 : 1;
-        } else if (index === carrierIndex) {
-          y = mix(y, lane(winnerIndex) - .015, meeting);
-          const approach = number === 22 ? .16 : mix(.16, 0, phase(progress, 0, .35));
-          x = mix(x, bagX + approach, meeting);
-          if (number >= 25) {
-            const reach = line + .055 + (positions[index] - winDistance) * .0038;
-            x = mix(x, reach, homeStretch);
-          }
-        } else if (index === reindeerIndex && exiting > 0) {
-          y -= exiting * .24 + Math.sin(exiting * Math.PI) * .084;
-          x += exiting * .20;
-          scale *= mix(1, .51, exiting);
-          opacity = 1 - phase(exiting, .69, 1);
-        }
-        if (run.finished && index !== carrierIndex) opacity = 0;
-        const variantSize = index === 0 && run.course.hasAttribute("data-broken") ? 1.3 :
-          index === carrierIndex && carrying ? 1.15 : 1;
-        const pace = index === 4 && run.course.hasAttribute("data-walking") ? .6 :
-          index === carrierIndex ? (number >= 23 ? .22 : .42) :
-          index === 0 ? .22 : [.22, .265, .3, .34, .3, .29][index] || .3;
-        const moving = number >= 6 && index !== winnerIndex && !run.finished &&
-          !(index === reindeerIndex && (spot || exiting >= 1)) &&
-          !(index === secretIndex && run.course.hasAttribute("data-flat"));
-        runner.classList.toggle("moving", moving);
-        runner.classList.toggle("looking", index === reindeerIndex && spot);
-        runner.classList.toggle("featured", !reducedMotion.matches && CONFIG.horses[index].id === focus);
-        runner.classList.toggle("reverse", (index === carrierIndex && reverse) ||
-          (index === reindeerIndex && exiting > 0 && exiting < .52));
-        runner.classList.toggle("behind-rail", index === reindeerIndex && exiting > .54);
-        runner.style.setProperty("--stride-time", `${pace * 2}s`);
-        runner.style.transform = `translate3d(${x * run.width}px,${y * run.height}px,0) scale(${scale})`;
-        runner.style.opacity = opacity;
-        runner.style.setProperty("--variant-size", variantSize);
-        return { x, y, scale: scale * variantSize, opacity };
-      });
-      if (carrying) placements[winnerIndex] = placements[carrierIndex];
-
-      const lens = cameraLens(run, placements, progress);
-      const [zoom, left, top] = lens;
-      run.lens = lens;
-      const shakeLength = number === 6 ? 390 : number === 18 && run.eventFired ? 310 : 0;
-      const shakeTime = number === 18 ? run.elapsed - run.duration * .22 : run.elapsed;
-      const shake = reducedMotion.matches || !shakeLength ? 0 :
-        Math.sin(shakeTime * .059) * 3.6 * (1 - clamp(shakeTime / shakeLength, 0, 1));
-      run.camera.style.transform = `translate3d(${left * 100}%,calc(${top * 100}% + ${shake}px),0) scale(${zoom})`;
-
-      const selectedPosition = placements[horseIndex(session.bet)];
-      const flagX = (selectedPosition.x * zoom + left) * run.width;
-      const flagY = (selectedPosition.y * zoom + top) * run.height - run.artSize * selectedPosition.scale * zoom * .9 - 16;
-      const edge = flagX < 8 ? "left" : flagX > run.width - 8 ? "right" : "";
-      const labelX = clamp(flagX - run.flagWidth / 2, 5, run.width - run.flagWidth - 5);
-      run.flag.style.transform = `translate3d(${labelX}px,${clamp(flagY, 65, run.height - 57)}px,0)`;
-      run.flag.dataset.edge = edge;
-      run.flag.hidden = run.finished || selectedPosition.opacity < .12;
-
-      const remaining = Math.max(0, winDistance - Math.round(lead));
-      const formatted = numberFormat.format(remaining);
-      if (run.distance.textContent !== formatted) run.distance.textContent = formatted;
-      displayRank(run, positions);
-    }
-
-    function raceMotion(run) {
-      const { beat, previous, elapsed } = run;
-      if (run.finished) {
-        trackFrame(run, run.script.at(-1).positions, 1);
-        return;
-      }
-      const progress = clamp(elapsed / run.duration, 0, 1);
-      const shooting = beat.number === 26;
-      let movement = mix(progress, ease(progress), .56);
-      if (shooting) {
-        // The finish line is reached after a brief stretch at 35% speed.
-        const slowed = clamp(progress - .44, 0, .20);
-        const frozen = clamp(progress - .64, 0, .27);
-        const crossing = (CONFIG.race.distance - previous.positions[winnerIndex]) /
-          (beat.positions[winnerIndex] - previous.positions[winnerIndex]);
-        movement = progress < .64 ? (progress - .65 * slowed) / .51 * crossing :
-          crossing + (progress - .64 - frozen) / .09 * (1 - crossing);
-      }
-      const positions = beat.positions.map((value, index) => mix(previous.positions[index], value, movement));
-      if (beat.number === 23) {
-        positions[carrierIndex] = beat.positions[carrierIndex] * phase(progress, .40, 1);
-        positions[winnerIndex] = positions[carrierIndex];
-      }
-      const eventAt = { break: .19, tangle: .17, expiry: .22, exit: .64, battery: .13, walk: .34, carry: .35, photo: .64 };
-      if (!run.eventFired && beat.event && progress >= (eventAt[beat.event] || 0)) {
-        courseEvent(run, beat.event);
-        run.eventFired = true;
-      }
-      if (beat.event === "review" && elapsed >= 850) run.review.hidden = true;
-      const freeze = shooting && progress >= .64 && progress < .91;
-      run.course.toggleAttribute("data-freeze", freeze);
-      run.photo.hidden = !freeze || progress < .685;
-      if (shooting && progress >= .85 && !run.foilReleased) {
-        run.foilReleased = true;
-        celebrate();
-      }
-      trackFrame(run, positions, progress);
     }
 
     function raceFrame(now) {
@@ -2347,77 +1491,71 @@
       const delta = run.previousTime === null ? 0 : Math.max(0, now - run.previousTime);
       run.previousTime = now;
       if (run.index === -1) {
-        if (session.sound && run.fanfareEnd === undefined) {
-          run.preroll -= delta;
-          if (run.preroll <= 0) {
-            const duration = soundContext.state === "running" ? playEffect("fanfare") : 0;
-            run.fanfareEnd = soundContext.currentTime + duration;
-          }
-        }
-        if (!session.sound || soundContext.currentTime >= run.fanfareEnd) startBeat(run, 0);
+        run.preroll -= delta;
+        if (run.preroll <= 0) startBeat(run, 0);
       } else {
         run.elapsed += delta;
         const { beat, elapsed } = run;
+        const progress = elapsed / run.duration;
+        if (!run.eventFired && beat.event && progress >= (eventAt[beat.event] || 0)) {
+          courseEvent(run, beat.event);
+          run.eventFired = true;
+        }
+        if (beat.event === "review" && progress >= .45 && !run.review.classList.contains("decided")) {
+          run.review.textContent = "確定";
+          run.review.classList.add("decided");
+        }
         const hooves = raceLoops.get("hooves");
-        if (hooves && !hooves.recorded && !run.course.hasAttribute("data-freeze") && elapsed >= run.nextHoof) {
+        if (hooves && !hooves.recorded && elapsed >= run.nextHoof) {
           const stride = beat.number === 25 ? 220 : beat.number === 21 ? 460 : 295;
           noise(.12, beat.number === 13 ? 185 : 275, .07, 0, .014, true);
           noise(.075, 345, .029, .051, .012, true);
           run.nextHoof = elapsed + stride;
         }
-        raceMotion(run);
         if (elapsed >= run.duration) {
           if (run.index === run.script.length - 1) {
             settleRace();
             return;
           }
-          const traveled = Math.max(...beat.positions) - Math.max(...run.previous.positions);
-          run.turfTravel += traveled * (beat.number === 25 ? 1.6 : 1);
           startBeat(run, run.index + 1);
         }
       }
       run.frame = requestAnimationFrame(raceFrame);
     }
 
-    function measureTrack(run) {
-      run.width = run.course.clientWidth;
-      run.height = run.course.clientHeight;
-      run.flagWidth ||= run.flag.offsetWidth;
-      run.artSize = run.runners[0].offsetWidth;
-      if (run.index === -1) trackFrame(run, startPositions, 0);
-      else raceMotion(run);
-    }
-
-    function startRace() {
+    function startRace(saved) {
       prefetchAudio();
-      const course = app.querySelector(".course");
-      const stage = app.querySelector(".broadcast-stage");
-      const script = raceScript();
-      const run = {
-        course, script, finished: false, index: -1, beat: script[0], previous: script[0],
-        elapsed: 0, previousTime: null, turfTravel: 0, lens: [1, 0, 0], fromLens: [1, 0, 0],
-        preroll: session.sound && soundContext ? (activeMusic ? 800 : 360) : 0,
-        runners: [...course.querySelectorAll(".race-horse")],
-        camera: course.querySelector(".camera"), far: course.querySelector(".far-land"),
-        turf: course.querySelector(".turf"), rearFence: course.querySelector(".rear-fence"),
-        frontFence: course.querySelector(".front-fence"),
-        gate: course.querySelector(".start-gate"), goal: course.querySelector(".goal-post"),
-        review: stage.querySelector(".race-review"), flag: stage.querySelector(".selection-flag"),
-        flash: stage.querySelector(".photo-flash"), photo: stage.querySelector(".photo-finish"),
-        nameplates: [...stage.querySelectorAll(".horse-nameplate")],
-        caption: app.querySelector(".caption-line"), rank: stage.querySelector(".rank-bibs"),
-        distance: stage.querySelector(".distance strong")
-      };
-      race = run;
-      paintSound();
-      if (!run.preroll) startBeat(run, 0);
-      measureTrack(run);
-      if ("ResizeObserver" in window) {
-        run.observer = new ResizeObserver(() => measureTrack(run));
-        run.observer.observe(course);
+      prefetchVideo();
+      media.hidden = false;
+      if (saved) {
+        race = saved;
+        showCut(race, race.beat.number, {
+          stillOnly: race.index < 0 || !race.hadVideo, offset: race.videoTime, freeze: race.videoEnded
+        });
+        if (race.index >= 0) {
+          if (race.voiceWasPlaying) playCommentary(race.beat, race.elapsed / 1000);
+          syncRaceLoops();
+          refreshMix(.04);
+        }
+        resumeRace();
+        return;
       }
-      if (document.hidden) pauseRace();
-      else run.frame = requestAnimationFrame(raceFrame);
+      const stage = app.firstElementChild;
+      const script = raceScript();
+      race = {
+        stage, script, beat: script[0], index: -1, preroll: 400, previousTime: null, withdrawals: 0,
+        caption: stage.querySelector(".caption-line"), rank: stage.querySelector(".rank-bibs"),
+        distance: stage.querySelector(".distance"), review: stage.querySelector(".review"),
+        live: stage.querySelector(".live"), overlay: stage.querySelector(".race-event"),
+        withdrawn: stage.querySelector(".withdrawn"), results: stage.querySelector(".race-results"),
+        winner: stage.querySelector(".race-winner")
+      };
+      displayRank(race, 1, startPositions);
+      showCut(race, 1, { stillOnly: true });
+      if (!document.hidden) {
+        playEffect("fanfare");
+        resumeRace();
+      }
     }
 
     function settleRace(skipped = false) {
@@ -2429,52 +1567,53 @@
         stopLoop("hooves");
       }
       race.finished = true;
-      race.beat = race.previous = race.script.at(-1);
-      race.index = race.script.length - 1;
-      race.course.dataset.finished = "";
-      race.course.dataset.beat = race.beat.number;
-      race.nameplates.forEach(plate => plate.classList.remove("on-air"));
-      race.flash.classList.remove("flash");
-      race.course.dataset.hauling = "";
-      race.course.removeAttribute("data-running");
-      race.course.removeAttribute("data-freeze");
-      race.review.hidden = race.photo.hidden = true;
+      race.posterZoom?.pause();
+      videos.forEach(clearVideo);
       session.seenRace = true;
       save();
-      app.querySelector(".race").classList.add("settled");
-      app.querySelector(".commentary-box").hidden = true;
-      app.querySelector(".finish-board").hidden = false;
-      measureTrack(race);
+      race.stage.classList.add("settled");
+      media.classList.add("settled");
       syncMusic();
       playEffect("sleigh");
-      if (document.activeElement?.closest("[hidden]")) {
-        app.querySelector('[data-action="showPayout"]').focus({ preventScroll: true });
-      }
+      settleTimer = setTimeout(() => go("payout", { animatePayout: true }), reducedMotion.matches ? 0 : 600);
     }
 
     function pauseRace() {
       if (!race || race.finished) return;
       cancelAnimationFrame(race.frame);
       race.previousTime = null;
-      race.course.dataset.paused = "";
+      race.posterZoom?.pause();
+      race.video?.pause();
       document.body.classList.add("race-paused");
     }
 
     function resumeRace() {
-      if (!race || race.finished) return;
-      race.course.removeAttribute("data-paused");
+      if (!race || race.finished || document.hidden) return;
       document.body.classList.remove("race-paused");
+      race.posterZoom?.play();
+      if (race.video && !race.videoFrozen && !race.video.ended) playVideo(race.video);
       cancelAnimationFrame(race.frame);
       race.frame = requestAnimationFrame(raceFrame);
     }
 
-    function leaveRace() {
+    function leaveRace(keepProgress) {
       if (race) {
+        pauseRace();
+        if (keepProgress && !race.finished) {
+          race.hadVideo = Boolean(race.video);
+          race.videoTime = race.video?.currentTime || 0;
+          race.videoEnded = race.videoFrozen || Boolean(race.video?.ended);
+          race.voiceWasPlaying = Boolean(commentary);
+          suspendedRace = { run: race, entry: race.entry, bet: session.bet };
+        }
         stopSound(.08);
-        cancelAnimationFrame(race.frame);
-        race.observer?.disconnect();
+        race.posterZoom?.cancel();
         race = null;
+        videos.forEach(clearVideo);
+        media.classList.remove("settled");
+        media.hidden = true;
       }
+      clearTimeout(settleTimer);
       payoutTimers.forEach(clearTimeout);
       payoutTimers = [];
       document.body.classList.remove("race-paused");
@@ -2487,11 +1626,11 @@
       const message = app.querySelector(".payout-message");
       const reveal = () => {
         app.querySelector(".payout-final").hidden = false;
-        ticket.classList.remove("losing-ticket");
         const stamp = ticket.querySelector(".wager-stamp");
+        const wasMiss = stamp.classList.replace("miss-stamp", "hit-stamp");
         stamp.textContent = "的中";
-        stamp.classList.replace("miss-stamp", "hit-stamp");
         if (animate) {
+          if (wasMiss) motion(stamp, [{ opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1 }], 200);
           payoutTimers.push(setTimeout(() => {
             playEffect("stamp");
             vibrate(19);
@@ -2535,80 +1674,60 @@
       history[method]({ sid: session.sid, view, depth, previous }, "", `#${screenHash(view)}`);
     }
 
-    let letterWatcher = null;
 
-    function render(view, { backwards = false, focus = true, lock = true, unlock = false, animatePayout = false } = {}) {
-      leaveRace();
-      letterWatcher?.disconnect();
+    function render(view, { focus = true, lock = true, unlock = false, animatePayout = false, fromHistory = false } = {}) {
+      const saved = fromHistory && view === "race" && suspendedRace?.bet === session.bet &&
+        suspendedRace.entry === history.state?.depth ? suspendedRace.run : null;
+      leaveRace(fromHistory && view !== "race");
+      if (saved || view === "race") suspendedRace = null;
       if (unlock && session.sound && !soundContext) primeSound();
       clearTimeout(transitionTimer);
       clearTimeout(foilTimer);
       foil.replaceChildren();
-      flyingRunner?.remove();
-      flyingRunner = null;
-      runnerAnimation?.cancel();
-      keyboardRunner = null;
+      questionCycle?.abort();
+      clearErrors();
+      questionCycle = new AbortController();
+      releasePress = null;
+      trickBusy = false;
+      acceptAfter = 0;
       busy = false;
       returning = false;
-      route = view;
-      session.route = view;
+      route = session.route = view;
+      if (questionStats[view]) session.stats[questionStats[view]] = 0;
       save();
 
-      const screen = screenHash(view);
-      back.hidden = view === "cover";
+      back.hidden = view === "cover" || view === "race";
       document.documentElement.classList.toggle("race-live", view === "race");
-      document.body.classList.toggle("peek-screen", ["q1", "q2", "certificate", "q3"].includes(view));
       document.body.classList.remove("bet-ready");
-      const peek = { q1: "love", q2: "jewel", certificate: "coupon", q3: "reindeer" }[view];
-      const illustration = peek ? `<div class="peek">${horseArt(peek)}</div>` : "";
-      app.innerHTML = `<section class="sheet ${screen}${backwards ? " backwards" : ""}" aria-labelledby="screen-title">${illustration}${renderRoute[view]()}</section>`;
-      revealSprites();
-      paintSound();
-      if (view === "cover") ["seal", "corner"].forEach(loadArt);
+      setScene(view);
+      syncSnow();
+      if (saved) app.replaceChildren(saved.stage);
+      else {
+        const screenClass = {
+          cover: "portrait-screen", q1: "portrait-screen question", q2: "portrait-screen question",
+          certificate: "portrait-screen centered", q3: "portrait-screen question", accepted: "portrait-screen",
+          prelude: "portrait-screen"
+        }[view];
+        app.innerHTML = `<section class="${view === "race" ? "" : "screen "}${view} ${screenClass || ""}" aria-labelledby="screen-title">${renderRoute[view]()}</section>`;
+      }
       window.scrollTo(0, 0);
       if (focus) document.getElementById("screen-title").focus({ preventScroll: true });
-      if (view === "q3") sizeSantaButtons();
-      if (["prelude", "bet", "race", "result"].includes(view)) preloadArt();
-      if (view === "bet") {
-        prefetchAudio();
-        paintBet();
-        if (!session.bettingHintSeen) {
-          app.querySelector(".entry-paper").classList.add("entry-intro");
-          session.bettingHintSeen = true;
-          save();
-        }
+      if (session.opened) prefetchVideo();
+      if (view === "bet") prefetchAudio();
+      if (view === "race") {
+        startRace(saved);
+        race.entry = history.state?.depth;
       }
-      if (view === "race") startRace();
+      paintSound();
       syncMusic();
+      if (view === "certificate") playEffect("stamp");
       if (view === "payout") startPayout(animatePayout);
       if (view === "result") {
         paintNotification();
         celebrate();
         playEffect("sleigh");
-        inkLetter();
       }
       availableAt = lock ? performance.now() + 300 : 0;
-    }
-
-    // 手紙は、画面に入った行から順に浮かび上がらせる（読む前に終わってしまわないように）。
-    function inkLetter() {
-      const lines = [...app.querySelectorAll(".letter p:not(.gap), .letter footer")];
-      letterWatcher?.disconnect();
-      if (!("IntersectionObserver" in window)) {
-        lines.forEach(line => line.classList.add("inked"));
-        return;
-      }
-      letterWatcher = new IntersectionObserver(entries => {
-        let order = 0;
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          entry.target.style.setProperty("--ink-at", `${(.12 + order * .13).toFixed(2)}s`);
-          entry.target.classList.add("inked");
-          letterWatcher.unobserve(entry.target);
-          order += 1;
-        });
-      }, { rootMargin: "0px 0px -7% 0px" });
-      lines.forEach(line => letterWatcher.observe(line));
     }
 
     function allowedRoute(view) {
@@ -2629,14 +1748,14 @@
       const entry = history.state;
       if (route === "race" && (entry?.previous !== "bet" || !entry.depth)) {
         recordRoute("replaceState", "bet", entry?.depth || 0);
-        render("bet", { backwards: true });
+        render("bet");
       } else if (entry?.depth > 0) {
         returning = true;
         history.back();
       } else {
         const previous = routeOrder[routeOrder.indexOf(route) - 1];
         recordRoute("replaceState", previous, 0);
-        render(previous, { backwards: true });
+        render(previous);
       }
     }
 
@@ -2646,8 +1765,7 @@
       const ownEntry = entry?.sid === session.sid && routeOrder.includes(entry.view) && screenHash(entry.view) === hash;
       const next = allowedRoute(ownEntry ? entry.view : entry?.sid && entry.sid !== session.sid ? "cover" : hash);
       if (!ownEntry || next !== entry.view) recordRoute("replaceState", next, 0);
-      const backwards = returning || routeOrder.indexOf(next) < routeOrder.indexOf(route);
-      render(next, { backwards });
+      render(next, { fromHistory: true });
     }
 
     function restore() {
@@ -2667,6 +1785,7 @@
       render(view, { focus: false, lock: false });
     }
 
+
     const notificationText = {
       sending: "届けています…",
       success: "ちゃんと届いたよ。",
@@ -2682,7 +1801,6 @@
       const status = document.getElementById("notification");
       status.dataset.status = job.status;
       status.innerHTML = ph(notificationText[job.status]);
-      document.getElementById("share").classList.toggle("secondary", job.status !== "failure");
     }
 
     function queueNotification(event, details = {}) {
@@ -2740,8 +1858,419 @@
       if (job.status === "sending") deliver(job);
     }
 
+
+    const questionStats = { q1: "kirai", q2: "ayashii", q3: "santaNo" };
+    let questionCycle;
+    let trickBusy = false;
+    let acceptAfter = 0;
+    let releasePress;
+
+    function react(text) {
+      app.querySelector(".reaction").innerHTML = emoji(text);
+    }
+
+    function countTrick(text) {
+      session.stats[questionStats[route]] += 1;
+      save();
+      react(text);
+    }
+
+    function wait(milliseconds, signal) {
+      return new Promise(resolve => {
+        if (signal.aborted) {
+          resolve(false);
+          return;
+        }
+        const cancel = () => {
+          clearTimeout(timer);
+          resolve(false);
+        };
+        const timer = setTimeout(() => {
+          signal.removeEventListener("abort", cancel);
+          resolve(true);
+        }, milliseconds);
+        signal.addEventListener("abort", cancel, { once: true });
+      });
+    }
+
+    function motion(element, frames, duration, options = {}) {
+      if (reducedMotion.matches) return null;
+      return element.animate(frames, { duration, easing, ...options });
+    }
+
+    function shake(element, duration) {
+      motion(element, [
+        { transform: "translateX(0)" }, { transform: "translateX(-3px)" },
+        { transform: "translateX(3px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }
+      ], duration);
+    }
+
+    async function trick(button, play) {
+      if (trickBusy) return;
+      const { signal } = questionCycle;
+      const actions = app.querySelector(".actions");
+      const restoreFocus = document.activeElement === button;
+      trickBusy = actions.inert = true;
+      try {
+        await play(signal);
+      } finally {
+        if (!signal.aborted) {
+          trickBusy = actions.inert = false;
+          acceptAfter = performance.now() + 400;
+          if (restoreFocus || errors.hidden && document.activeElement === document.body) {
+            (button.isConnected ? button : actions.querySelector('[data-action]'))?.focus({ preventScroll: true });
+          }
+        }
+      }
+    }
+
+    function playError() {
+      if (effects.get("sleigh")?.buffer) playEffect("sleigh");
+      else {
+        tone(660, .15, .06);
+        tone(880, .18, .04, .08);
+      }
+    }
+
+    async function errorWindows(copy, label, count, signal) {
+      const stack = errors.firstElementChild;
+      errors.hidden = false;
+      app.inert = nav.inert = true;
+      try {
+        for (let index = 0; index < count; index += 1) {
+          if (index && !reducedMotion.matches && !await wait(120, signal)) return;
+          if (signal.aborted) return;
+          if (stack.lastElementChild) stack.lastElementChild.inert = true;
+          stack.insertAdjacentHTML("beforeend", `<section class="error-window glass" role="alertdialog"
+            aria-modal="true" aria-labelledby="error-title-${index}" aria-describedby="error-copy-${index}" style="--offset:${(index - (count - 1) / 2) * 9}px">
+              <p class="error-title fine" id="error-title-${index}"><span aria-hidden="true">!</span>エラー</p>
+              <p class="error-copy" id="error-copy-${index}">${copy}</p>
+              <button class="action" type="button">${label}</button>
+            </section>`);
+          const close = stack.lastElementChild.querySelector("button");
+          if (index < count - 1) close.setAttribute("aria-disabled", "true");
+          close.focus({ preventScroll: true });
+          playError();
+        }
+        while (stack.lastElementChild && !signal.aborted) {
+          const dialog = stack.lastElementChild;
+          dialog.inert = false;
+          const close = dialog.querySelector("button");
+          close.removeAttribute("aria-disabled");
+          close.focus({ preventScroll: true });
+          await new Promise(resolve => {
+            const done = () => {
+              signal.removeEventListener("abort", done);
+              resolve();
+            };
+            close.addEventListener("click", done, { once: true, signal });
+            signal.addEventListener("abort", done, { once: true });
+          });
+          dialog.remove();
+        }
+      } finally {
+        if (!signal.aborted) clearErrors();
+      }
+    }
+
+    function clearErrors() {
+      errors.hidden = true;
+      errors.firstElementChild.replaceChildren();
+      app.inert = nav.inert = false;
+    }
+
+    errors.addEventListener("keydown", event => {
+      if (event.key === "Tab") {
+        event.preventDefault();
+        errors.querySelector(".error-window:last-child button")?.focus({ preventScroll: true });
+      }
+    });
+
+    function tease(button) {
+      const first = !session.stats.kirai;
+      trick(button, async signal => {
+        countTrick(first ? "打ち間違いかな？" : "聞こえなかった🥺");
+        if (first) {
+          const label = button.firstElementChild;
+          const previous = label.textContent;
+          const next = "きらいじゃない";
+          if (!reducedMotion.matches) {
+            button.classList.add("typing");
+            for (let index = previous.length - 1; index >= 0; index -= 1) {
+              if (!await wait(250 / previous.length, signal)) return;
+              label.textContent = previous.slice(0, index);
+            }
+            for (let index = 1; index <= next.length; index += 1) {
+              if (!await wait(450 / next.length, signal)) return;
+              label.textContent = next.slice(0, index);
+            }
+            button.classList.remove("typing");
+          }
+          label.textContent = next;
+          return;
+        }
+        await errorWindows("「きらい」は品切れです。", "OK", 1, signal);
+        if (signal.aborted) return;
+        button.style.pointerEvents = "none";
+        motion(button, [{ transform: "scale(1)" }, { transform: "scale(0)", opacity: 0 }], 200, { fill: "forwards" });
+        if (reducedMotion.matches || await wait(200, signal)) button.remove();
+      });
+    }
+
+    function flightTarget(button) {
+      const screen = app.firstElementChild.getBoundingClientRect();
+      const bounds = button.getBoundingClientRect();
+      const view = window.visualViewport;
+      const bottom = Math.min(screen.bottom, (view?.offsetTop || 0) + (view?.height || innerHeight)) - bounds.height - 8;
+      const top = Math.max(screen.top + 44, view?.offsetTop || 0);
+      const left = screen.left + 8;
+      const right = screen.right - bounds.width - 8;
+      const avoid = [...app.querySelectorAll(".question > :not(.question-footer), [data-action=trust], .reaction")]
+        .map(element => element.getBoundingClientRect());
+      const candidates = [];
+      for (const x of [left, (left + right) / 2, right]) {
+        for (let y = top; y <= bottom; y += 12) {
+          if (Math.abs(y - bounds.top) < 75) continue;
+          if (avoid.some(rect => x < rect.right + 5 && x + bounds.width > rect.left - 5 &&
+              y < rect.bottom + 5 && y + bounds.height > rect.top - 5)) continue;
+          candidates.push({ x: x - bounds.left, y: y - bounds.top });
+        }
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)] ||
+        { x: 0, y: app.querySelector("[data-action=trust]").getBoundingClientRect().top - bounds.top - bounds.height - 10 };
+    }
+
+    function resetSuspectButtons() {
+      app.querySelector(".question-footer .actions").innerHTML = action("信じてる", "trust") + suspectChoice();
+    }
+
+    function suspect(button) {
+      const next = session.stats.ayashii + 1;
+      if (next === 11) {
+        trust();
+        return;
+      }
+      if (next === 7 || next === 8) return;
+      trick(button, async signal => {
+        const choice = button.parentElement;
+        countTrick(escapeNotes[next]);
+        switch (next) {
+          case 1: {
+            const target = flightTarget(button);
+            const end = `translate(${target.x}px, ${target.y}px)`;
+            motion(button, [{ transform: "none" }, { transform: end }], 290);
+            button.style.transform = end;
+            if (!reducedMotion.matches) await wait(290, signal);
+            break;
+          }
+          case 2: {
+            const yes = app.querySelector("[data-action=trust]");
+            const before = [button.getBoundingClientRect(), yes.getBoundingClientRect()];
+            button.style.transform = "";
+            yes.before(choice);
+            [button, yes].forEach((option, index) => {
+              const after = option.getBoundingClientRect();
+              motion(option, [
+                { transform: `translate(${before[index].left - after.left}px, ${before[index].top - after.top}px)` },
+                { transform: "none" }
+              ], 300);
+            });
+            if (!reducedMotion.matches) await wait(300, signal);
+            break;
+          }
+          case 3: {
+            if (reducedMotion.matches) button.style.transform = "scale(.12)";
+            else motion(button, [{ transform: "none" }, { transform: "scale(.12)" }], 250, { fill: "forwards" });
+            if (!await wait(1400, signal)) return;
+            button.style.transform = "";
+            button.getAnimations().forEach(animation => animation.cancel());
+            motion(button, [{ transform: "scale(.12)" }, { transform: "none" }], 230);
+            if (!reducedMotion.matches) await wait(230, signal);
+            break;
+          }
+          case 4: {
+            const position = Math.floor(Math.random() * 6);
+            const group = document.createElement("div");
+            group.className = "split";
+            group.innerHTML = Array.from({ length: 6 }, (_, index) =>
+              index === position ? action("怪しいぞ☺️", "suspect") : action("信じてる", "trust")).join("");
+            choice.replaceWith(group);
+            motion(group, [{ opacity: 0, transform: "scale(.93)" }, { opacity: 1, transform: "none" }], 200);
+            if (!reducedMotion.matches) await wait(200, signal);
+            break;
+          }
+          case 5:
+            await errorWindows("「怪しいぞ」は、現在ご利用いただけません。", "閉じる", 3, signal);
+            if (!signal.aborted) resetSuspectButtons();
+            break;
+          case 6: {
+            button.style.transformOrigin = "top left";
+            if (!reducedMotion.matches) {
+              motion(button, [
+                { transform: "none" }, { transform: "rotate(70deg)", offset: .37 },
+                { transform: "translateY(100svh) rotate(70deg)" }
+              ], 820, { fill: "forwards" });
+              if (!await wait(1200, signal)) return;
+            }
+            choice.innerHTML = action("怪しいぞ☺️", "suspect");
+            const replacement = choice.firstElementChild;
+            motion(replacement, [{ transform: "translateY(-90svh)" }, { transform: "none" }], 320);
+            if (reducedMotion.matches || await wait(320, signal)) replacement.firstElementChild.textContent = "長押しで送信";
+            break;
+          }
+          case 9: {
+            choice.insertAdjacentHTML("beforeend", '<span class="snow-cap" aria-hidden="true"></span>');
+            const cap = choice.lastElementChild;
+            if (reducedMotion.matches) {
+              if (await wait(1800, signal)) cap.remove();
+              return;
+            }
+            motion(cap, [{ transform: "translateY(-55svh)" }, { transform: "none" }], 270);
+            if (!await wait(270, signal)) return;
+            motion(cap, [{ transformOrigin: "bottom", scale: "1" }, { transformOrigin: "bottom", scale: "1 0", opacity: 0 }], 1800, { fill: "forwards" });
+            if (await wait(1800, signal)) cap.remove();
+            break;
+          }
+          case 10:
+            button.firstElementChild.textContent = "信じてる";
+            button.dataset.action = "trust";
+            break;
+        }
+      });
+    }
+
+    function holdSuspect(button, signal) {
+      const finish = () => {
+        releasePress = null;
+        trick(button, async current => {
+          countTrick(escapeNotes[7]);
+          button.firstElementChild.textContent = "通信が混み合っています";
+          if (await wait(1200, current)) {
+            button.querySelector(".hold-ring")?.remove();
+            button.firstElementChild.innerHTML = emoji("怪しいぞ☺️");
+          }
+        });
+      };
+      if (reducedMotion.matches) {
+        finish();
+        return;
+      }
+      const yes = app.querySelector("[data-action=trust]");
+      yes.inert = true;
+      button.insertAdjacentHTML("beforeend", `<svg class="hold-ring" aria-hidden="true">
+        <rect x="1" y="1" width="99%" height="95%" rx="26" pathLength="100"/></svg>`);
+      const ring = button.lastElementChild;
+      const gauge = ring.firstElementChild.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 1 }],
+        { duration: 1150, easing: "linear", fill: "forwards" });
+      const timer = setTimeout(() => {
+        signal.removeEventListener("abort", abort);
+        finish();
+        yes.inert = false;
+      }, 1150);
+      const abort = () => {
+        clearTimeout(timer);
+        gauge.cancel();
+        ring.remove();
+        yes.inert = false;
+        releasePress = null;
+      };
+      signal.addEventListener("abort", abort, { once: true });
+      releasePress = () => {
+        signal.removeEventListener("abort", abort);
+        abort();
+        react("長押ししてね");
+      };
+    }
+
+    function disguiseSuspect(button, signal) {
+      trick(button, async current => {
+        countTrick(escapeNotes[8]);
+        button.firstElementChild.textContent = "信じてる";
+        if (reducedMotion.matches) await wait(420, current);
+        else await new Promise(resolve => {
+          releasePress = () => {
+            signal.removeEventListener("abort", releasePress);
+            releasePress = null;
+            resolve();
+          };
+          signal.addEventListener("abort", releasePress, { once: true });
+        });
+        if (!current.aborted) button.firstElementChild.innerHTML = emoji("怪しいぞ☺️");
+      });
+    }
+
+    function santaNo(button) {
+      const next = session.stats.santaNo + 1;
+      const notes = ["ほんとに？🥺", "もう一回考えて", "トナカイは俺がやるから", ""];
+      trick(button, async signal => {
+        const label = button.firstElementChild;
+        const choice = button.parentElement;
+        countTrick(notes[next - 1]);
+        switch (next) {
+          case 1: {
+            if (reducedMotion.matches) label.textContent = "はい";
+            else {
+              label.className = "slot-window";
+              label.innerHTML = '<span class="slot-strip" aria-hidden="true"><span>いいえ</span><span>はい</span><span>もちろん</span><span>いいえ</span><span>はい</span><span>もちろん</span><span>いいえ</span><span>はい</span></span>';
+              button.setAttribute("aria-label", "いいえ");
+              motion(label.firstElementChild, [{ transform: "none" }, { transform: "translateY(-196px)" }],
+                1100, { fill: "forwards" });
+              if (!await wait(1100, signal)) return;
+            }
+            if (!await wait(1200, signal)) return;
+            label.className = "";
+            label.textContent = "いいえ";
+            button.removeAttribute("aria-label");
+            break;
+          }
+          case 2: {
+            const ice = document.createElement("span");
+            ice.className = "ice";
+            ice.setAttribute("aria-hidden", "true");
+            // The ice is the only pointer target while the buttons are inert.
+            choice.append(ice);
+            app.querySelector(".actions").inert = false;
+            [...app.querySelectorAll(".actions button")].forEach(option => { option.inert = true; });
+            ice.addEventListener("pointerdown", () => shake(choice, 200));
+            motion(ice, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .72 }, { opacity: 0 }], 2400, { fill: "forwards" });
+            if (!await wait(2400, signal)) return;
+            ice.remove();
+            app.querySelectorAll(".actions button").forEach(option => { option.inert = false; });
+            break;
+          }
+          case 3: {
+            choice.insertAdjacentHTML("beforeend", '<img class="reindeer-carry" src="img/h4.webp" width="360" height="360" decoding="async" alt="">');
+            const deer = choice.lastElementChild;
+            const right = app.firstElementChild.clientWidth;
+            if (reducedMotion.matches) {
+              button.style.visibility = "hidden";
+              if (!await wait(900, signal)) return;
+            } else {
+              motion(deer, [{ transform: `translateX(${right}px)` }, { transform: "none", offset: .34 }, { transform: "none", offset: .52 },
+                { transform: `translateX(-${right + 90}px)` }], 1600, { fill: "forwards" });
+              motion(button, [{ transform: "none" }, { transform: "none", offset: .52 },
+                { transform: `translateX(-${right + 90}px)` }], 1600, { fill: "forwards" });
+              if (!await wait(1600, signal)) return;
+            }
+            deer.remove();
+            if (!await wait(1000, signal)) return;
+            button.getAnimations().forEach(animation => animation.cancel());
+            button.style.visibility = "";
+            break;
+          }
+          case 4:
+            app.querySelector(".question-footer .actions").innerHTML =
+              action("はい", "yes") + action("もちろん", "yes") + action("よろこんで", "yes");
+            break;
+        }
+      });
+    }
+
     function enter() {
       busy = true;
+      prefetchVideo();
+      requestPhoto(coursePhoto);
+      requestPhoto(winnerPhoto);
       if (!session.opened) {
         session.opened = true;
         const job = queueNotification("opened");
@@ -2749,14 +2278,7 @@
         deliver(job);
       }
       playEffect("sleigh");
-      app.querySelector(".cover").classList.add("opening");
-      transitionTimer = setTimeout(() => go("q1"), reducedMotion.matches ? 0 : 900);
-    }
-
-    function react(text) {
-      const reaction = app.querySelector(".reaction");
-      reaction.innerHTML = emoji(text);
-      reaction.classList.add("speaking");
+      transitionTimer = setTimeout(() => go("q1"), reducedMotion.matches ? 0 : 320);
     }
 
     function answerFirst(choice, reaction) {
@@ -2765,147 +2287,6 @@
       save();
       react(reaction);
       transitionTimer = setTimeout(() => go("q2"), 1000);
-    }
-
-    function tease(button) {
-      if (session.stats.kirai === 2) {
-        answerFirst("大好き", "俺も大好きだよ❤️");
-        return;
-      }
-      session.stats.kirai += 1;
-      save();
-      const first = session.stats.kirai === 1;
-      button.innerHTML = `<span class="flip">${first ? "ほんとは？" : "大好き"}</span>`;
-      react(first ? "聞こえなかった🥺" : "");
-    }
-
-    function overlaps(box, rect, gap) {
-      return box.left < rect.right + gap && box.right > rect.left - gap &&
-        box.top < rect.bottom + gap && box.bottom > rect.top - gap;
-    }
-
-    function runnerPosition(runner, previous) {
-      const safe = edges.getBoundingClientRect();
-      const leftEdge = Math.max(safe.left, viewport?.offsetLeft || 0) + 10;
-      const topEdge = Math.max(safe.top, viewport?.offsetTop || 0) + 10;
-      const rightEdge = Math.min(safe.right, viewport ? viewport.offsetLeft + viewport.width : innerWidth) - 10;
-      const bottomEdge = Math.min(safe.bottom, viewport ? viewport.offsetTop + viewport.height : innerHeight) - 10;
-      const width = runner.offsetWidth;
-      const height = runner.offsetHeight;
-      const protectedRects = [back.parentElement, document.getElementById("screen-title"), app.querySelector('[data-action="trust"]')]
-        .map(element => element.getBoundingClientRect());
-      const options = [];
-      for (let row = 0; row <= 10; row += 1) {
-        for (let column = 0; column <= 5; column += 1) {
-          const left = leftEdge + (rightEdge - leftEdge - width) * column / 5;
-          const top = topEdge + (bottomEdge - topEdge - height) * row / 10;
-          const box = { left, top, right: left + width, bottom: top + height };
-          if (protectedRects.some(rect => overlaps(box, rect, 10))) continue;
-          const distance = Math.hypot(left + width / 2 - (previous.left + previous.width / 2), top - previous.top);
-          options.push({ left, top, distance });
-        }
-      }
-      options.sort((a, b) => b.distance - a.distance);
-      const far = options.filter(option => option.distance > 130);
-      const pool = far.length ? far : options.slice(0, 4);
-      return pool[Math.floor(Math.random() * pool.length)];
-    }
-
-    function moveRunner(runner, previous, animate) {
-      const position = runnerPosition(runner, previous);
-      if (!position) return;
-      runnerAnimation?.cancel();
-      const { left, top } = position;
-      const tilt = reducedMotion.matches ? 0 : (Math.random() < .5 ? -1 : 1) * (1.5 + Math.random() * 2.5);
-      runner.style.left = `${left}px`;
-      runner.style.top = `${top}px`;
-      runner.style.transform = `rotate(${tilt}deg)`;
-      if (animate && !reducedMotion.matches) {
-        runnerAnimation = runner.animate([
-          { transform: `translate(${previous.left - left}px, ${previous.top - top}px) rotate(0deg)` },
-          { transform: runner.style.transform }
-        ], { duration: 290, easing: "cubic-bezier(.19,.82,.36,1)" });
-      }
-    }
-
-    function updateRunner() {
-      if (!flyingRunner) return;
-      const previous = flyingRunner.getBoundingClientRect();
-      runnerAnimation?.cancel();
-      const layout = edges.getBoundingClientRect();
-      const left = Math.max(layout.left, viewport?.offsetLeft || 0);
-      const top = Math.max(layout.top, viewport?.offsetTop || 0);
-      const right = Math.min(layout.right, viewport ? viewport.offsetLeft + viewport.width : innerWidth);
-      const bottom = Math.min(layout.bottom, viewport ? viewport.offsetTop + viewport.height : innerHeight);
-      const rect = flyingRunner.getBoundingClientRect();
-      const covered = [back.parentElement, document.getElementById("screen-title"), app.querySelector('[data-action="trust"]')]
-        .some(element => overlaps(rect, element.getBoundingClientRect(), 3));
-      if (covered || rect.left < left || rect.top < top || rect.right > right || rect.bottom > bottom) {
-        moveRunner(flyingRunner, previous, false);
-      }
-    }
-
-    function flee(button) {
-      const runner = button.parentElement;
-      const previous = runner.getBoundingClientRect();
-      const focused = document.activeElement === button;
-      const count = ++session.stats.ayashii;
-      save();
-      runner.querySelector(".runner-note").innerHTML = emoji(escapeNotes[count]);
-
-      if (count === 10) {
-        runnerAnimation?.cancel();
-        if (flyingRunner) app.querySelector(".escape-stage").append(runner);
-        flyingRunner = null;
-        runner.classList.remove("loose");
-        runner.removeAttribute("style");
-        button.textContent = "信じてる";
-        button.classList.remove("secondary");
-        if (!reducedMotion.matches && previous.width) {
-          const home = runner.getBoundingClientRect();
-          runner.animate([
-            { transform: `translate(${previous.left - home.left}px, ${previous.top - home.top}px)` },
-            { transform: "none" }
-          ], { duration: 280, easing: "cubic-bezier(.19,.82,.36,1)" });
-        }
-      } else {
-        if (!flyingRunner) {
-          flyingRunner = runner;
-          runner.classList.add("loose");
-          document.body.append(runner);
-        }
-        moveRunner(runner, previous, true);
-      }
-      if (focused) button.focus({ preventScroll: true });
-    }
-
-    function sizeSantaButtons() {
-      const count = session.stats.santaNo;
-      const yes = app.querySelector(".yes");
-      const no = app.querySelector(".no");
-      const last = count === noLabels.length;
-      yes.style.setProperty("--yes-width", `${last ? 100 : 82 + count * 3}%`);
-      yes.style.setProperty("--yes-height", last ? "clamp(102px, 23dvh, 172px)" : `${49 + count * 10}px`);
-      yes.style.setProperty("--yes-size", last ? "clamp(2.2rem, 11cqi, 3rem)" : `${1 + count * .16}rem`);
-      if (no) {
-        no.style.setProperty("--no-width", `${100 - count * 12}%`);
-        no.style.setProperty("--no-height", `${49 - count * 3}px`);
-        no.style.setProperty("--no-size", `${.92 - count * .058}rem`);
-      }
-    }
-
-    function shrinkNo(button) {
-      const count = ++session.stats.santaNo;
-      save();
-      sizeSantaButtons();
-      if (count === noLabels.length) {
-        button.classList.add("vanish");
-        button.disabled = true;
-        app.querySelector(".yes").focus({ preventScroll: true });
-        transitionTimer = setTimeout(() => { button.hidden = true; }, reducedMotion.matches ? 0 : 270);
-      } else {
-        button.innerHTML = `<span>${emoji(noLabels[count])}</span>`;
-      }
     }
 
     function trust() {
@@ -2926,6 +2307,7 @@
           q1: session.q1 || "好き", ua: navigator.userAgent
         });
       }
+      unlockVideo();
       go("race", { unlock: true });
       deliver(job);
     }
@@ -2933,9 +2315,10 @@
     function restart() {
       try { sessionStorage.removeItem(storageKey); } catch {}
       setSound(false);
+      suspendedRace = null;
       session = newSession();
       recordRoute("replaceState", "cover", 0);
-      render("cover", { backwards: true });
+      render("cover");
     }
 
     const commands = {
@@ -2948,85 +2331,115 @@
         session.q3 = "はい";
         go("accepted");
       },
-      no: shrinkNo,
+      no: santaNo,
+      suspect,
       next() { go({ certificate: "q3", accepted: "prelude", prelude: "bet" }[route]); },
       pickHorse(button) {
         session.pick = button.dataset.horse;
         save();
         paintBet();
         playEffect("stamp");
-        if (!reducedMotion.matches) {
-          button.animate(
-            [{ transform: "translateY(1px) scale(.989)" }, { transform: "none" }],
-            { duration: 210, easing: "ease-out" }
-          );
-          const imprint = button.querySelector(".bet-stamp").getAnimations()[0];
-          if (imprint) imprint.currentTime = 0;
-        }
+
       },
       betSound(button) { setSound(button.dataset.sound === "on"); },
       toggleSound() { setSound(!session.sound); },
       startBet,
       skipRace() { if (session.seenRace) settleRace(true); },
-      showPayout() { go("payout", { animatePayout: true }); },
       takePrize() { go("result"); },
-      replay() { go("race", { unlock: true }); },
+      replay() {
+        unlockVideo();
+        go("race", { unlock: true });
+      },
       restart
     };
 
+
+    let pressPointer;
+    let pressKey;
+    let suppressPointerClick = false;
+
+    function ready() {
+      return !busy && !returning && !trickBusy && !releasePress && performance.now() >= availableAt;
+    }
+
+    function pressSuspect(button) {
+      const count = session.stats.ayashii;
+      if (count === 0) suspect(button);
+      if (count === 6) holdSuspect(button, questionCycle.signal);
+      if (count === 7) disguiseSuspect(button, questionCycle.signal);
+    }
+
     document.addEventListener("pointerdown", event => {
       if (!event.isPrimary || event.button !== 0) return;
-      pointerFled = false;
-      const button = event.target.closest('[data-action="runner"]');
-      if (!button || session.stats.ayashii >= 10) return;
-      pointerFled = true;
+      if (pressPointer != null) return;
+      suppressPointerClick = false;
+      const button = event.target.closest('[data-action="suspect"]');
+      if (!button || !ready() || ![0, 6, 7].includes(session.stats.ayashii)) return;
+      pressPointer = event.pointerId;
+      suppressPointerClick = true;
       event.preventDefault();
-      if (!busy && performance.now() >= availableAt) flee(button);
+      pressSuspect(button);
     });
+
+    for (const type of ["pointerup", "pointercancel"]) {
+      document.addEventListener(type, event => {
+        if (event.pointerId !== pressPointer) return;
+        pressPointer = null;
+        releasePress?.();
+      });
+    }
 
     document.addEventListener("keydown", event => {
       if (event.key !== "Enter" && event.key !== " ") return;
-      const button = event.target.closest('[data-action="runner"]');
-      if (!button) return;
-      if (session.stats.ayashii < 10) keyboardRunner = button;
-      if (keyboardRunner !== button) return;
-      event.preventDefault();
-      if (!event.repeat && session.stats.ayashii < 10 && performance.now() >= availableAt) flee(button);
+      const button = event.target.closest('[data-action="suspect"]');
+      if (event.key === pressKey || (button && [0, 6, 7].includes(session.stats.ayashii))) {
+        event.preventDefault();
+        if (!pressKey && !event.repeat && button && ready()) {
+          pressKey = event.key;
+          pressSuspect(button);
+        }
+      }
     });
 
     document.addEventListener("keyup", event => {
-      if (keyboardRunner && (event.key === "Enter" || event.key === " ")) {
-        event.preventDefault();
-        keyboardRunner = null;
-      }
+      if (pressKey !== event.key) return;
+      event.preventDefault();
+      pressKey = null;
+      releasePress?.();
+    });
+
+    window.addEventListener("blur", () => {
+      pressPointer = pressKey = null;
+      releasePress?.();
     });
 
     document.addEventListener("click", event => {
-      if (!pointerFled || event.detail === 0) return;
-      pointerFled = false;
-      event.preventDefault();
-      event.stopPropagation();
-    }, true);
-
-    document.addEventListener("click", event => {
-      const button = event.target.closest("button[data-action]");
-      if (!button || busy || returning || performance.now() < availableAt) return;
-      if (button.dataset.action === "runner") {
-        if (session.stats.ayashii === 10) trust();
-        else if (event.detail === 0) flee(button);
+      if (suppressPointerClick && event.detail > 0 && !event.target.closest(".errors")) {
+        suppressPointerClick = false;
+        event.preventDefault();
         return;
       }
-      commands[button.dataset.action](button);
+      const button = event.target.closest("button[data-action]");
+      if (!button || !ready()) return;
+      const command = button.dataset.action;
+      if (["like", "love", "trust", "yes"].includes(command) && performance.now() < acceptAfter) return;
+      if (command === "suspect" && [6, 7].includes(session.stats.ayashii)) {
+        if (event.detail === 0) {
+          if (session.stats.ayashii === 6 && !reducedMotion.matches) react("長押ししてね");
+          else {
+            pressSuspect(button);
+            if (session.stats.ayashii === 8) releasePress?.();
+          }
+        }
+        return;
+      }
+      commands[command](button);
     });
 
     back.addEventListener("click", () => {
       if (performance.now() >= availableAt) goBack();
     });
     window.addEventListener("popstate", syncHistory);
-    window.addEventListener("scroll", updateRunner, { passive: true });
-    window.addEventListener("resize", updateRunner);
-    viewport?.addEventListener("resize", updateRunner);
-    viewport?.addEventListener("scroll", updateRunner);
     document.addEventListener("click", event => {
       if (session.sound && soundContext?.state !== "running" &&
           !event.target.closest('[data-action="toggleSound"]')) primeSound();
@@ -3064,9 +2477,9 @@
       if (event.persisted && !document.hidden) resumePlayback();
     });
     loadAudioManifest();
-    document.getElementById("ambient-snow").innerHTML = snowfall(true);
     restore();
     if (CONFIG.notifyUrl) session.jobs.forEach(deliver);
+
   </script>
 </body>
 </html>
