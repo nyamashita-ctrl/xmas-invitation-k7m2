@@ -83,12 +83,12 @@
     };
   }
 
-  /* 「最初から」: 送った通知の記録と音の設定は残して、答えだけを消す */
-  function resetAnswers() {
-    session.plea1 = session.plea2 = null;
-    session.caught = session.cams = false;
-    session.pick = session.bet = null;
-    session.flipped = false;
+  /* 「最初から」: 進み具合・鍵・ダイジェストを見た印・申請した日を全部消して、初めて開いたときと同じ状態（鍵の画面）に戻す */
+  function startOver() {
+    [C.storageKey, C.gateKey, C.digestKey, C.reserveKey].forEach(key => ["sessionStorage", "localStorage"].forEach(kind => {
+      try { window[kind].removeItem(key); } catch (e) { /* 消せなくても進める */ }
+    }));
+    location.reload();
   }
 
   /* 進み具合はタブごと（sessionStorage）に置く。券を裏返したあとだけ、端末（localStorage）にも写しを残す */
@@ -106,6 +106,14 @@
     if (session.flipped) {
       try { localStorage.setItem(C.storageKey, data); } catch (e) { /* 端末に残せなくても進める */ }
     }
+  }
+
+  /* 端末に残す小さな印（読めない・残せない端末では、無いものとして進む） */
+  function keep(key, value) {
+    try { if (value == null) localStorage.removeItem(key); else localStorage.setItem(key, value); } catch (e) { /* 残せなくても進める */ }
+  }
+  function kept(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
   }
 
   function gatePassed() {
@@ -849,10 +857,9 @@
     v.playsInline = true;
     ["muted", "playsinline", "webkit-playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(name => v.setAttribute(name, ""));
     v.preload = "auto";
-    v.poster = C.media.digest.poster;
     v.src = C.media.digest.src;
     try { v.load(); } catch (e) { /* 読み込みは再生のときにもう一度始まる */ }
-    new Image().src = C.media.digest.last;
+    [C.media.digest.poster, C.media.digest.last].forEach(src => { new Image().src = src; });
     return v;
   }
 
@@ -863,12 +870,16 @@
     try { seen = localStorage.getItem(C.digestKey) === "1"; } catch (e) { /* 読めないときは初回の扱い */ }
     root.innerHTML = `
       <div class="dg-box">
+        <img class="dg-poster" src="${C.media.digest.poster}" alt="" hidden>
         <button type="button" class="dg-play" data-act="play" aria-label="再生" hidden><i aria-hidden="true"></i></button>
       </div>
       ${seen ? `<button type="button" class="mini-btn dg-skip" data-act="next"><span>${esc(t.skip)}</span></button>` : ""}
       ${footHTML(t.next)}`;
     const box = $(".dg-box", root);
     const play = $(".dg-play", root);
+    /* 題字の札の絵は、始まらないときだけ出す（自動で流れるときに出すと、題字が一度消えて出直すように見える） */
+    const poster = $(".dg-poster", root);
+    const showPoster = () => { if (v.currentTime < 0.1) poster.hidden = false; };
     const skip = $(".dg-skip", root);
     box.prepend(v);
 
@@ -882,6 +893,7 @@
     const stuck = () => {
       if (over || !ctx.alive || doc.hidden) return;
       play.hidden = false;
+      showPoster();
       next();
     };
     /* 映像が読めないとき: 最後のコマの絵を出して、先へ進めるようにする */
@@ -889,6 +901,7 @@
       if (over || !ctx.alive) return;
       over = true;
       play.hidden = true;
+      poster.remove();
       const still = new Image();
       still.alt = "";
       still.src = C.media.digest.last;
@@ -908,7 +921,7 @@
       target.addEventListener(type, fn);
       ctx.onLeave(() => target.removeEventListener(type, fn));
     };
-    on(v, "playing", () => { play.hidden = true; });
+    on(v, "playing", () => { play.hidden = true; poster.hidden = true; });
     on(v, "pause", () => { if (!v.ended) stuck(); });
     on(v, "error", broken);
     on(v, "ended", () => {
@@ -944,7 +957,7 @@
           await ctx.wait(500, true);
           still = v.currentTime > at + 0.01 || doc.hidden ? 0 : still + 500;
           at = v.currentTime;
-          if (!over && still >= C.time.digestStall) next();
+          if (!over && still >= C.time.digestStall) { showPoster(); next(); }
         }
       });
     });
@@ -964,6 +977,7 @@
             <p class="bill-lead">${ph(t.lead)}</p>
             <h2 class="bill-label rv keep"><span>${esc(t.reasonLabel)}</span></h2>
             <ol class="bill-list">${t.reasons.map(line => `<li class="rv keep">${ph(line)}</li>`).join("")}</ol>
+            <p class="bill-note rv keep">${ph(t.note)}</p>
           </article>
         </div>
       </div>
@@ -977,6 +991,10 @@
       ctx.show(items[0]);
       await ctx.wait(700);
       ctx.show(items[1]);
+      await ctx.wait(700);
+      ctx.show(items[2]);
+      await ctx.wait(620);
+      ctx.show(".bill-note");
       await ctx.wait(900);
       ctx.show(".foot .btn", false);
       ctx.done();
@@ -1632,13 +1650,13 @@
     const lines = hit ? t.hitLines : t.missLines;
     const letter = [].concat(C.letter || []).join("\n").split("\n").map(line => line.trim()).filter(Boolean);
     const rowHTML = row => {
-      const [label, value, mark] = row;
+      const [label, value, mark, small] = row;
       const [lead, name] = halves(value);
       /* big: 全角の空白のあと（店の名前）を大きく出す */
       const body = mark === "big" && name
         ? `<span class="pass-lead">${esc(lead)}</span><strong class="pass-name">${esc(name)}</strong>`
         : ph(value);
-      return `<div class="pass-row${mark ? " " + esc(mark) : ""}"><dt>${esc(label)}</dt><dd>${body}</dd></div>`;
+      return `<div class="pass-row${mark ? " " + esc(mark) : ""}"><dt>${esc(label)}</dt><dd>${body}${small && C.reserveUrl ? `<small class="pass-small">${ph(small)}</small>` : ""}</dd></div>`;
     };
     /* 沿道カメラの記録（配達記録の札の中。config.js の roadside が true の件だけ） */
     const roadHTML = r => {
@@ -1683,6 +1701,7 @@
         <div class="iv-after">
           ${letter.length ? `<aside class="iv-letter rv keep"><h2>${esc(t.letterTitle)}</h2>${letter.map(line => `<p>${line.includes("|") ? ph(line) : esc(line)}</p>`).join("")}</aside>` : ""}
           <p class="iv-xmas rv keep">${ph(t.xmas)}</p>
+          ${C.reserveUrl ? `<section class="apply rv keep"><h2 class="apply-title">${esc(t.apply.title)}</h2><div class="apply-body"></div></section>` : ""}
           <aside class="record rv keep">
             <h2 class="record-title"><span>${esc(t.recordTitle)}</span></h2>
             <div class="record-body">
@@ -1700,6 +1719,7 @@
       ${footHTML(t.flip, "flip")}`;
 
     const scroll = $(".scroll", root);
+    if (C.reserveUrl) applyForm(ctx, $(".apply", root));
     /* 挿絵が読めないときは、挿絵の欄ごと外す */
     const art = $(".pass-art img", root);
     const dropArt = () => { const frame = art.closest(".pass-art"); if (frame) frame.remove(); };
@@ -1739,8 +1759,7 @@
 
     /* くるっと裏返す。半分まで回った所（券が真横を向いて見えない所）で、表と裏を差し替える */
     async function turn() {
-      session.flipped = true;
-      save();
+      openTicket();
       setMood("invite");
       ctx.sfx("paper");
       buzz(12);
@@ -1766,11 +1785,7 @@
         ctx.run(turn);
       },
       again() { go("race", { kind: "black", play: playRace() }); },
-      restart() {
-        resetAnswers();
-        save();
-        go("cover");
-      }
+      restart: startOver
     });
 
     /* 一度裏返したあとは、裏面が出た状態から（判子や裏返しの動きはやり直さない） */
@@ -1795,9 +1810,242 @@
     }));
   };
 
+  /* ---------- 3-11b 開催日の申請（招待券の下） ---------- */
+
+  const DAY = /^\d{4}-\d{2}-\d{2}$/;
+  const dayOf = date => { const [y, m, d] = date.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+  const dowOf = date => "日月火水木金土"[dayOf(date).getUTCDay()];
+  const shortDay = date => `${Number(date.slice(5, 7))}/${Number(date.slice(8))}（${dowOf(date)}）`;
+  const longDay = date => `${Number(date.slice(5, 7))}月${Number(date.slice(8))}日（${dowOf(date)}）`;
+  /* 日本の今日から days 日あと */
+  const dayFromNow = days => new Date(Date.now() + (9 + days * 24) * 3600000).toISOString().slice(0, 10);
+  /* 月曜から始まる週ごとの番号 */
+  const weekOf = date => Math.floor((dayOf(date).getTime() / 86400000 + 3) / 7);
+  const webLink = url => (/^https:\/\//.test(url || "") ? String(url) : "");
+
+  async function callReserve(query, body) {
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), C.time.reserveWait);
+    try {
+      const response = await fetch(C.reserveUrl + query, Object.assign({ signal: request.signal }, body && {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(body)
+      }));
+      const data = await response.json();
+      if (!data || data.ok !== true) throw new Error("reserve");
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  /* 候補日。形のおかしい日・過ぎた日・店の無い日は外す */
+  async function loadDates() {
+    const data = await callReserve("?action=dates");
+    if (!Array.isArray(data.dates)) throw new Error("dates");
+    const today = dayFromNow(0);
+    const dates = data.dates
+      .filter(item => item && DAY.test(item.date) && item.date >= today)
+      .map(item => ({ date: item.date, shops: (item.shops || []).filter(shop => shop && shop.key && shop.name) }))
+      .filter(item => item.shops.length)
+      .sort((a, b) => (a.date < b.date ? -1 : 1));
+    return { dates, sure: data.seats === "live" };
+  }
+
+  function readApplied() {
+    try {
+      const saved = JSON.parse(kept(C.reserveKey));
+      if (saved && DAY.test(saved.date) && saved.date >= dayFromNow(0)) return saved;
+    } catch (e) { /* 読めないときは、まだ申請していない扱い */ }
+    return null;
+  }
+
+  function applyForm(ctx, box) {
+    const t = T.invite.apply;
+    const body = $(".apply-body", box);
+    let applied = readApplied();
+    let offer = null;            // { dates, sure }
+    let failed = false;          // 候補日が読めなかった（日付の入力欄を出す）
+    let day = null, shop = null;
+    let sending = false, missed = false;
+
+    const say = (text, cls) => `<p class="apply-say ${cls || ""}">${ph(text)}</p>`;
+    const nowHTML = () => `<p class="apply-now"><b>${esc(t.applied)}</b><span class="ph">${esc(longDay(applied.date))}</span>${applied.shopName ? `<span class="ph">${esc(applied.shopName)}</span>` : ""}</p>`;
+    const state = name => { box.dataset.state = name; };
+
+    function drawDone(fresh) {
+      state("done");
+      const link = webLink(applied.url);
+      body.innerHTML = `
+        <div class="apply-done" role="status">
+          ${nowHTML()}
+          <span class="stamp rubber red apply-stamp${fresh ? " rv on" : ""}">${esc(t.stamp)}</span>
+          ${say(t.done[0])}${say(t.done[1])}${link ? say(t.linkNote, "small") : ""}
+        </div>
+        ${link ? `<a class="apply-link" href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(t.link)}</a>` : ""}
+        <button type="button" class="apply-change" data-act="applyChange">${esc(t.change)}</button>`;
+    }
+
+    const sendHTML = () => `
+      <p class="apply-miss" role="alert">${missed ? esc(t.sendFailed) : ""}</p>
+      <button type="button" class="btn ink apply-send" data-act="applySend">${esc(missed ? t.retry : t.send)}</button>`;
+
+    function draw() {
+      const now = applied ? nowHTML() : "";
+      if (failed) {
+        state("free");
+        body.innerHTML = `${now}${say(t.failed)}${say(t.lead, "lead")}
+          <input class="apply-date" type="date" min="${dayFromNow(2)}" value="${day || ""}" aria-label="${esc(t.title)}">
+          ${sendHTML()}${say(t.none, "small")}`;
+        const input = $(".apply-date", body);
+        ["input", "change"].forEach(type => input.addEventListener(type, () => {
+          day = DAY.test(input.value) && input.value >= input.min ? input.value : null;
+          paint();
+        }));
+      } else if (!offer) {
+        state("loading");
+        body.innerHTML = `${now}<div class="apply-wait" role="status">${say(t.loading)}<i aria-hidden="true"></i></div>`;
+        return;
+      } else if (!offer.dates.length) {
+        state("none");
+        body.innerHTML = now + say(t.none);
+        return;
+      } else {
+        state("pick");
+        const weeks = [];
+        offer.dates.forEach(item => {
+          const week = weekOf(item.date);
+          if (!weeks.length || weeks[weeks.length - 1].week !== week) weeks.push({ week, items: [] });
+          weeks[weeks.length - 1].items.push(item);
+        });
+        const sat = date => ({ 土: " sat", 日: " sun" }[dowOf(date)] || "");
+        body.innerHTML = `${now}${say(t.lead, "lead")}${offer.sure ? say(t.note, "small") : ""}
+          <div class="apply-days${offer.dates.length > 20 ? " long" : ""}">${weeks.map(week => `<div class="apply-week">${week.items.map(item =>
+            `<button type="button" class="apply-day${sat(item.date)}" data-act="applyDay" data-date="${item.date}" aria-pressed="false">${esc(shortDay(item.date))}</button>`).join("")}</div>`).join("")}</div>
+          <div class="apply-shops" hidden></div>
+          ${sendHTML()}${say(t.none, "small")}`;
+        drawShops();
+      }
+      paint();
+    }
+
+    function drawShops() {
+      const list = $(".apply-shops", body);
+      const item = offer && offer.dates.find(entry => entry.date === day);
+      if (!list) return;
+      list.hidden = !item;
+      if (!item) return;
+      /* 店が 1 つだけの日は、選ばせずに名前だけ出す */
+      if (item.shops.length === 1) shop = item.shops[0];
+      else if (shop) shop = item.shops.find(entry => entry.key === shop.key) || null;
+      list.innerHTML = `<h3>${esc(t.shop)}</h3>` + (item.shops.length === 1
+        ? `<p class="apply-shop only">${esc(item.shops[0].name)}</p>`
+        : item.shops.map((entry, i) => `<button type="button" class="apply-shop" data-act="applyShop" data-at="${i}" aria-pressed="false">${esc(entry.name)}</button>`).join(""));
+    }
+
+    function paint() {
+      $$(".apply-day", body).forEach(node => node.setAttribute("aria-pressed", String(node.dataset.date === day)));
+      const item = offer && offer.dates.find(entry => entry.date === day);
+      $$("button.apply-shop", body).forEach(node => node.setAttribute("aria-pressed", String(!!item && !!shop && item.shops[node.dataset.at].key === shop.key)));
+      const send = $(".apply-send", body);
+      if (!send) return;
+      send.disabled = sending || !day || (!failed && !shop);
+      send.classList.toggle("sending", sending);
+      $$("button.apply-day, button.apply-shop, .apply-date", body).forEach(node => { node.disabled = sending; });
+    }
+
+    /* 遅いときは先に日付の入力欄を出す。そのあと候補日が届いたら、まだ何も入れていないときだけ差し替える */
+    let asked = 0;
+    async function load() {
+      const mine = ++asked;
+      failed = false;
+      offer = null;
+      draw();
+      const giveUp = () => {
+        if (mine !== asked || !ctx.alive || box.dataset.state !== "loading") return;
+        failed = true;
+        draw();
+      };
+      const slow = setTimeout(giveUp, C.time.datesWait);
+      try {
+        const got = await loadDates();
+        if (mine !== asked || !ctx.alive) return;
+        const untouched = box.dataset.state === "free" && !day && !sending && doc.activeElement !== $(".apply-date", body);
+        if (box.dataset.state !== "loading" && !untouched) return;
+        failed = false;
+        offer = got;
+        draw();
+      } catch (e) {
+        giveUp();
+      } finally {
+        clearTimeout(slow);
+      }
+    }
+
+    async function send() {
+      if (sending || !day || (!failed && !shop)) return;
+      sending = true;
+      missed = false;
+      $(".apply-miss", body).textContent = "";
+      paint();
+      const free = failed;
+      const next = { date: day, shop: free ? "" : shop.key, shopName: free ? "" : shop.name, url: free ? "" : webLink(shop.url) };
+      try {
+        await callReserve("", { type: "pick", date: next.date, shop: next.shop, shopName: next.shopName, free });
+      } catch (e) {
+        missed = true;
+      }
+      sending = false;
+      if (!missed) {
+        applied = next;
+        keep(C.reserveKey, JSON.stringify(next));
+      }
+      if (!ctx.alive) return;
+      if (missed) {
+        $(".apply-miss", body).textContent = t.sendFailed;
+        $(".apply-send", body).textContent = t.retry;
+        paint();
+        keepInView($(".apply-send", body));
+        return;
+      }
+      day = shop = null;
+      drawDone(true);
+      sfx("stamp", C.sound.softVolume);
+      buzz(18);
+      keepInView(box);
+    }
+
+    onAct(box, {
+      applyDay(node) { if (sending) return; day = node.dataset.date; drawShops(); paint(); keepInView($(".apply-send", body)); },
+      applyShop(node) { if (sending) return; shop = offer.dates.find(entry => entry.date === day).shops[node.dataset.at]; paint(); },
+      applySend: send,
+      applyChange() { missed = false; day = shop = null; if (offer && offer.dates.length) draw(); else load(); keepInView(box); }
+    });
+
+    if (applied) drawDone(false);
+    else load();
+  }
+
   /* ---------- 始める ---------- */
 
+  /* 招待券（裏面）が出ている状態にする。save が端末にも写しを残す */
+  function openTicket() {
+    session.flipped = true;
+    session.scene = "invite";
+    save();
+  }
+
+  /* URL の末尾が #ticket なら、招待券へ。印は使ったら外す（「最初から」のあとの再読み込みで、招待券に戻らないように） */
+  function takeTicketHash() {
+    if (location.hash !== C.ticketHash) return false;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* 外せなくても進める */ }
+    openTicket();
+    return true;
+  }
+
   function startName() {
+    if (takeTicketHash()) return "invite";
     let name = ORDER.includes(session.scene) ? session.scene : "cover";
     if (!DEBUG) return name;
     /* 確認用: ?debug=1&s=<画面名>。p1・p2 = ok / no（申立ての結果）、caught=1（小芝居のあと）、cams=1（増設のあと）、bet=<馬番>、flip=1（招待券） */
@@ -1848,11 +2096,20 @@
       mount(startName());
     } else {
       /* 開き直したとき。券を裏返したあとなら、鍵を開けると招待券（裏面）に戻る。それ以外は最初から */
-      const kept = readSaved("localStorage");
-      session = kept && kept.flipped ? Object.assign(kept, { scene: "invite" }) : newSession();
+      const old = readSaved("localStorage");
+      session = old && old.flipped ? Object.assign(old, { scene: "invite" }) : newSession();
       save();
       mount("gate");
     }
+
+    /* 開いたままの画面に #ticket の URL が届いたとき。鍵の前なら、鍵を開けたあとに startName が見る */
+    window.addEventListener("hashchange", function move() {
+      if (location.hash !== C.ticketHash || !gatePassed() || current.name === "gate") return;
+      if (busy) { setTimeout(move, 300); return; }
+      const there = current.name === "invite" && session.flipped;
+      takeTicketHash();
+      if (!there) go("invite", { kind: "black" });
+    });
 
     const reveal = () => {
       if (stage.classList.contains("ready")) return;
