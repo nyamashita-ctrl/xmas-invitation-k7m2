@@ -18,10 +18,10 @@
   const params = new URLSearchParams(location.search);
   const DEBUG = params.get("debug") === "1";
 
-  const ORDER = ["cover", "notice1", "notice2", "plea1", "plea2", "urgent", "paper", "ticket", "race", "beside", "invite"];
+  const ORDER = ["cover", "digest", "notice1", "notice2", "plea1", "plea2", "urgent", "paper", "ticket", "race", "beside", "invite"];
   /* 雪の濃さ（0 = 出さない）と、流す音楽。映像と、そのあとの黒い画面は、雪も音楽も無し */
   const SNOW = { gate: 2, cover: 2, notice1: 1, notice2: 1, plea1: 1, plea2: 1, urgent: 1, invite: 1 };
-  const BGM = { cover: "bgmLobby", notice1: "bgmLobby", notice2: "bgmLobby", plea1: "bgmLobby", plea2: "bgmLobby", urgent: "bgmLobby", paper: "bgmLobby", ticket: "bgmLobby" };
+  const BGM = { cover: "bgmLobby", digest: "bgmLobby", notice1: "bgmLobby", notice2: "bgmLobby", plea1: "bgmLobby", plea2: "bgmLobby", urgent: "bgmLobby", paper: "bgmLobby", ticket: "bgmLobby" };
   /* 判子の結果を保存するときの値 */
   const OK = "ok";
   const NO = "no";
@@ -249,7 +249,7 @@
   }
 
   async function deliver(job) {
-    if (!job || activeJobs.has(job) || job.status !== "sending") return;
+    if (!C.notifyUrl || !job || activeJobs.has(job) || job.status !== "sending") return;
     activeJobs.add(job);
     const delay = job.nextAt - Date.now();
     if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
@@ -792,6 +792,7 @@
         <button type="button" class="btn rv keep" data-act="enter">${esc(t.enter)}</button>
       </footer>`;
 
+    loadDigest();
     const toggle = $(".sound", root);
     const paint = () => {
       toggle.setAttribute("aria-pressed", String(session.sound));
@@ -816,8 +817,7 @@
           save();
           deliver(job);
         }
-        primeVideo();
-        go("notice1");
+        go("digest");
       }
     });
 
@@ -837,6 +837,119 @@
     }));
   };
 
+  /* ---------- 3-1b 前回の大会のダイジェスト（縦の映像・音なし） ---------- */
+
+  let digestVideo = null;
+
+  /* 表紙のうちから読みはじめて、押したらすぐ流れるようにする */
+  function loadDigest() {
+    if (digestVideo && !digestVideo.error) return digestVideo;
+    const v = digestVideo = doc.createElement("video");
+    v.muted = v.defaultMuted = true;
+    v.playsInline = true;
+    ["muted", "playsinline", "webkit-playsinline", "disablepictureinpicture", "disableremoteplayback"].forEach(name => v.setAttribute(name, ""));
+    v.preload = "auto";
+    v.poster = C.media.digest.poster;
+    v.src = C.media.digest.src;
+    try { v.load(); } catch (e) { /* 読み込みは再生のときにもう一度始まる */ }
+    new Image().src = C.media.digest.last;
+    return v;
+  }
+
+  scenes.digest = function (root, ctx) {
+    const t = T.digest;
+    const v = loadDigest();
+    let seen = false;
+    try { seen = localStorage.getItem(C.digestKey) === "1"; } catch (e) { /* 読めないときは初回の扱い */ }
+    root.innerHTML = `
+      <div class="dg-box">
+        <button type="button" class="dg-play" data-act="play" aria-label="再生" hidden><i aria-hidden="true"></i></button>
+      </div>
+      ${seen ? `<button type="button" class="mini-btn dg-skip" data-act="next"><span>${esc(t.skip)}</span></button>` : ""}
+      ${footHTML(t.next)}`;
+    const box = $(".dg-box", root);
+    const play = $(".dg-play", root);
+    const skip = $(".dg-skip", root);
+    box.prepend(v);
+
+    let over = false;
+    const next = () => {
+      if (skip) skip.hidden = true;
+      ctx.show(".foot .btn", false);
+      root.dataset.ready = "1";
+    };
+    /* 自動で流れない・途中で止まったとき: 押して再生できるようにし、「次へ」も出す */
+    const stuck = () => {
+      if (over || !ctx.alive || doc.hidden) return;
+      play.hidden = false;
+      next();
+    };
+    /* 映像が読めないとき: 最後のコマの絵を出して、先へ進めるようにする */
+    const broken = () => {
+      if (over || !ctx.alive) return;
+      over = true;
+      play.hidden = true;
+      const still = new Image();
+      still.alt = "";
+      still.src = C.media.digest.last;
+      still.addEventListener("error", () => still.remove());
+      v.replaceWith(still);
+      next();
+      ctx.done();
+    };
+    const start = () => {
+      play.hidden = true;
+      try {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => { if (v.error) broken(); else stuck(); });
+      } catch (e) { stuck(); }
+    };
+    const on = (target, type, fn) => {
+      target.addEventListener(type, fn);
+      ctx.onLeave(() => target.removeEventListener(type, fn));
+    };
+    on(v, "playing", () => { play.hidden = true; });
+    on(v, "pause", () => { if (!v.ended) stuck(); });
+    on(v, "error", broken);
+    on(v, "ended", () => {
+      if (over) return;
+      over = true;
+      try { localStorage.setItem(C.digestKey, "1"); } catch (e) { /* 残せなくても進める */ }
+      ctx.run(async () => {
+        await ctx.wait(C.time.digestNext);
+        next();
+        ctx.done();
+      });
+    });
+    /* ほかの画面から戻ってきたら、続きから流す */
+    on(doc, "visibilitychange", () => { if (!doc.hidden && !over && v.paused) start(); });
+    /* 本編の映像は、こちらが読めてから先読みする（回線を取り合わない） */
+    on(v, "canplaythrough", primeVideo);
+    ctx.onLeave(() => {
+      over = true;
+      try { v.pause(); } catch (e) { /* 止められなくても続ける */ }
+      primeVideo();
+    });
+
+    onAct(root, { play: start, next() { go("notice1"); } });
+    try { if (v.readyState > 0) v.currentTime = 0; } catch (e) { /* 巻き戻せなくても流す */ }
+    ctx.onEnter(() => {
+      if (v.error) { broken(); return; }
+      if (v.readyState >= 4) primeVideo();
+      start();
+      /* 進みを見張る。しばらく進まなければ「次へ」を出す（流れだせば、そのまま流す） */
+      ctx.run(async () => {
+        let at = -1, still = 0;
+        while (!over && root.dataset.ready !== "1") {
+          await ctx.wait(500, true);
+          still = v.currentTime > at + 0.01 || doc.hidden ? 0 : still + 500;
+          at = v.currentTime;
+          if (!over && still >= C.time.digestStall) next();
+        }
+      });
+    });
+  };
+
   /* ---------- 3-2 お知らせ 1（掲示板の貼り紙） ---------- */
 
   scenes.notice1 = function (root, ctx) {
@@ -845,17 +958,12 @@
     root.innerHTML = `
       <div class="scroll nb-wrap">
         <div class="nb">
-          <article class="bill">
+          <article class="bill roomy">
             <i class="pin" aria-hidden="true"></i>
             <h1 class="bill-title">${esc(t.title)}</h1>
             <p class="bill-lead">${ph(t.lead)}</p>
             <h2 class="bill-label rv keep"><span>${esc(t.reasonLabel)}</span></h2>
             <ol class="bill-list">${t.reasons.map(line => `<li class="rv keep">${ph(line)}</li>`).join("")}</ol>
-            <figure class="proof rv keep">
-              <i class="clip" aria-hidden="true"></i>
-              <div class="proof-img">${img(C.media.prev)}<i class="proof-flash" aria-hidden="true"></i></div>
-              <figcaption><span>${esc(t.photo)}</span></figcaption>
-            </figure>
           </article>
         </div>
       </div>
@@ -869,10 +977,7 @@
       ctx.show(items[0]);
       await ctx.wait(700);
       ctx.show(items[1]);
-      await ctx.wait(760);
-      ctx.show(".proof");
-      ctx.sfx("shutter");
-      await ctx.wait(700);
+      await ctx.wait(900);
       ctx.show(".foot .btn", false);
       ctx.done();
     }));
@@ -1525,7 +1630,7 @@
     const no = horse(session.bet) ? session.bet : C.winner;
     const hit = no === C.winner;
     const lines = hit ? t.hitLines : t.missLines;
-    const letter = String(C.letter || "").trim();
+    const letter = [].concat(C.letter || []).join("\n").split("\n").map(line => line.trim()).filter(Boolean);
     const rowHTML = row => {
       const [label, value, mark] = row;
       const [lead, name] = halves(value);
@@ -1563,6 +1668,7 @@
               <article class="pass">
                 <figure class="pass-art"><img src="${C.media.kani.src}" alt="" style="object-position:${C.media.kani.pos || "50% 50%"}"></figure>
                 <div class="pass-main">
+                  <p class="pass-band">${ph(t.passBand)}</p>
                   <h2 class="pass-title">${ph(t.passTitle)}</h2>
                   <dl class="pass-rows">${t.rows.map(rowHTML).join("")}</dl>
                 </div>
@@ -1575,9 +1681,8 @@
           <p class="say sub rv keep">${ph(lines[1])}</p>
         </div>
         <div class="iv-after">
-          <p class="iv-more rv keep">${ph(t.after[0])}</p>
-          <p class="iv-xmas rv keep">${ph(t.after[1])}</p>
-          ${letter ? `<aside class="iv-letter rv keep"><h2>${esc(t.letterTitle)}</h2><p>${esc(letter)}</p></aside>` : ""}
+          ${letter.length ? `<aside class="iv-letter rv keep"><h2>${esc(t.letterTitle)}</h2>${letter.map(line => `<p>${line.includes("|") ? ph(line) : esc(line)}</p>`).join("")}</aside>` : ""}
+          <p class="iv-xmas rv keep">${ph(t.xmas)}</p>
           <aside class="record rv keep">
             <h2 class="record-title"><span>${esc(t.recordTitle)}</span></h2>
             <div class="record-body">
@@ -1620,13 +1725,14 @@
     async function below() {
       await ctx.wait(620);
       for (const item of $$(".iv-after > .rv", root)) {
-        await inView(item, !item.nextElementSibling);
+        /* 添えたカードは待たずに出す（券の下にのぞくので、続きがあると分かる） */
+        if (!item.classList.contains("iv-letter")) await inView(item, !item.nextElementSibling);
         ctx.show(item, false);
         if (item.classList.contains("record")) {
           await ctx.wait(520);
           await stamp(ctx, $(".record-stamp", item), $(".record-photo", item), 140, C.sound.softVolume);
         }
-        await ctx.wait(item.classList.contains("iv-more") ? 1100 : 760);
+        await ctx.wait(item.classList.contains("iv-letter") ? 1100 : 760);
       }
       ctx.done();
     }
@@ -1720,9 +1826,9 @@
     (function collect(value) {
       if (typeof value === "string") words.push(value);
       else if (value && typeof value === "object") Object.keys(value).forEach(key => collect(value[key]));
-    })([T, C.horses]);
+    })([T, C.horses, C.letter]);
     const text = Array.from(new Set(words.join("") + "0123456789.年月日時分秒番（）日月火水木金土")).join("");
-    const families = ['"Dela Gothic One"', '900 1em "Zen Kaku Gothic New"', '700 1em "Zen Kaku Gothic New"', '800 1em "Shippori Mincho B1"', '"Yuji Syuku"', '500 1em "Oswald"', '700 1em "Oswald"'];
+    const families = ['"Dela Gothic One"', '900 1em "Zen Kaku Gothic New"', '700 1em "Zen Kaku Gothic New"', '800 1em "Shippori Mincho B1"', '"Yuji Syuku"', '"Zen Kurenaido"', '500 1em "Oswald"', '700 1em "Oswald"'];
     return Promise.all(families.map(family => doc.fonts.load(/1em/.test(family) ? family : "1em " + family, text).catch(() => null)));
   }
 

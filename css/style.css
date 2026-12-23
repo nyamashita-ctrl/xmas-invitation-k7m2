@@ -27,6 +27,7 @@
   --f-body: "Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
   --f-mincho: "Shippori Mincho B1", "Hiragino Mincho ProN", serif;
   --f-hand: "Yuji Syuku", "Hiragino Mincho ProN", serif;
+  --f-pen: "Zen Kurenaido", "Klee", "Hiragino Maru Gothic ProN", sans-serif;
   --f-num: "Oswald", "Dela Gothic One", sans-serif;
 
   /* 判子のかすれ（インクの抜け）と、紙のざらつき */
@@ -434,6 +435,17 @@ i, em { font-style: normal; }
   .cv-new { font-size: 19px; }
 }
 
+/* ============ 3-1b 前回の大会のダイジェスト ============ */
+
+/* 縦の映像（9:16）を切り抜かずに、いちばん大きく置く。背の低い画面では、ボタンが映像の下の空いた所に重なる */
+.s-digest { --h: calc(var(--u) * 177.78); background: #05060d; justify-content: flex-end; }
+.dg-box { position: absolute; left: 50%; top: max(0px, calc((100% - var(--h) - 96px) / 2)); height: min(100%, var(--h)); aspect-ratio: 9 / 16; translate: -50% 0; }
+.dg-box video, .dg-box img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.dg-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; translate: -50% -50%; border: 2px solid #fff; border-radius: 50%; background: rgba(5, 6, 13, .62); }
+.dg-play i { position: absolute; left: 32px; top: 24px; border: solid transparent; border-width: 16px 0 16px 26px; border-left-color: #fff; }
+.dg-skip { position: absolute; z-index: 2; right: 12px; bottom: 14px; }
+.s-digest .foot { position: relative; z-index: 1; }
+
 /* ============ 3-2・3-3 お知らせ（掲示板の貼り紙） ============ */
 
 .nb-wrap { display: flex; flex-direction: column; padding: 0 10px; }
@@ -479,24 +491,12 @@ i, em { font-style: normal; }
 .bill-label span { padding: 3px 9px 4px 13px; background: var(--ink); color: var(--paper); }
 .bill-list { list-style: none; display: grid; gap: 3px; margin: 8px 0 0; padding: 0; }
 .bill-list li { padding-left: 2em; text-indent: -2em; font-size: clamp(16px, calc(var(--u) * 4.6), 19px); font-weight: 900; line-height: 1.5; }
-.proof {
-  position: relative; width: 86%; margin: 14px auto 0; padding: 6px 6px 0;
-  background: #fff; rotate: 1.8deg;
-  box-shadow: 0 6px 14px rgba(0, 0, 0, .36);
-}
-.proof.rv.on { animation: proofIn .3s cubic-bezier(.2, .9, .3, 1.2) both; }
-@keyframes proofIn { from { opacity: 0; scale: 1.12; rotate: 5deg; } }
-.proof-img { position: relative; aspect-ratio: 974 / 490; overflow: hidden; background: #d9d4c6; }
-.proof-img img { width: 100%; height: 100%; object-fit: cover; }
-.proof-flash { position: absolute; inset: 0; background: #fff; opacity: 0; }
-.proof.on .proof-flash { animation: flash .55s ease-out both; }
-@keyframes flash { from { opacity: .95; } to { opacity: 0; } }
-.proof figcaption { padding: 4px 0 6px; font-family: var(--f-hand); font-weight: 400; font-size: 14px; line-height: 1.3; text-align: center; color: #3a362d; }
-.clip {
-  position: absolute; z-index: 2; left: 16px; top: -13px; width: 13px; height: 34px;
-  border: 2.5px solid #9aa2b0; border-radius: 7px; rotate: 11deg;
-  box-shadow: 1px 2px 2px rgba(0, 0, 0, .3);
-}
+/* 紙に貼る物が無いお知らせは、字と行間をゆったり取る */
+.bill.roomy { padding: 32px calc(var(--u) * 4.4) 36px; }
+.roomy .bill-lead { margin-top: 24px; }
+.roomy .bill-label { margin-top: 26px; }
+.roomy .bill-list { gap: 12px; margin-top: 18px; }
+.roomy .bill-list li { font-size: clamp(18px, calc(var(--u) * 5.2), 22px); }
 .fired-line { font-family: var(--f-display); font-weight: 400; font-size: clamp(22px, calc(var(--u) * 6.6), 28px); line-height: 1.3; text-align: center; }
 .fired-line .ph:last-child { color: #c4161c; }
 .fired-photo { margin-top: 12px; aspect-ratio: 16 / 9; overflow: hidden; border: 2px solid var(--ink); background: #d9d4c6; }
@@ -751,7 +751,7 @@ i, em { font-style: normal; }
 .np-face img { width: 100%; height: 100%; object-fit: cover; }
 .np-info { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: 6px 4px 7px 0; }
 .np-horse { font-family: var(--f-display); font-weight: 400; font-size: clamp(14px, calc(var(--u) * 4.4), 18px); line-height: 1.3; white-space: nowrap; }
-.np-note { margin-top: 2px; font-size: 15px; line-height: 1.42; color: #2c2820; }
+.np-note { margin-top: 2px; font-size: 14px; line-height: 1.42; color: #2c2820; }
 /* 出走取消の行（押せない） */
 .np-row.out, .np-row.out:active { color: #7d786b; background: repeating-linear-gradient(-45deg, rgba(21, 19, 15, .08) 0 6px, transparent 6px 12px); }
 .np-row.out > .waku, .np-row.out .np-face { filter: grayscale(1); opacity: .55; }
@@ -995,7 +995,12 @@ i, em { font-style: normal; }
     radial-gradient(circle 9px at 0 0, transparent 8.5px, #000 9px) 0 0 / 51% 100% no-repeat,
     radial-gradient(circle 9px at 100% 0, transparent 8.5px, #000 9px) 100% 0 / 51% 100% no-repeat;
 }
-.pass-art + .pass-main::before { content: ""; position: absolute; left: 13px; right: 13px; top: -1px; border-top: 2px dashed rgba(21, 19, 15, .42); }
+.pass-art + .pass-main::before { content: ""; position: absolute; left: 13px; right: 13px; top: -1px; z-index: 1; border-top: 2px dashed rgba(255, 246, 220, .6); }
+/* 挿絵のすぐ下の帯。券の上の端に付け、内側の枠は帯の下から始める */
+.pass-main { --band: 42px; }
+.pass-band { display: flex; align-items: center; justify-content: center; height: var(--band); margin: -18px -14px 16px; background: #a3161c; color: #fff6dc; font-family: var(--f-mincho); font-weight: 800; font-size: clamp(15px, calc(var(--u) * 4.7), 19px); line-height: 1.3; letter-spacing: .04em; white-space: nowrap; }
+.pass-band .gap { width: 1em; }
+.pass-main::after { top: calc(var(--band) + 6px); }
 .pass-title { padding-top: 4px; text-align: center; line-height: 1.16; }
 .pass-title .gap { display: none; }
 .pass-title .ph { display: block; font-family: var(--f-mincho); font-weight: 800; white-space: nowrap; }
@@ -1011,11 +1016,22 @@ i, em { font-style: normal; }
 .pass-name { font-family: var(--f-hand); font-weight: 400; font-size: clamp(30px, calc(var(--u) * 9.6), 40px); line-height: 1.18; letter-spacing: .08em; color: #b3161b; white-space: nowrap; }
 
 /* 券の下 */
-.iv-more { font-family: var(--f-mincho); font-weight: 800; font-size: clamp(19px, calc(var(--u) * 5.6), 24px); line-height: 1.5; letter-spacing: .1em; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
 .iv-xmas { font-family: var(--f-hand); font-weight: 400; font-size: clamp(24px, calc(var(--u) * 7.4), 32px); line-height: 1.4; text-align: center; color: var(--gold); text-shadow: 0 2px 10px rgba(0, 0, 0, .7); }
-.iv-letter { width: 100%; padding: 14px 16px 15px; color: var(--ink); background: #fbf7ea var(--grain); rotate: -.8deg; box-shadow: 0 10px 22px rgba(0, 0, 0, .45); }
-.iv-letter h2 { margin-bottom: 6px; font-size: 12px; font-weight: 900; line-height: 1.5; letter-spacing: .3em; color: #6a6253; }
-.iv-letter p { font-family: var(--f-hand); font-weight: 400; font-size: 17px; line-height: 1.8; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+/* 本人の声のカード: 券（大会の書類）の下の端に、テープで留めた手書きの紙。字もここだけペンの字にする */
+.iv-letter {
+  position: relative; z-index: 1; justify-self: center;
+  width: 90%; margin: -40px 0 12px; padding: 26px 20px 18px;
+  color: #2b3150; rotate: -1.6deg;
+  background: #fffdf6;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .5);
+  font-family: var(--f-pen); font-weight: 400;
+}
+.iv-letter::before { content: ""; position: absolute; left: 50%; top: -11px; width: 84px; height: 23px; margin-left: -42px; background: rgba(244, 214, 140, .82); box-shadow: 0 1px 3px rgba(0, 0, 0, .22); rotate: 2.2deg; }
+.iv-letter h2, .iv-letter p {
+  font-size: clamp(17px, calc(var(--u) * 5), 21px); font-weight: 400; line-height: 34px; letter-spacing: .02em; -webkit-text-stroke: .35px currentColor;
+  background: repeating-linear-gradient(180deg, transparent 0 32px, rgba(70, 96, 160, .24) 32px 33px, transparent 33px 34px);
+}
+.iv-letter p { overflow-wrap: anywhere; }
 .record { width: 100%; margin-top: 10px; padding-bottom: 12px; color: var(--ink); background: #f6f1e3 var(--grain); border-radius: 3px; rotate: .6deg; box-shadow: 0 10px 22px rgba(0, 0, 0, .45); }
 .record-title { padding: 5px 12px 6px; background: var(--ink); color: var(--paper); font-family: var(--f-display); font-size: 14px; line-height: 1.2; letter-spacing: .3em; }
 .record-body { display: grid; grid-template-columns: clamp(84px, calc(var(--u) * 27), 110px) minmax(0, 1fr); column-gap: 12px; align-items: start; padding: 12px 12px 0; }
@@ -1064,7 +1080,6 @@ i, em { font-style: normal; }
   .btn { min-height: 54px; }
   .nb { padding-top: 18px; padding-bottom: 14px; }
   .bill { padding-top: 17px; padding-bottom: 13px; }
-  .proof { width: 70%; margin-top: 10px; }
   .plea-lead, .cams { min-height: 46px; }
   .plea { padding-top: 12px; padding-bottom: 10px; }
   .plea-photo { margin-top: 8px; }

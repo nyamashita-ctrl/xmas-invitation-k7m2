@@ -11,23 +11,28 @@
 window.CONFIG = {
   storageKey: "akichan-cup-v11",
   gateKey: "akichan-cup-v11-gate",
+  digestKey: "akichan-cup-v11-digest",   // ダイジェストを最後まで見た印
 
   /* 鍵: 入力の前に salt を付けた SHA-256 と比べる。合言葉そのものは置かない */
   gateSalt: "akichan-cup:",
   gateDigest: "2e5ed72b3fb2873db37208e0e498044ec287492b1e5dbb5b239f13d25b6e6109",
 
-  /* 通知: text/plain の JSON を POST。失敗したら retryDelays の間隔で再送 */
-  notifyUrl: "https://script.google.com/macros/s/AKfycbxRdLf9Tx-LvSfus4W5FKLGTTRC7o0FXtADgPXMNBTo41zFMj5v_7xP1iwA93uaOi05iQ/exec",
+  /* 通知の送り先。空なので、どこにも何も送らない */
+  notifyUrl: "",
   retryDelays: [2000, 5000],
 
   /* 通知の hint に入れる見出し（申立て 1 件目・2 件目） */
   notifyLabels: ["好きの記録", "サンタコス再協議"],
 
-  /* 最後の画面（招待券の下）に出す手紙。空なら「前主催者から、ひとこと」の札は出ない */
-  letter: "",
+  /* 招待券のすぐ下に添える、本人の声の小さなカード。空ならカードごと出ない。
+     1 行ずつ [ ] に並べる（行を足しても減らしてもよい）。「|」は折り返してよい位置の印。無くても崩れない */
+  letter: [
+    "クリスマスに|ディナー|行けなくて|ごめんね。",
+    "その埋め合わせに、|行きたい日に|一緒に行こうね。"
+  ],
 
-  /* 最後の画面の「配達記録」に足す「沿道カメラの記録」。true の件だけ出る（friend を true にすると 2 件目が出る） */
-  roadside: { staff: true, friend: false },
+  /* 最後の画面の「配達記録」に足す「沿道カメラの記録」。true の件だけ出る（映像の中で見せるので、いまは 2 件とも出さない） */
+  roadside: { staff: false, friend: false },
 
   sound: {
     defaultOn: true,     // 音の切り替えの最初の状態
@@ -38,7 +43,6 @@ window.CONFIG = {
 
   audio: {
     stamp: "audio/sfx_stamp.mp3",
-    shutter: "audio/sfx_shutter.mp3",
     gate: "audio/sfx_gate.mp3",
     whistle: "audio/sfx_whistle.mp3",
     paper: "audio/sfx_paper.mp3",
@@ -52,7 +56,8 @@ window.CONFIG = {
     kv:      { src: "img/kv.jpg",      pos: "50% 38%" },
     logo:    { src: "img/logo.png",    optional: true },
     bg:      { src: "img/bg.jpg",      pos: "50% 50%" },
-    prev:    { src: "img/prev.jpg",    pos: "50% 50%" },
+    /* 前回の大会のダイジェスト（縦・音なし）。last は最後のコマの絵（映像が読めないときに出す） */
+    digest:  { src: "video/digest.mp4", poster: "video/digest_poster.jpg", last: "video/digest_last.jpg" },
     demoted: { src: "img/demoted.jpg", pos: "50% 30%" },
     /* 土下座の絵（1280×720）。crop は切り抜く範囲 [左, 上, 幅, 高さ]。2 件目は寄せて、より深く見せる */
     dogeza:  { src: "img/dogeza.jpg",  size: [1280, 720], crop1: [130, 92, 1020, 600], crop2: [318, 262, 644, 344] },
@@ -76,6 +81,8 @@ window.CONFIG = {
 
   /* 演出の間（ミリ秒） */
   time: {
+    digestNext: 500,       // ダイジェストが終わって止まってから、「次へ」が出るまで
+    digestStall: 7000,     // ダイジェストが始まらない・止まったままのとき、「次へ」を出すまで
     wipe: 520,
     gateOk: 760,
     gateOpen: 820,
@@ -125,12 +132,12 @@ window.CONFIG = {
   /* scratched: true の馬は出走取消（選べない） */
   horses: [
     { no: 1, name: "ウマイボーイ",       img: "img/p1.jpg", pos: "50% 50%", note: "前回は、折れた。" },
-    { no: 2, name: "ハコイリカラット",   img: "img/p2.jpg", pos: "50% 50%", note: "前回は、絡まった。" },
-    { no: 3, name: "パウチテイオー",     img: "img/p3.jpg", pos: "50% 50%", note: "前回は、期限が切れた。" },
-    { no: 4, name: "トナカイニサレタ",   img: "img/p4.jpg", pos: "50% 50%", note: "前主催者。|馬ではないが、|処分として出走。" },
-    { no: 5, name: "ゲンチトラレタ",     img: "img/p5.jpg", pos: "50% 50%", note: "前回は、満足して歩いた。" },
-    { no: 6, name: "デンチヤメターノ",   img: "img/p6.jpg", pos: "50% 50%", note: "前回は、電池が切れた。|旧名は放送禁止。" },
-    { no: 7, name: "アイガフライキュウ", img: "img/p7.jpg", pos: "50% 50%", note: "前回は、重すぎた。" },
+    { no: 2, name: "ハコイリカラット",   img: "img/p2.jpg", pos: "50% 50%", note: "旧名 ジュウマンカラット|（絡まった）" },
+    { no: 3, name: "パウチテイオー",     img: "img/p3.jpg", pos: "50% 50%", note: "旧名 ツボオシテイオー|（字がにじんだ）" },
+    { no: 4, name: "トナカイニサレタ",   img: "img/p4.jpg", pos: "50% 50%", note: "旧名 トナカイニナルヨ。|前主催者。|馬ではないが、|処分として出走。" },
+    { no: 5, name: "ゲンチトラレタ",     img: "img/p5.jpg", pos: "50% 50%", note: "旧名 ゲンチイタダキ|（満足して歩いた）" },
+    { no: 6, name: "デンチヤメターノ",   img: "img/p6.jpg", pos: "50% 50%", note: "旧名は放送禁止|（電池が切れた）" },
+    { no: 7, name: "アイガフライキュウ", img: "img/p7.jpg", pos: "50% 50%", note: "旧名 アイガヘビーキュウ|（重すぎた）" },
     { no: 8, name: "ロエベノカゴバッグ", img: "img/p8.jpg", pos: "50% 50%", note: "", scratched: true }
   ],
 
@@ -161,12 +168,16 @@ window.CONFIG = {
       soundOff: "音 なし"
     },
 
+    digest: {
+      next: "次へ",
+      skip: "とばす"       // 一度最後まで見た端末でだけ出す
+    },
+
     notice1: {
       title: "お知らせ",
       lead: "前回の『第1回 あきちゃん杯』は、|無効となりました。",
       reasonLabel: "理由",
       reasons: ["一、主催者が、|勝ち馬を決めていた。", "二、馬が、|1頭もいなかった。"],
-      photo: "前回の出走馬",
       next: "次へ"
     },
 
@@ -187,7 +198,7 @@ window.CONFIG = {
     plea1: {
       lead: "就任早々ですが、|4番から、|申し立てが届いています。",
       tag: "申立て 1/2",
-      body: "前回の『好き』という回答を、|公式記録に残してほしい。",
+      body: "前回の|『彼氏のこと好きですか？』|への回答を、公式記録に|残してほしい。",
       ok: ["公式記録に保存しました。", "4番、|額に入れて飾るそうです。"],
       no: ["公式記録から抹消しました。", "4番、|個人的に、|覚えておくそうです。"],
       next: "次の申立てへ"
@@ -269,7 +280,8 @@ window.CONFIG = {
       missLines: ["ハズレです。|購入代金100円は、|前主催者が負担します。", "なお、裏面の効力は、|失われません。"],
       flip: "裏面を確認する",
 
-      passTitle: "祝勝会　ご招待券",
+      passBand: "クリスマスディナー　後日開催",
+      passTitle: "蟹料理　ご招待券",
       /* 招待券の項目 [見出し, 中身]。3 つ目に "big" を付けた行は、全角の空白のあと（店の名前）を大きく出す */
       rows: [
         ["会場", "活かに料理　きた福", "big"],
@@ -283,9 +295,9 @@ window.CONFIG = {
         ["ご利用方法", "4番に提示してください。"]
       ],
 
-      /* 券の下 */
-      after: ["クリスマスの続きは、|いつでも。", "メリークリスマス、|あきちゃん。"],
-      letterTitle: "前主催者から、ひとこと",
+      /* 券の下（letterTitle は、上の letter のカードの書き出し） */
+      letterTitle: "あきちゃんへ",
+      xmas: "メリークリスマス、|あきちゃん。",
       recordTitle: "配達記録",
       recordStamp: "配送完了",
       record: [
