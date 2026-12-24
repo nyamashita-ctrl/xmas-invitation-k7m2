@@ -62,7 +62,7 @@ window.CONFIG = {
     kv:      { src: "img/kv.jpg",      pos: "50% 38%" },
     logo:    { src: "img/logo.png",    optional: true },
     bg:      { src: "img/bg.jpg",      pos: "50% 50%" },
-    /* 前回の大会のダイジェスト（縦・音なし）。poster は題字の札（自動で始まらないときに出す）、last は最後のコマの絵（映像が読めないときに出す） */
+    /* 前回の大会のダイジェスト（縦・音つき。音が出せない端末では音なしで流れる）。poster は題字の札（自動で始まらないときに出す）、last は最後のコマの絵（映像が読めないときに出す） */
     digest:  { src: "video/digest.mp4", poster: "video/digest_poster.jpg", last: "video/digest_last.jpg" },
     demoted: { src: "img/demoted.jpg", pos: "50% 30%" },
     /* 土下座の絵（1280×720）。crop は切り抜く範囲 [左, 上, 幅, 高さ]。2 件目は寄せて、より深く見せる */

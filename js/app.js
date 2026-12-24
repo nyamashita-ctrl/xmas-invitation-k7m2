@@ -819,6 +819,7 @@
     onAct(root, {
       sound() { setSound(!session.sound); paint(); },
       enter() {
+        unlockDigest();
         if (!session.opened) {
           session.opened = true;
           const job = queueNotification("opened");
@@ -845,9 +846,10 @@
     }));
   };
 
-  /* ---------- 3-1b 前回の大会のダイジェスト（縦の映像・音なし） ---------- */
+  /* ---------- 3-1b 前回の大会のダイジェスト（縦の映像・音つき） ---------- */
 
   let digestVideo = null;
+  let digestLive = false;   // ダイジェストの画面で流しはじめたか
 
   /* 表紙のうちから読みはじめて、押したらすぐ流れるようにする */
   function loadDigest() {
@@ -861,6 +863,18 @@
     try { v.load(); } catch (e) { /* 読み込みは再生のときにもう一度始まる */ }
     [C.media.digest.poster, C.media.digest.last].forEach(src => { new Image().src = src; });
     return v;
+  }
+
+  /* 表紙の「入場する」のタップの中で一度だけ再生し、あとから音つきで流せるようにする（iPhone はタップの中でないと音つきで始められない） */
+  function unlockDigest() {
+    if (!session.sound) return;
+    const v = loadDigest();
+    digestLive = false;
+    try {
+      v.muted = false;
+      const p = v.play();
+      if (p && p.then) p.then(() => { if (!digestLive) { v.pause(); v.currentTime = 0; } }, () => { /* 流せなければ、画面の側で音なしにして流す */ });
+    } catch (e) { /* 同上 */ }
   }
 
   scenes.digest = function (root, ctx) {
@@ -900,6 +914,7 @@
     const broken = () => {
       if (over || !ctx.alive) return;
       over = true;
+      hush(false);
       play.hidden = true;
       poster.remove();
       const still = new Image();
@@ -910,23 +925,38 @@
       next();
       ctx.done();
     };
+    /* 映像の音が鳴っている間は、待ち時間の音楽を止める */
+    const hush = on => { audio.hold = on; applyBgm(); };
     const start = () => {
       play.hidden = true;
-      try {
-        const p = v.play();
-        if (p && p.catch) p.catch(() => { if (v.error) broken(); else stuck(); });
-      } catch (e) { stuck(); }
+      digestLive = true;
+      const attempt = muted => {
+        v.muted = muted;
+        hush(!muted);
+        const fail = () => {
+          if (over || !ctx.alive) return;
+          if (v.error) broken();
+          else if (!muted) attempt(true);   // 音つきで流せない端末では、音なしで流す
+          else stuck();
+        };
+        try {
+          const p = v.play();
+          if (p && p.catch) p.catch(fail);
+        } catch (e) { fail(); }
+      };
+      attempt(!session.sound);
     };
     const on = (target, type, fn) => {
       target.addEventListener(type, fn);
       ctx.onLeave(() => target.removeEventListener(type, fn));
     };
     on(v, "playing", () => { play.hidden = true; poster.hidden = true; });
-    on(v, "pause", () => { if (!v.ended) stuck(); });
+    on(v, "pause", () => { if (digestLive && !v.ended) stuck(); });
     on(v, "error", broken);
     on(v, "ended", () => {
       if (over) return;
       over = true;
+      hush(false);
       try { localStorage.setItem(C.digestKey, "1"); } catch (e) { /* 残せなくても進める */ }
       ctx.run(async () => {
         await ctx.wait(C.time.digestNext);
@@ -940,7 +970,9 @@
     on(v, "canplaythrough", primeVideo);
     ctx.onLeave(() => {
       over = true;
+      digestLive = false;
       try { v.pause(); } catch (e) { /* 止められなくても続ける */ }
+      hush(false);
       primeVideo();
     });
 
