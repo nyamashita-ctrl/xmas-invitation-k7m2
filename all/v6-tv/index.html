@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101114">
+  <title>クリスマス特番　生中継</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Shippori+Mincho:wght@500;700&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f5eee2;
+      --gold: #efc483;
+      --mono: "SF Mono", Menlo, monospace;
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --pen: "Klee One", "Hiragino Mincho ProN", serif;
+      --cue: "Yusei Magic", "Hiragino Maru Gothic ProN", sans-serif;
+      font-family: "Zen Kaku Gothic New", "Hiragino Sans", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; overflow: hidden; color: var(--ink); background: radial-gradient(ellipse at 50% 0%, #28242a, #121316 45%, #0d0e10 85%); }
+    button, input { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    .room {
+      width: min(100%, 432px, 60dvh);
+      height: 100dvh;
+      margin: auto;
+      padding: env(safe-area-inset-top) clamp(10px, 4vw, 16px) env(safe-area-inset-bottom);
+      display: flex;
+      flex-direction: column;
+    }
+    .broadcast {
+      min-height: 44px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid #584a42;
+      margin-bottom: 8px;
+    }
+    .broadcast h1 { margin: 0; font-size: clamp(11px, 3.55vw, 14px); font-weight: 900; text-align: center; white-space: nowrap; }
+    .progress { justify-self: end; white-space: nowrap; color: #d8ccbb; font-size: 11px; }
+    .air, .live {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #793334;
+      border-radius: 3px;
+      background: linear-gradient(#3c181b, #231216);
+      color: #ffb4a8;
+      padding: 6px;
+      font: 700 10px/1 var(--mono);
+      white-space: nowrap;
+    }
+    .air { justify-self: start; }
+    .air::before, .live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #ff6655; box-shadow: 0 0 7px #ff5447; }
+    .room:not(.on-air) .air, .room:not(.on-air) .live { filter: saturate(.1); opacity: .65; }
+    .room:not(.on-air) .air::before, .room:not(.on-air) .live::before { background: #615657; box-shadow: none; }
+    .monitor {
+      flex: none;
+      margin: 0;
+      padding: 8px 8px 0;
+      border: 1px solid #535158;
+      border-radius: 8px;
+      background: linear-gradient(160deg, #303137, #191a1e 50%, #222328);
+      box-shadow: 0 5px 12px #0008, inset 0 1px #ffffff19;
+    }
+    .screen { position: relative; aspect-ratio: 4 / 3; overflow: hidden; isolation: isolate; border-radius: 2px; outline: 1px solid #000; background: #18151a; container-type: inline-size; }
+    .picture, .still, .screen video, .graphics { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .still, .screen video { object-fit: cover; }
+    .still { opacity: 0; transform: scale(var(--zoom, 1)); transform-origin: var(--aim, 50% 50%); transition: opacity .4s ease, transform .4s ease; }
+    .still.shown { opacity: 1; z-index: 1; }
+    .still.outgoing { opacity: 1; }
+    .still.dark-fallback { filter: brightness(.09); }
+    .screen video { opacity: 0; z-index: 2; transition: opacity .25s ease; }
+    .screen video.playing { opacity: 1; transition: none; }
+    .graphics { z-index: 3; transform: scale(var(--zoom, 1)); transform-origin: var(--aim, 50% 50%); transition: opacity .2s ease, transform .4s ease; pointer-events: none; }
+    .graphics.off { opacity: 0; transition: none; }
+    .prop { position: absolute; display: grid; place-content: center; padding: 0; color: #2a1f1b; text-align: center; font: 400 3.5cqw/1.15 var(--cue); overflow-wrap: anywhere; line-break: strict; }
+    .prop .unit { display: inline-block; white-space: nowrap; }
+    .prop.placeholder { background: #f3ede3; box-shadow: 0 3px 10px #0006; }
+    .prop.scoreboard { font: 700 6cqw/1 var(--mono); white-space: nowrap; }
+    .prop.board { white-space: nowrap; }
+    .prop.board, .prop.tag, .prop.love, .prop.final-cue, .ticket .conditions, .sheet .new { animation: appear .45s ease both; }
+    @keyframes appear { from { opacity: 0; } }
+    .prop.ticket { place-content: stretch; align-content: space-between; padding: 2.4cqw 0 0; }
+    .ticket h2, .ticket p { margin: 0; }
+    .ticket h2 { font: 600 9cqw/1.2 var(--pen); }
+    .ticket p { font: 600 5.4cqw/1.3 var(--pen); }
+    .ticket .conditions p { font-size: 3.8cqw; line-height: 1.2; }
+    .prop.sheet { display: block; place-content: normal; text-align: left; padding: 0; font: 600 3.4cqw/1.3 var(--pen); }
+    .sheet h2 { font-size: 4.3cqw; line-height: 1.25; margin: 0 0 1.3cqw; text-align: center; }
+    .sheet p { margin: 0; }
+    .sheet .decision { margin: 0 0 1.4cqw; display: grid; grid-template-columns: 24.6cqw minmax(0, 1fr); align-items: center; column-gap: 1.4cqw; }
+    .decision b { display: block; }
+    .decision mark { display: inline-block; color: inherit; background: none; border: 1.5px solid transparent; padding: 0 1.3cqw; margin-left: -1.3cqw; }
+    .decision .circled { border-color: #b5302e; border-radius: 50% 46% 52% 44% / 60% 52% 62% 50%; }
+    .decision samp { display: inline-block; color: #f5d596; background: #332824; border-radius: 2px; padding: .5cqw .8cqw; white-space: nowrap; font: 700 2.8cqw/1.1 var(--mono); }
+    .sheet .arrows { text-align: center; color: #b5302e; line-height: 1; margin: .2cqw 0 .8cqw; }
+    .sheet .last { padding: 0 12.5cqw 0 10.5cqw; }
+    .sheet .signal { margin-top: .9cqw; }
+    .live, .camera, .headline, .intermission, .whiteout, .score-readout { position: absolute; z-index: 4; }
+    .live, .camera { top: 9px; }
+    .live { left: 9px; padding: 5px 7px; }
+    .camera { right: 9px; padding: 5px 7px; background: #141318eb; border: 1px solid #ffffff40; border-radius: 2px; font-size: 10px; line-height: 1; }
+    .headline { inset: auto 0 0; height: 18%; margin: 0; display: grid; place-items: center; border-top: 1px solid #d8ac70; background: linear-gradient(105deg, #4b111df5, #761f29ed 53%, #411019f5); font-size: 5.9cqw; font-weight: 900; white-space: nowrap; text-shadow: 0 2px 3px #260a10; }
+    .intermission { inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; background: radial-gradient(ellipse, #342c30, #151519 80%); outline: 1px solid #795f46; outline-offset: -21px; font: 700 6cqw/1.3 var(--serif); }
+    .intermission small { color: var(--gold); font: 700 11px/1 var(--mono); letter-spacing: .25em; }
+    .whiteout { inset: 0; background: #fffdf6; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+    .score-readout { inset: 24% 0 auto; justify-self: center; min-width: 35%; padding: 7px 15px; text-align: center; border: 1px solid #ae8550; border-radius: 4px; background: #181313eb; color: var(--gold); font: 700 14cqw/1 var(--mono); }
+    .bezel { height: 19px; position: relative; display: grid; place-items: center; }
+    .bezel::before { content: ""; width: 52px; height: 3px; background: repeating-linear-gradient(90deg, #0a0b0d 0 3px, transparent 3px 5px); }
+    .bezel::after { content: ""; position: absolute; right: 5px; width: 4px; height: 4px; border-radius: 50%; background: #a4ba9b; box-shadow: 0 0 5px #a4ba9b77; }
+    .commentary {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      align-items: center;
+      gap: 13px;
+      height: clamp(76px, 11.4dvh, 96px);
+      flex: none;
+      margin: 13px 0 15px;
+      padding: 6px 13px;
+      background: linear-gradient(115deg, #242226, #1d1d22 68%);
+      border: 1px solid #444249;
+      border-left: 2px solid #ae8d58;
+      border-radius: 4px;
+      box-shadow: 0 3px 7px #0004;
+    }
+    .commentary h2 { margin: 0; padding-block: 9px; border-right: 1px solid #66543d; color: var(--gold); font-size: 12px; letter-spacing: .08em; }
+    .commentary p { margin: 0; font: 700 clamp(16px, 4.75vw, 19px)/1.35 var(--serif); line-break: strict; }
+    .commentary .cue { color: #ffe6bb; font: 400 clamp(17px, 5.1vw, 21px)/1.23 var(--cue); }
+    .commentary .long { font-size: clamp(14px, 4.1vw, 16.5px); line-height: 1.27; }
+    .commentary .previous { opacity: .48; margin-top: 3px; font-size: 11px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .commentary .previous.wrap { white-space: normal; font-size: 10.5px; line-height: 1.25; }
+    .commentary .faint { opacity: .56; }
+    .desk {
+      flex: 1 0 auto;
+      position: relative;
+      display: grid;
+      grid-template-rows: minmax(106px, 1fr) auto minmax(108px, 1fr);
+      gap: 9px;
+      padding: 13px 12px;
+      border: 1px solid #57585e;
+      border-radius: 8px;
+      background: repeating-linear-gradient(0deg, #ffffff02 0 1px, transparent 1px 3px), linear-gradient(155deg, #303136, #232429 55%, #292a2e);
+      box-shadow: inset 0 1px #ffffff21, inset 0 -3px #0b0b0e8c, 0 7px 15px #0007;
+    }
+    .screw { position: absolute; width: 6px; height: 6px; border: 1px solid #111216; border-radius: 50%; background: linear-gradient(135deg, #55565b, #333439); box-shadow: 0 1px #ffffff22; }
+    .screw::after { content: ""; position: absolute; top: 2px; left: 0; width: 4px; height: 1px; background: #16171a; transform: rotate(-35deg); }
+    .tl { top: 4px; left: 5px; } .tr { top: 4px; right: 5px; } .bl { bottom: 4px; left: 5px; } .br { bottom: 4px; right: 5px; }
+    .channels, .scoring, .well {
+      border: 1px solid #141519;
+      border-radius: 4px;
+      background: linear-gradient(#222327, #1c1d21);
+      box-shadow: 0 1px #ffffff17, inset 0 2px 6px #0005;
+    }
+    .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .channel { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; padding: 4px 0 7px; }
+    .channel + .channel { border-left: 1px solid #36373c; }
+    .label { color: #bfbcba; font-size: 13px; font-weight: 900; white-space: nowrap; }
+    .slider { position: relative; user-select: none; touch-action: none; cursor: default; }
+    .slider[aria-disabled="false"] { cursor: grab; }
+    .slider[aria-disabled="false"]:active { cursor: grabbing; }
+    .dial { width: 72px; height: 72px; display: grid; place-items: center; }
+    .dial::before {
+      content: ""; position: absolute; inset: 0; border-radius: 50%;
+      background: repeating-conic-gradient(from -125deg, #89898d 0deg 1.7deg, transparent 1.7deg 25deg);
+      mask: radial-gradient(transparent 62%, #000 64%), conic-gradient(from -126deg, #000 0 253deg, transparent 253deg);
+      mask-composite: intersect;
+    }
+    .knob {
+      position: relative; width: 54px; height: 54px; border-radius: 50%; border: 1px solid #131418;
+      background: repeating-conic-gradient(#45464c 0deg 4deg, #303137 4deg 9deg);
+      box-shadow: 0 4px 7px #000b, 0 0 0 2px #16171a; transform: rotate(var(--angle, -125deg));
+    }
+    .knob::before { content: ""; position: absolute; inset: 5px; border: 1px solid #59595c; border-radius: 50%; background: linear-gradient(145deg, #494a50, #26272b); }
+    .knob::after { content: ""; position: absolute; top: 4px; left: calc(50% - 1px); width: 2px; height: 13px; background: #a8a4a1; }
+    .fader-group { display: flex; align-items: center; gap: 3px; }
+    .fader {
+      width: 44px; height: clamp(67px, 10.2dvh, 86px);
+      background: repeating-linear-gradient(0deg, #737479 0 1px, transparent 1px 9px) left 2px center / 8px 83% no-repeat,
+                  repeating-linear-gradient(0deg, #737479 0 1px, transparent 1px 9px) right 2px center / 8px 83% no-repeat;
+    }
+    .fader::before, .scoring .slider::before { content: ""; position: absolute; inset: 2px 18px; border: 1px solid #0a0b0d; border-radius: 4px; background: #101114; box-shadow: 1px 0 #ffffff27; }
+    .handle {
+      position: absolute; top: calc(100% - var(--value, 0) * (100% - 17px) - 17px); left: 7px; right: 7px; height: 17px;
+      border: 1px solid #141519; border-radius: 3px;
+      background: linear-gradient(#a4a4a8, #a4a4a8) center / 100% 1px no-repeat, linear-gradient(#57585e, #414248 46%, #292a30 50%, #414249);
+      box-shadow: 0 3px 4px #000b, inset 0 1px #ffffff21;
+    }
+    .meter {
+      position: relative; width: 11px; height: clamp(56px, 9.1dvh, 76px); border: 2px solid #121316; border-radius: 2px; overflow: hidden;
+      background: linear-gradient(#604047, #65543b 28%, #34453c 54%, #496351);
+    }
+    .meter::before { content: ""; position: absolute; inset: calc(100% - 100% * var(--meter, 0)) 0 0; background: linear-gradient(to top, #75bc86 0 54%, #efbf62 72%, #f45351 94%) bottom / 100% var(--meter-height, 72px); }
+    .meter::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, #17181c 0 3px, transparent 3px 6px); }
+    .scoring { display: grid; grid-template-columns: auto minmax(0, 1fr) 27px; align-items: center; gap: 9px; padding: 0 8px; }
+    .scoring output { font: 700 12px/1 var(--mono); text-align: right; color: #cbc4ba; }
+    .scoring .slider { height: 44px; background: repeating-linear-gradient(90deg, #707076 0 1px, transparent 1px 10%) center 11px / 100% 4px no-repeat; }
+    .scoring .slider::before { inset: 18px 0; }
+    .scoring .handle { top: 13px; left: calc(var(--value, 0) * (100% - 19px)); width: 19px; right: auto; height: 18px; background-size: 1px 100%, 100%; }
+    .actions { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(47px, .55fr) minmax(0, .9fr); gap: 7px; }
+    .main-well { display: grid; padding: 9px; }
+    .cut, .answer {
+      border: 1px solid #5e5d61; border-radius: 5px; padding: 0;
+      background: linear-gradient(#464749, #303135); color: #c4c1be;
+      box-shadow: inset 0 0 0 2px #ffffff09, inset 0 -4px #1616196b, 0 3px 6px #0009;
+      font-weight: 900; white-space: nowrap;
+    }
+    .cut { font-size: clamp(18px, 6.2vw, 27px); min-height: 44px; }
+    .answers { display: grid; grid-template-rows: 1fr 1fr; gap: 5px; padding: 4px; }
+    .answer { min-width: 44px; min-height: 44px; font-size: 12px; }
+    .cut.active, .answer.active {
+      border-color: #ffe4ac; color: #2f1c0e;
+      background: linear-gradient(#fff4d07a, transparent 55%), linear-gradient(#ffdb91, #efb25d);
+      box-shadow: 0 0 0 2px #7a5339, 0 0 15px #ffbb686b, inset 0 0 0 2px #fff5cb84, inset 0 -5px #a85b3445;
+      animation: glow 2.3s ease-in-out infinite;
+    }
+    .cut.active:active, .answer.active:active { transform: translateY(2px); }
+    .channel:has(.active) .label, .scoring:has(.active) .label, .scoring:has(.active) output, .interlock.open .label { color: var(--gold); }
+    .active .knob, .active .handle { border-color: #bc9359; box-shadow: 0 0 10px #ffa74a8c; animation: glow 2.3s ease-in-out infinite; }
+    .active .knob::after { background: var(--gold); }
+    @keyframes glow { 50% { filter: brightness(1.24); } }
+    .interlock { display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 3px; padding: 6px 2px; }
+    .guard { position: relative; width: min(68px, 94%); height: 100%; min-height: 70px; border: 1px solid #72686a; border-radius: 5px; background: #181619; box-shadow: 0 3px 5px #0008; }
+    .lid {
+      position: absolute; z-index: 1; inset: 0; pointer-events: none; border-radius: inherit; transform-origin: top; transition: transform .45s ease;
+      background: linear-gradient(130deg, #fff3f536, #fff3f50a 37%, #ffffff02 38%, #fff0f01b 73%, #ffffff04 74%);
+      box-shadow: inset 3px 0 #e0d1d128, inset -3px 0 #e0d1d11b, inset 0 2px #efdddd55;
+    }
+    .lid::before { content: ""; position: absolute; top: -2px; left: 14%; width: 72%; height: 7px; border: 1px solid #151519; border-radius: 2px; background: linear-gradient(#747478, #27282b); }
+    .interlock.open .lid { transform: perspective(260px) rotateX(-76deg); }
+    .lever { position: absolute; inset: 2px 0; width: 100%; border: 0; padding: 0; background: none; touch-action: none; }
+    .lever::before {
+      content: ""; position: absolute; top: calc(10% + var(--value, 0) * 47%); left: calc(50% - 13px); width: 26px; height: 35%;
+      border: 1px solid #a3484f; border-radius: 4px; background: linear-gradient(90deg, #57141d, #a5414b 42%, #79202c);
+      box-shadow: 0 4px 6px #0008, inset 0 2px #e5848770;
+    }
+    .lever::after { content: ""; position: absolute; left: calc(50% - 10px); bottom: 10%; width: 20px; height: 7px; border-radius: 50%; background: #464349; z-index: -1; }
+    .lever.active::before { box-shadow: 0 0 10px #ffaf5caa, inset 0 2px #e5848770; border-color: #dbad6a; animation: glow 2.3s ease-in-out infinite; }
+    .locked { color: #cbb184; white-space: nowrap; font-size: 9px; }
+    .interlock-label { display: flex; align-items: baseline; justify-content: center; gap: 3px; flex-wrap: wrap; }
+    .director { display: grid; place-content: center; min-height: 33px; padding: 4px; text-align: center; color: #bfb5ab; font-size: 11px; letter-spacing: .09em; }
+    .director strong { color: #e7d8c3; }
+    .room.dim .desk, .room.dim .broadcast, .room.dim .director { filter: brightness(.56); transition: filter .6s; }
+    .room.shake { animation: shake .3s linear; }
+    @keyframes shake { 20%, 60% { transform: translate(-3px, 2px); } 40%, 80% { transform: translate(3px, -2px); } }
+    .full {
+      position: fixed; inset: 0; padding: max(12px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
+      display: grid; place-items: center; background: radial-gradient(ellipse at 50% 10%, #302829, #151519 58%, #0d0e10);
+    }
+    .gate-panel { width: min(100%, 330px); text-align: center; }
+    .door {
+      padding: 23px 12px 17px; border: 1px solid #71635a; border-radius: 5px; background: linear-gradient(150deg, #302e32, #1b1b1e);
+      box-shadow: 0 15px 36px #0009, inset 0 0 0 4px #1a191d;
+    }
+    .door h1 { margin: 0 0 5px; font-size: clamp(20px, 6.3vw, 26px); font-weight: 900; }
+    .door p { margin: 0; color: #eacf9f; font-size: 13px; }
+    .gate-dots { display: flex; justify-content: center; gap: 13px; margin: 16px 0 6px; }
+    .gate-dots i { width: 11px; height: 11px; border: 1px solid #c4a16d; border-radius: 50%; }
+    .gate-dots i.on { background: var(--gold); box-shadow: 0 0 8px #ffb66190; }
+    .gate-note { height: 23px; }
+    .keypad { display: grid; grid-template-columns: repeat(3, 56px); justify-content: center; gap: 7px 13px; }
+    .keypad button, .small-button { min-height: 44px; border: 1px solid #73614f; border-radius: 4px; background: linear-gradient(#333034, #221f23); }
+    .keypad button { font: 700 18px/1 var(--mono); }
+    .keypad button:active, .small-button:active { background: #543e2e; }
+    .keypad [data-key="0"] { grid-column: 2; }
+    .keypad [data-key="delete"] { font: 700 12px/1 "Zen Kaku Gothic New", sans-serif; }
+    .pass {
+      width: 100%; padding: 22px 12px 18px; background: linear-gradient(135deg, #f4e4bd, #ffeece 56%, #d9bb87); color: #36211b;
+      border: 1px solid #fff1c7; border-radius: 7px; box-shadow: inset 0 0 0 4px #9f774d80, 0 8px 28px #0009;
+    }
+    .pass span, .pass strong { display: block; }
+    .pass span:first-child { color: #733e32; font-size: 13px; letter-spacing: .18em; }
+    .pass strong { font-size: 26px; font-weight: 900; margin: 12px 0; }
+    .pass small { display: block; margin-top: 12px; border-top: 1px solid #b69a71; padding-top: 8px; }
+    .flash { position: fixed; z-index: 10; inset: 0; background: #fffdf6; pointer-events: none; opacity: 0; }
+    .ending { background: #121014; }
+    .ending-content { width: min(100%, 370px); height: 100%; display: grid; align-content: center; justify-items: center; text-align: center; }
+    .gift { display: block; width: auto; max-width: 100%; height: min(67dvh, calc(100dvh - 174px)); object-fit: contain; border-radius: 2px; }
+    .gift.placeholder { aspect-ratio: 3 / 4; object-fit: cover; }
+    .credits { width: 100%; display: grid; justify-items: center; }
+    .credits p { margin: 6px 0 0; font: 700 12px/1.5 var(--serif); }
+    .credits p:first-child { max-width: 30em; }
+    .credits p.rating { margin-top: 4px; color: #d2b58a; font: 700 11px/1.2 var(--mono); }
+    .final-actions { display: flex; justify-content: center; gap: 6px; margin-top: 7px; }
+    .small-button { padding: 0 9px; font-size: 12px; font-weight: 700; }
+    .restart { border: 0; background: none; color: #baaea0; font-size: 10px; min-height: 44px; }
+    .dialog { position: fixed; inset: 0; z-index: 12; display: grid; place-items: center; background: #0b0a0ddd; padding: 16px; }
+    .dialog article { width: min(100%, 335px); padding: 18px; border: 1px solid #80664f; border-radius: 5px; background: #242026; }
+    .dialog article.letter { color: #36251e; background: repeating-linear-gradient(#eee0c5 0 28px, #d9c5a1 28px 29px); font-family: var(--pen); }
+    .dialog h2 { margin: 0 0 12px; font-size: 18px; }
+    .letter p { min-height: 145px; line-height: 29px; }
+    .letter .small-button { color: var(--ink); }
+    .dialog form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; }
+    .dialog input { min-width: 0; min-height: 44px; border: 1px solid #857464; border-radius: 4px; background: #151419; color: var(--ink); padding: 0 7px; font-size: 16px; }
+    .message-status { min-height: 21px; margin: 6px 0; color: var(--gold); font-size: 13px; }
+    @media (max-height: 760px) {
+      .broadcast { min-height: 36px; margin-bottom: 5px; }
+      .bezel { height: 13px; }
+      .commentary { height: 76px; margin: 7px 0; padding-block: 3px; }
+      .desk { gap: 5px; padding: 8px; grid-template-rows: minmax(88px, 1fr) auto minmax(103px, 1fr); }
+      .director { min-height: 26px; }
+    }
+    /* A phone browser with its bars showing leaves about 660 px: the room tightens so that nothing is cut off. */
+    @media (max-height: 724px) {
+      .broadcast { min-height: 34px; margin-bottom: 4px; }
+      .bezel { height: 11px; }
+      .commentary { height: 70px; margin: 5px 0; padding-block: 4px; }
+      .commentary p { font-size: clamp(15px, 4.4vw, 17px); line-height: 1.3; }
+      .commentary .cue:not(.long, .previous) { font-size: clamp(16px, 4.7vw, 18.5px); line-height: 1.2; }
+      .desk { gap: 4px; padding: 6px 8px; grid-template-rows: minmax(84px, 1fr) auto minmax(86px, 1fr); }
+      .channel { padding: 2px 0 4px; }
+      .dial { width: 62px; height: 62px; }
+      .knob { width: 46px; height: 46px; }
+      .label { font-size: 12px; }
+      .scoring .slider { height: 38px; background-position: center 8px; }
+      .scoring .slider::before { inset: 15px 0; }
+      .scoring .handle { top: 10px; }
+      .main-well { padding: 6px; }
+      .answers { gap: 4px; padding: 3px; }
+      .answer { min-height: 38px; }
+      .interlock { padding: 4px 2px; }
+      .guard { min-height: 58px; }
+      .director { min-height: 18px; padding: 2px; }
+    }
+    @media (max-width: 355px) {
+      .commentary { gap: 8px; padding-inline: 8px; grid-template-columns: 40px minmax(0, 1fr); }
+      .progress { font-size: 10px; }
+      .actions { grid-template-columns: minmax(0, 1.25fr) minmax(54px, .55fr) minmax(0, .85fr); gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main id="room" class="room" hidden>
+    <header class="broadcast">
+      <span class="air">ON AIR</span>
+      <h1>クリスマス特番　生中継</h1>
+      <span id="progress" class="progress"></span>
+    </header>
+    <figure class="monitor" aria-label="中継モニター">
+      <div class="screen">
+        <div id="picture" class="picture">
+          <img class="still shown" src="img/s0.webp" alt="スタジオの中継映像">
+          <img class="still" alt="" aria-hidden="true">
+        </div>
+        <div id="graphics" class="graphics"></div>
+        <span class="live">LIVE</span>
+        <span class="camera">スタジオ 1 カメ</span>
+        <p id="headline" class="headline" hidden>クリスマス特番　生中継</p>
+        <div id="intermission" class="intermission" hidden><small>中継待機</small>しばらくお待ちください</div>
+        <div id="whiteout" class="whiteout"></div>
+        <output id="score-readout" class="score-readout" hidden></output>
+      </div>
+      <div class="bezel" aria-hidden="true"></div>
+    </figure>
+    <section class="commentary" aria-label="字幕">
+      <h2 id="caption-label">実況</h2>
+      <div>
+        <p id="caption" aria-live="polite"></p>
+        <p id="previous" class="previous" aria-hidden="true" hidden></p>
+      </div>
+    </section>
+    <section class="desk" aria-label="ディレクターの操作卓">
+      <i class="screw tl" aria-hidden="true"></i><i class="screw tr" aria-hidden="true"></i>
+      <i class="screw bl" aria-hidden="true"></i><i class="screw br" aria-hidden="true"></i>
+      <div class="channels">
+        <div class="channel">
+          <div id="zoom" class="slider dial" role="slider" aria-labelledby="zoom-label" aria-valuemin="0" aria-valuemax="100"><div class="knob"></div></div>
+          <span id="zoom-label" class="label">ズーム</span>
+        </div>
+        <div class="channel">
+          <div id="brightness" class="slider fader" role="slider" aria-orientation="vertical" aria-labelledby="brightness-label" aria-valuemin="0" aria-valuemax="100"><div class="handle"></div></div>
+          <span id="brightness-label" class="label">明るさ</span>
+        </div>
+        <div class="channel">
+          <div class="fader-group">
+            <div id="volume" class="slider fader" role="slider" aria-orientation="vertical" aria-labelledby="volume-label" aria-valuemin="0" aria-valuemax="100"><div class="handle"></div></div>
+            <span id="meter" class="meter" aria-hidden="true"></span>
+          </div>
+          <span id="volume-label" class="label">音量</span>
+        </div>
+      </div>
+      <div class="scoring">
+        <span id="score-label" class="label">採点</span>
+        <div id="score" class="slider" role="slider" aria-labelledby="score-label" aria-valuemin="0" aria-valuemax="100"><div class="handle"></div></div>
+        <output id="score-value">0</output>
+      </div>
+      <div class="actions">
+        <div class="main-well well"><button id="main-button" class="cut" type="button" disabled>本番</button></div>
+        <div class="answers well" aria-label="返事">
+          <button id="yes" class="answer" type="button" disabled>はい</button>
+          <button id="no" class="answer" type="button" disabled>いいえ</button>
+        </div>
+        <div id="interlock" class="interlock well">
+          <div class="guard"><button id="lever" class="lever" type="button" aria-label="本命レバー" disabled></button><div class="lid" aria-hidden="true"></div></div>
+          <div class="interlock-label"><span class="label">本命</span><span id="locked" class="locked">施錠中</span></div>
+        </div>
+      </div>
+    </section>
+    <footer class="director"><span>ディレクター: <strong>あきちゃん</strong></span></footer>
+  </main>
+
+  <section id="gate" class="full" aria-label="関係者入口" hidden>
+    <div class="gate-panel">
+      <div id="door" class="door">
+        <h1>関係者以外立入禁止</h1>
+        <p>ディレクター専用</p>
+        <p>記念日の 4 けたを入力</p>
+        <div id="gate-dots" class="gate-dots" role="img" aria-label="入力 0 けた"><i></i><i></i><i></i><i></i></div>
+        <p id="gate-note" class="gate-note" role="status"></p>
+        <div id="keypad" class="keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="0">0</button><button type="button" data-key="delete">けす</button>
+        </div>
+      </div>
+      <button id="pass" class="pass" type="button" hidden>
+        <span>入館証</span><strong>総合演出　あきちゃん</strong>
+        <span>クリスマス特番　生中継</span><small>本日限り有効</small>
+      </button>
+    </div>
+  </section>
+
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <section id="ending" class="ending full" aria-label="プレゼント" hidden>
+    <div class="ending-content">
+      <img id="gift" class="gift" alt="プレゼントの写真">
+      <div id="credits" class="credits" hidden>
+        <p>この番組は、あきちゃんのことが大好きな出演者の提供でお送りしました</p>
+        <p class="rating">視聴率 100%（1 名）</p>
+        <div class="final-actions">
+          <button id="read-letter" class="small-button" type="button">手紙を読む</button>
+          <button id="write-message" class="small-button" type="button">出演者にひとこと送る</button>
+        </div>
+        <button id="restart" class="restart" type="button">はじめから見る</button>
+      </div>
+    </div>
+  </section>
+  <div id="letter-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="letter-title" hidden>
+    <article class="letter"><h2 id="letter-title">手紙</h2><p>（手紙はここに入ります）</p><button class="small-button" type="button" data-close>戻る</button></article>
+  </div>
+  <div id="message-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="message-title" hidden>
+    <article>
+      <h2 id="message-title">出演者にひとこと</h2>
+      <form id="message-form"><input id="message" type="text" aria-label="ひとこと" maxlength="140" required><button id="send" class="small-button" type="submit">送る</button></form>
+      <p id="message-status" class="message-status" role="status"></p>
+      <button class="small-button" type="button" data-close>戻る</button>
+    </article>
+  </div>
+  <script>
+    "use strict";
+
+    const $ = id => document.getElementById(id);
+    const room = $("room");
+    const gateKey = "akichan-cup-gate";
+    const gateDigest = "2e5ed72b3fb2873db37208e0e498044ec287492b1e5dbb5b239f13d25b6e6109";
+    const storageKey = "akichan-tv-v6a";
+    const CONFIG = {
+      notifyUrl: "https://script.google.com/macros/s/AKfycbxRdLf9Tx-LvSfus4W5FKLGTTRC7o0FXtADgPXMNBTo41zFMj5v_7xP1iwA93uaOi05iQ/exec"
+    };
+    const retryDelays = [2000, 5000];
+    const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+    const clamp = n => Math.max(0, Math.min(100, Math.round(n)));
+    const qs = new URLSearchParams(location.search);
+    const sceneParam = qs.get("scene");
+    let preview = sceneParam !== null && /^[0-9]$/.test(sceneParam);
+    let passed = read(gateKey) === "1";
+
+    function read(key) {
+      try { return sessionStorage.getItem(key); } catch { return null; }
+    }
+
+    function store(key, value) {
+      try { sessionStorage.setItem(key, value); } catch {}
+    }
+
+    function newSession() {
+      return {
+        sid: Array.from(crypto.getRandomValues(new Uint32Array(4)), part => part.toString(16).padStart(8, "0")).join(""),
+        scene: 0, cut: null, score: null, santa: null, card: -1, leverPulled: false,
+        opened: false, seenGift: false, jobs: []
+      };
+    }
+
+    function previewSession() {
+      const sample = newSession();
+      sample.scene = Number(sceneParam);
+      if (qs.has("cut") || sample.scene >= 3) sample.cut = qs.get("cut") === "1";
+      if (qs.has("score") || sample.scene >= 4) {
+        const score = qs.get("score");
+        sample.score = score !== null && /^\d+$/.test(score) ? clamp(Number(score)) : 12;
+      }
+      if (qs.has("santa") || sample.scene >= 6) sample.santa = qs.get("santa") === "n" ? "n" : "y";
+      return sample;
+    }
+
+    function loadSession() {
+      if (preview) return previewSession();
+      if (passed) {
+        try {
+          const saved = JSON.parse(read(storageKey));
+          if (saved?.sid && Number.isInteger(saved.scene) && saved.scene >= 0 && saved.scene <= 9) return saved;
+        } catch {}
+      }
+      return newSession();
+    }
+
+    let session = loadSession();
+    const values = { zoom: 0, brightness: 62, volume: 50, score: 0, lever: 0 };
+    const componentNames = {
+      "main-button": "本番", zoom: "ズーム", brightness: "明るさ", volume: "音量",
+      score: "採点", yes: "はい", no: "いいえ", lever: "本命", room: "カンペをめくる"
+    };
+    const controls = new Map();
+    let hintTimer;
+    let waitForHint = false;
+
+    function expose() {
+      window.__tv = {
+        scene: session.scene,
+        record: { cut: session.cut, score: session.score, santa: session.santa },
+        active: Array.from(controls.keys(), id => id === "main-button" ? $(id).textContent : componentNames[id])
+      };
+    }
+
+    function save() {
+      if (!preview && passed) store(storageKey, JSON.stringify(session));
+      expose();
+    }
+
+    function setControl(id, enabled) {
+      const element = $(id);
+      if (element instanceof HTMLButtonElement) element.disabled = !enabled;
+      if (element.classList.contains("slider")) {
+        element.tabIndex = enabled ? 0 : -1;
+        element.setAttribute("aria-disabled", String(!enabled));
+      }
+      element.classList.toggle("active", enabled);
+    }
+
+    function setControls(bindings = {}, { hint = true } = {}) {
+      clearTimeout(hintTimer);
+      for (const id of controls.keys()) setControl(id, false);
+      controls.clear();
+      for (const [id, handler] of Object.entries(bindings)) {
+        controls.set(id, handler);
+        setControl(id, true);
+      }
+      waitForHint = hint && controls.size > 0;
+      resetHint();
+      expose();
+    }
+
+    function resetHint() {
+      clearTimeout(hintTimer);
+      if (!waitForHint) return;
+      hintTimer = setTimeout(() => {
+        waitForHint = false;
+        caption("ディレクター、光っている所をお願いします。");
+      }, 12000);
+    }
+
+    function waitForButton(ids, timeout = 0) {
+      return new Promise(resolve => {
+        let timer;
+        const settle = id => {
+          clearTimeout(timer);
+          setControls();
+          resolve(id);
+        };
+        setControls(Object.fromEntries(ids.map(id => [id, () => settle(id)])));
+        if (timeout) timer = setTimeout(() => settle(null), timeout);
+      });
+    }
+
+    function tap(id) {
+      const handler = controls.get(id);
+      if (typeof handler !== "function") return;
+      resetHint();
+      handler();
+    }
+
+    for (const id of ["main-button", "yes", "no"]) {
+      $(id).addEventListener("click", () => tap(id));
+    }
+
+    function paintValue(id, value) {
+      values[id] = clamp(value);
+      const element = $(id);
+      element.style.setProperty("--value", values[id] / 100);
+      if (id !== "lever") element.setAttribute("aria-valuenow", values[id]);
+      if (id === "zoom") element.style.setProperty("--angle", `${values.zoom * 2.5 - 125}deg`);
+      if (id === "score") $("score-value").textContent = values.score;
+    }
+
+    function installPointer(id) {
+      const element = $(id);
+      let drag;
+      const relative = id === "zoom" || id === "lever";
+
+      function move(event) {
+        if (!drag || drag.pointer !== event.pointerId) return;
+        resetHint();
+        const { rect, startX, startY, startValue, handler } = drag;
+        const dx = event.clientX - startX;
+        const dy = event.clientY - startY;
+        let value;
+        if (id === "zoom") {
+          value = startValue + (Math.abs(dx) >= Math.abs(dy) ? dx : -dy) * 1.28;
+        } else if (id === "lever") {
+          value = 100 * dy / (rect.height * .49);
+        } else if (id === "score") {
+          value = (event.clientX - rect.left - 9.5) / (rect.width - 19) * 100;
+        } else {
+          value = (rect.bottom - event.clientY - 8.5) / (rect.height - 17) * 100;
+        }
+        if (controls.get(id) === handler) handler.change(clamp(value));
+      }
+
+      function finish(event, cancelled = false) {
+        if (!drag || drag.pointer !== event.pointerId) return;
+        const { handler } = drag;
+        drag = null;
+        if (element.hasPointerCapture(event.pointerId)) element.releasePointerCapture(event.pointerId);
+        if (controls.get(id) !== handler) return;
+        resetHint();
+        handler.end?.(cancelled);
+      }
+
+      element.addEventListener("pointerdown", event => {
+        const handler = controls.get(id);
+        if (!handler || drag || event.button !== 0) return;
+        event.preventDefault();
+        resetHint();
+        element.setPointerCapture(event.pointerId);
+        drag = {
+          handler, pointer: event.pointerId, rect: element.getBoundingClientRect(),
+          startX: event.clientX, startY: event.clientY, startValue: values[id]
+        };
+        handler.start?.();
+        if (!relative) move(event);
+      });
+      element.addEventListener("pointermove", move);
+      element.addEventListener("pointerup", event => finish(event));
+      element.addEventListener("pointercancel", event => finish(event, true));
+      element.addEventListener("lostpointercapture", event => finish(event, true));
+      element.addEventListener("keydown", event => {
+        const handler = controls.get(id);
+        if (!handler) return;
+        if (id === "lever") {
+          if (["Enter", " ", "ArrowDown", "End"].includes(event.key)) {
+            event.preventDefault();
+            handler.change(100);
+          }
+          return;
+        }
+        const deltas = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 };
+        if (!(event.key in deltas) && event.key !== "Home" && event.key !== "End") return;
+        event.preventDefault();
+        resetHint();
+        handler.start?.();
+        const value = event.key === "Home" ? 0 : event.key === "End" ? 100 : values[id] + deltas[event.key];
+        handler.change(clamp(value));
+        handler.end?.(false);
+      });
+    }
+
+    for (const [id, value] of Object.entries(values)) {
+      paintValue(id, value);
+      installPointer(id);
+      setControl(id, false);
+    }
+
+    const tracks = new Map();
+    const effects = new Map();
+    const trackLevels = { invite: .5, race: .42, finale: .5 };
+    const effectLevels = { fanfare: .7, snap: .8, stamp: .7, powerdown: .6, shutter: .7 };
+    let soundContext;
+    let musicBus;
+    let musicId = null;
+    let musicLevel = 1;
+
+    function ramp(param, value, seconds = 0) {
+      const now = soundContext.currentTime;
+      if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(now);
+      else {
+        const held = param.value;
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(held, now);
+      }
+      if (seconds) param.linearRampToValueAtTime(value, now + seconds);
+      else param.setValueAtTime(value, now);
+    }
+
+    function primeSound() {
+      if (document.hidden || location.protocol === "file:") return;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!soundContext) {
+          soundContext = new AudioContext();
+          musicBus = soundContext.createGain();
+          musicBus.connect(soundContext.destination);
+          for (const id of Object.keys(trackLevels)) {
+            const element = new Audio(`audio/music_${id}.mp3`);
+            const level = soundContext.createGain();
+            const seam = soundContext.createGain();
+            const transition = soundContext.createGain();
+            element.loop = true;
+            transition.gain.value = 0;
+            soundContext.createMediaElementSource(element).connect(level).connect(seam).connect(transition).connect(musicBus);
+            const track = { element, level, seam, transition, playing: false, lastTime: 0, fadingSeam: false };
+            tracks.set(id, track);
+            element.addEventListener("timeupdate", () => {
+              if (!track.playing) return;
+              const time = element.currentTime;
+              const left = element.duration - time;
+              if (time < track.lastTime && track.fadingSeam) {
+                track.fadingSeam = false;
+                ramp(seam.gain, 0);
+                ramp(seam.gain, 1, Math.max(0, .4 - time));
+              } else if (left > 0 && left <= 1.2 && !track.fadingSeam) {
+                track.fadingSeam = true;
+                ramp(seam.gain, left / 1.2);
+                ramp(seam.gain, 0, left);
+              }
+              track.lastTime = time;
+            });
+            // Unlock even the tracks that will first be heard later in the broadcast.
+            element.play().then(() => {
+              if (!track.playing) stopTrack(track);
+            }).catch(() => {});
+          }
+          for (const id of Object.keys(effectLevels)) {
+            effects.set(id, fetch(`audio/sfx_${id}.mp3`)
+              .then(response => response.ok ? response.arrayBuffer() : null)
+              .then(bytes => bytes ? soundContext.decodeAudioData(bytes) : null)
+              .catch(() => null));
+          }
+        }
+        soundContext.resume().catch(() => {});
+        syncMusic();
+      } catch {}
+    }
+
+    function stopTrack(track) {
+      track.element.pause();
+      track.element.currentTime = 0;
+      track.lastTime = 0;
+      track.fadingSeam = false;
+      ramp(track.seam.gain, 1);
+    }
+
+    function syncMusic(fade = .8) {
+      if (!soundContext || document.hidden) return;
+      for (const [id, track] of tracks) {
+        if (id === musicId) {
+          clearTimeout(track.stopTimer);
+          const target = trackLevels[id] * musicLevel;
+          ramp(track.level.gain, target, track.playing ? .12 : 0);
+          if (!track.playing) {
+            track.playing = true;
+            ramp(track.transition.gain, 1, fade);
+          }
+          if (track.element.paused) track.element.play().catch(() => {});
+        } else if (track.playing) {
+          track.playing = false;
+          ramp(track.transition.gain, 0, fade);
+          track.stopTimer = setTimeout(() => stopTrack(track), fade * 1000 + 25);
+        }
+      }
+    }
+
+    function music(id, level = 1, fade = .8) {
+      musicId = id;
+      musicLevel = level;
+      syncMusic(fade);
+    }
+
+    async function effect(id, scale = 1) {
+      const buffer = await effects.get(id);
+      if (!buffer || !soundContext || document.hidden) return;
+      const source = soundContext.createBufferSource();
+      const gain = soundContext.createGain();
+      source.buffer = buffer;
+      gain.gain.value = effectLevels[id] * scale;
+      source.connect(gain).connect(soundContext.destination);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start();
+    }
+
+    function pauseMusic() {
+      for (const track of tracks.values()) track.element.pause();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pauseMusic();
+      else syncMusic();
+    });
+    window.addEventListener("pagehide", pauseMusic);
+    window.addEventListener("pageshow", syncMusicOnReturn);
+    function syncMusicOnReturn(event) {
+      if (event.persisted) syncMusic();
+    }
+
+    const activeJobs = new Set();
+
+    function notify(event, details = {}, label = "") {
+      const job = {
+        payload: { event, at: new Date().toISOString(), sid: session.sid, ...details },
+        label, status: "sending", attempt: 0, nextAt: Date.now()
+      };
+      session.jobs.push(job);
+      save();
+      if (preview) {
+        job.status = "success";
+        paintMessage();
+      } else {
+        deliver(job);
+      }
+    }
+
+    async function deliver(job) {
+      if (job.status !== "sending" || activeJobs.has(job)) return;
+      const owner = session;
+      activeJobs.add(job);
+      const delay = job.nextAt - Date.now();
+      if (delay > 0) await pause(delay);
+      if (session !== owner) {
+        activeJobs.delete(job);
+        return;
+      }
+      const request = new AbortController();
+      const timeout = setTimeout(() => request.abort(), 9000);
+      let ok = false;
+      try {
+        const response = await fetch(CONFIG.notifyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(job.payload),
+          keepalive: true,
+          signal: request.signal
+        });
+        ok = (await response.json()).ok === true;
+      } catch {
+        // Retry the same payload after an interruption.
+      } finally {
+        clearTimeout(timeout);
+        activeJobs.delete(job);
+      }
+      if (session !== owner) return;
+      if (ok) job.status = "success";
+      else if (job.attempt < retryDelays.length) job.nextAt = Date.now() + retryDelays[job.attempt++];
+      else job.status = "failure";
+      save();
+      paintMessage();
+      if (job.status === "sending") deliver(job);
+    }
+
+    let code = "";
+    let checking = false;
+
+    async function pressKey(key) {
+      if ($("gate").hidden || $("door").hidden || checking || (passed && !preview)) return;
+      code = key === "delete" ? code.slice(0, -1) : code + key;
+      paintDots();
+      if (code.length !== 4) return;
+      checking = true;
+      let matched = false;
+      try {
+        const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`akichan-cup:${code}`));
+        matched = Array.from(new Uint8Array(bytes), part => part.toString(16).padStart(2, "0")).join("") === gateDigest;
+      } catch {}
+      if (matched) {
+        if (!preview) {
+          passed = true;
+          store(gateKey, "1");
+          save();
+        }
+        navigator.vibrate?.(13);
+        showPass();
+      } else {
+        $("gate-note").textContent = "番号がちがいます";
+        navigator.vibrate?.(27);
+        await pause(450);
+      }
+      code = "";
+      checking = false;
+      paintDots();
+    }
+
+    function paintDots() {
+      const dots = $("gate-dots");
+      Array.from(dots.children).forEach((dot, i) => dot.classList.toggle("on", i < code.length));
+      dots.setAttribute("aria-label", `入力 ${code.length} けた`);
+    }
+
+    function showPass() {
+      $("door").hidden = true;
+      $("pass").hidden = false;
+      $("pass").focus({ preventScroll: true });
+    }
+
+    $("keypad").addEventListener("click", event => {
+      const button = event.target.closest("[data-key]");
+      if (button) pressKey(button.dataset.key);
+    });
+    document.addEventListener("keydown", event => {
+      if (/^[0-9]$/.test(event.key)) pressKey(event.key);
+      if (event.key === "Backspace") pressKey("delete");
+    });
+    $("pass").addEventListener("click", () => {
+      primeSound();
+      const opened = session.opened;
+      session.opened = true;
+      go(1);
+      if (!opened) notify("opened");
+    });
+    // The preview and a restored tab can start playback on their first in-room tap.
+    document.addEventListener("click", () => {
+      if (!room.hidden || !$("ending").hidden) primeSound();
+    }, { capture: true });
+    document.addEventListener("pointerdown", () => {
+      if (!room.hidden) primeSound();
+    }, { capture: true });
+
+    // Places are percentages of the 4:3 picture: [left, top, width, height, tilt in degrees].
+    // `default` is the usual place; a still overrides a part by name, and null hides it there.
+    const rightPanel = [85.3, 55.6, 7.4, 11];
+    const GEO = {
+      default: {
+        cue: [5.6, 52.8, 15.8, 17.4],
+        scoreboard: [77.8, 56, 12.2, 11.6],
+        added: [70.5, 55.8, 6.6, 11.2],
+        tag: [58.4, 68, 10, 15, -13],
+        love: null,
+        board: null,
+        "final-cue": null
+      },
+      s3: { aim: "45% 46.5%" },
+      z3a: { ticket: [17, 26, 70, 43] },
+      z3b: { ticket: [17, 26, 70, 43] },
+      s6: { cue: [5.6, 52.8, 14, 17.4] },
+      s6d: { cue: [5.6, 52.8, 14, 17.4] },
+      s9_y: { scoreboard: rightPanel, love: [53.3, 60.5, 6.6, 11.5, -8] },
+      s9_n: { love: [54.6, 63.5, 6.6, 12, -14] },
+      b1_y: { scoreboard: rightPanel, love: [53.3, 68.5, 6.4, 10.5, -5], board: [38.5, 33, 22, 19] },
+      b1_n: { love: [54.5, 69, 6.4, 11.5, -13], board: [38.5, 36.5, 22, 13.5] },
+      b2_y: { scoreboard: rightPanel, board: [29.5, 33.5, 41, 46] },
+      b2_n: { scoreboard: [80, 56, 10.2, 11.4], board: [28, 37, 45, 43] },
+      b3_y: { scoreboard: [90, 60, 6.2, 11.5], board: [22, 23, 60, 47] },
+      b3_n: { cue: [4.8, 60.6, 14, 17], scoreboard: [86.4, 62.2, 10.4, 10.6], board: [20, 28, 64, 48] },
+      s10_y: { aim: "81% 90%", scoreboard: rightPanel, love: [53.3, 60.5, 6.6, 11.5, -8] },
+      s10_n: { aim: "82% 91%", scoreboard: [80.4, 56.2, 9.8, 11], love: [54.6, 63.5, 6.6, 12, -14] },
+      s11_y: { scoreboard: [85.4, 55.6, 7.5, 11], love: [53.4, 66.5, 6, 10.5, -5] },
+      s11b_y: { scoreboard: [85.9, 55.8, 8.1, 11.2], love: [48.5, 80.5, 5.6, 10, -3] },
+      s11_n: { scoreboard: [79.7, 56.2, 10.4, 11.2], love: [55.5, 72, 6, 10.5, -12] },
+      // The sheet is laid out on the screen, not on the zoomed picture (`flat`).
+      z11: { view: { zoom: 1.5, aim: "52.5% 6%" }, flat: true, sheet: [15.5, 13, 74, 84.5] },
+      s12_y: { cue: null, scoreboard: null, "final-cue": [45.5, 42, 25.5, 11.5] },
+      s12_n: { cue: null, scoreboard: null, "final-cue": [43, 35.5, 20, 21] },
+      s13_y: { cue: null, scoreboard: null },
+      s13_n: { cue: null, scoreboard: null }
+    };
+    for (const id of ["s0", "s1", "s2", "s3", "s4", "s5"]) GEO[id] = { ...GEO[id], cue: [5.6, 52.8, 17.5, 17.4] };
+    const stills = Array.from(document.querySelectorAll(".still"));
+    const imageCache = new Map();
+    const videos = new Map();
+    const cards = ["今日も、あきちゃんのことが好きだよ", "ほしいって言ってたの、おぼえてた", "これ、あげる"];
+    let stillId = "s0";
+    let paintedStill = "";
+    let stillFallback = false;
+    let stillRequest = 0;
+    let shownStill = stills[0];
+    let onVideo = false;
+    let cueText = "";
+    let added = false;
+    let tag = false;
+    let love = false;
+    let board = "";
+    let sheetCount = 0;
+    let readUntil = 0;
+
+    function loadImage(id) {
+      if (!imageCache.has(id)) {
+        imageCache.set(id, new Promise(resolve => {
+          const image = new Image();
+          const url = `img/${id}.webp`;
+          const timer = setTimeout(() => resolve({ url: "img/s0.webp", fallback: true }), 2400);
+          image.onload = () => { clearTimeout(timer); resolve({ url, fallback: false }); };
+          image.onerror = () => { clearTimeout(timer); resolve({ url: "img/s0.webp", fallback: true }); };
+          image.src = url;
+        }));
+      }
+      return imageCache.get(id);
+    }
+
+    const views = new Map();
+
+    function applyView(layer, id) {
+      const { zoom = 1, aim = "50% 50%" } = views.get(id) || GEO[id]?.view || {};
+      layer.style.setProperty("--zoom", zoom);
+      layer.style.setProperty("--aim", aim);
+    }
+
+    // Zooms one still. A layer showing another still keeps its own framing while it fades away.
+    function frame(id, zoom = 1, aim = "50% 50%") {
+      views.set(id, { zoom, aim });
+      if (stillId !== id) return;
+      applyView(shownStill, id);
+      if (!GEO[id]?.flat) applyView($("graphics"), id);
+    }
+
+    async function showStill(id, { instant = false } = {}) {
+      const request = ++stillRequest;
+      const result = await loadImage(id);
+      if (request !== stillRequest) return false;
+      const old = shownStill;
+      const isDark = id === "s6d" && result.fallback;
+      if (old.getAttribute("src") !== result.url || old.classList.contains("dark-fallback") !== isDark) {
+        const next = stills.find(layer => layer !== old);
+        // The incoming layer starts hidden and already framed, so every change is a clean dissolve.
+        next.style.transition = "none";
+        next.classList.remove("shown", "outgoing");
+        next.src = result.url;
+        next.classList.toggle("dark-fallback", isDark);
+        applyView(next, id);
+        if (instant) {
+          try { await next.decode(); } catch {}
+          if (request !== stillRequest) return false;
+          next.classList.add("shown");
+        }
+        void next.offsetWidth;
+        next.style.transition = "";
+        next.classList.add("shown");
+        old.classList.replace("shown", "outgoing");
+        shownStill = next;
+      }
+      stillId = id;
+      stillFallback = result.fallback;
+      return true;
+    }
+
+    async function setStill(id) {
+      if (await showStill(id)) paintGraphics();
+    }
+
+    function coords(name) {
+      const own = GEO[stillId];
+      return own && name in own ? own[name] : GEO.default[name];
+    }
+
+    function appendText(parent, type, text, className = "") {
+      const child = document.createElement(type);
+      child.className = className;
+      child.textContent = text;
+      parent.append(child);
+      return child;
+    }
+
+    function prop(name, text = "", extra = "") {
+      const place = coords(name);
+      if (!place) return null;
+      const [left, top, width, height, tilt = 0] = place;
+      const element = document.createElement("div");
+      element.className = `prop ${name} ${extra} ${stillFallback ? "placeholder" : ""}`;
+      element.style.cssText = `left:${left}%;top:${top}%;width:${width}%;height:${height}%;rotate:${tilt}deg`;
+      if (text !== "") {
+        const line = appendText(element, "span", "");
+        const units = name === "cue" || name === "final-cue" ? phrases(String(text)) : [text];
+        if (units.length > 1) for (const unit of units) appendText(line, "span", unit, "unit");
+        else line.textContent = text;
+      }
+      $("graphics").append(element);
+      return element;
+    }
+
+    // Splits a line into short phrases (a word with the particles and marks that follow it).
+    function phrases(text) {
+      if (!window.Intl?.Segmenter) return [text];
+      const units = [];
+      let afterMark = true;
+      for (const { segment, isWordLike } of new Intl.Segmenter("ja", { granularity: "word" }).segment(text)) {
+        const kana = /^[\u3041-\u309f\u30fc]+$/.test(segment);
+        const joins = units.length && (!isWordLike || (kana && !afterMark && units.at(-1).length + segment.length <= 6));
+        if (joins || (units.length && !/[\p{L}\p{N}]/u.test(units.at(-1)))) units[units.length - 1] += segment;
+        else units.push(segment);
+        afterMark = !isWordLike;
+      }
+      return units;
+    }
+
+    // Shrinks the writing until it sits inside the surface it is written on.
+    // `largest` is a percentage of the monitor width; `smallest` is in pixels.
+    function fit(element, largest, smallest = 5) {
+      if (!element) return;
+      const text = element.firstElementChild;
+      let size = largest * $("graphics").clientWidth / 100;
+      element.style.fontSize = `${size}px`;
+      while (size > smallest && (text.offsetWidth > element.clientWidth || text.offsetHeight > element.clientHeight)) {
+        size -= .5;
+        element.style.fontSize = `${size}px`;
+      }
+    }
+
+    function drawTicket() {
+      const ticket = prop("ticket");
+      const title = appendText(ticket, "div", "");
+      appendText(title, "h2", "マッサージ券");
+      appendText(title, "p", "肩たたき 30 分");
+      if (stillId === "z3b") {
+        const notes = appendText(ticket, "div", "", "conditions");
+        appendText(notes, "p", "施術者: トナカイ");
+        appendText(notes, "p", "※ 角が当たります");
+      }
+    }
+
+    function drawSheet() {
+      const sheet = prop("sheet");
+      const parts = [];
+      if (sheetCount >= 1) parts.push(appendText(sheet, "h2", "進行表（出演者用）"));
+      const rows = [
+        ["うまい棒", "切られたら、二本目", "切られなくても、二本目", session.cut, session.cut ? "カットした" : "カットしなかった"],
+        ["券", "100 点未満は、左に 1", "100 点は、ありがとう", session.score < 100, `${session.score} 点`],
+        ["サンタの服", "はいなら、よろこぶ", "いいえなら、俺がかぶる", session.santa === "y", session.santa === "y" ? "はい" : "いいえ"]
+      ];
+      for (const [title, left, right, first, choice] of rows.slice(0, Math.max(0, sheetCount - 1))) {
+        const row = appendText(sheet, "div", "", "decision");
+        const what = appendText(row, "div", "");
+        appendText(what, "b", title);
+        appendText(what, "samp", choice);
+        const plans = appendText(row, "div", "");
+        appendText(plans, "mark", left, first ? "circled" : "");
+        plans.append(" ／", document.createElement("br"));
+        appendText(plans, "mark", right, first ? "" : "circled");
+        parts.push(row);
+      }
+      if (sheetCount >= 5) parts.push(appendText(sheet, "p", "↘　↓　↙", "arrows"));
+      if (sheetCount >= 6) {
+        // The gloves hold the lower part of the paper, so the last lines stay between them.
+        const last = appendText(sheet, "div", "", "last");
+        parts.push(appendText(last, "p", "本命　あきちゃんが欲しいって言ってたものを渡す（変更なし）"));
+        if (sheetCount >= 7) parts.push(appendText(last, "p", "本命の合図はディレクター", "signal"));
+      }
+      parts.at(-1)?.classList.add("new");
+    }
+
+    function paintGraphics() {
+      const graphics = $("graphics");
+      graphics.classList.toggle("off", onVideo);
+      graphics.replaceChildren();
+      // The writing follows the zoom of its still, and jumps (not slides) to a new still's framing.
+      const moved = paintedStill !== stillId;
+      if (moved) graphics.style.transition = "none";
+      applyView(graphics, GEO[stillId]?.flat ? "" : stillId);
+      if (moved) {
+        void graphics.offsetWidth;
+        graphics.style.transition = "";
+        paintedStill = stillId;
+      }
+      if (stillId === "z3a" || stillId === "z3b") {
+        drawTicket();
+        return;
+      }
+      if (stillId === "z11") {
+        drawSheet();
+        return;
+      }
+      if (cueText) fit(prop("cue", cueText), 4.6);
+      if (session.score !== null && (session.scene >= 4 || stillId === "s3" || stillId === "s4")) {
+        fit(prop("scoreboard", session.score), 6);
+        if (added) {
+          if (session.score === 100) fit(prop("added", "ありがとう", "thanks"), 2.6);
+          else fit(prop("added", "1"), 6);
+        }
+      }
+      if (tag) fit(prop("tag", "本日返却"), 3.4);
+      if (love) fit(prop("love", "愛"), 5);
+      if (board) fit(prop("board", board), board === "好き" ? 24 : board.endsWith("！") ? 8.4 : 5.2);
+      if (session.scene === 8 && session.card >= 0) fit(prop("final-cue", cards[session.card]), 4.6);
+    }
+
+    // The lettering is measured in pixels, so it is laid out again when a webfont or a new size arrives.
+    document.fonts?.addEventListener?.("loadingdone", paintGraphics);
+    window.addEventListener("resize", paintGraphics);
+
+    // No footage exists for these: the stills dissolve instead. Remove an id here when its clip is added.
+    const stillOnly = new Set(["c09_n", "c10_n", "c11_n", "c12_n", "c13_n"]);
+
+    function preloadVideo(id) {
+      if (!id || videos.has(id) || stillOnly.has(id)) return;
+      const element = document.createElement("video");
+      element.preload = "auto";
+      element.muted = true;
+      element.defaultMuted = true;
+      element.playsInline = true;
+      element.disablePictureInPicture = true;
+      element.setAttribute("aria-hidden", "true");
+      element.src = `video/${id}.mp4`;
+      element.load();
+      videos.set(id, element);
+    }
+
+    async function clip(id, nextStill, { next, cueAt = null, atCue, onFallback, leaveAfterCue = null } = {}) {
+      if (stillOnly.has(id)) {
+        if (next) preloadVideo(next);
+        onVideo = true;
+        paintGraphics();
+        if (onFallback) await onFallback();
+        await showStill(nextStill);
+        await pause(400);
+        onVideo = false;
+        paintGraphics();
+        return;
+      }
+      preloadVideo(id);
+      const video = videos.get(id);
+      if (next) preloadVideo(next);
+      loadImage(nextStill);
+      const picture = $("picture");
+      onVideo = true;
+      paintGraphics();
+      picture.append(video);
+      let cued = false;
+
+      const result = await new Promise(resolve => {
+        let watchdog;
+        let leaving;
+        let stopped = false;
+        let lastTime = -1;
+
+        function end(played) {
+          if (stopped) return;
+          stopped = true;
+          clearTimeout(watchdog);
+          clearTimeout(leaving);
+          video.removeEventListener("timeupdate", update);
+          video.removeEventListener("ended", ended);
+          video.removeEventListener("error", failed);
+          resolve(played);
+        }
+
+        function update() {
+          if (video.currentTime === lastTime) return;
+          lastTime = video.currentTime;
+          clearTimeout(watchdog);
+          watchdog = setTimeout(failed, 2500);
+          if (!cued && cueAt && cueAt(video)) {
+            cued = true;
+            atCue();
+            if (leaveAfterCue !== null) leaving = setTimeout(ended, leaveAfterCue);
+          }
+        }
+
+        const ended = () => end(true);
+        const failed = () => end(false);
+        if (video.error) { failed(); return; }
+        video.addEventListener("timeupdate", update);
+        video.addEventListener("ended", ended);
+        video.addEventListener("error", failed);
+        watchdog = setTimeout(failed, 2500);
+        video.play().then(() => {
+          if (!stopped) video.classList.add("playing");
+        }).catch(failed);
+      });
+
+      if (result) {
+        if (!cued && atCue) atCue();
+        // Swap the still under the last frame first, then let the clip dissolve into it.
+        await showStill(nextStill, { instant: true });
+        video.classList.remove("playing");
+        await pause(260);
+      } else {
+        video.classList.remove("playing");
+        if (!cued && onFallback) await onFallback();
+        await showStill(nextStill);
+        await pause(400);
+      }
+      video.pause();
+      video.remove();
+      video.removeAttribute("src");
+      video.load();
+      videos.delete(id);
+      onVideo = false;
+      paintGraphics();
+    }
+
+    function branch(id) {
+      return `${id}_${session.santa || "y"}`;
+    }
+
+    // The pose he waits in after showing the sheet. The next clip on the "yes" side starts from s11b.
+    function held() {
+      return session.santa === "n" ? "s11_n" : "s11b_y";
+    }
+
+    function caption(text = "", type = "実況", faint = false) {
+      const line = $("caption");
+      const previous = $("previous");
+      if (line.textContent && text) {
+        previous.className = line.className + " previous";
+        previous.textContent = line.textContent;
+      } else {
+        previous.textContent = "";
+      }
+      line.className = [type === "カンペ" ? "cue" : "", faint ? "faint" : ""].join(" ");
+      line.textContent = text;
+      // A line that would run to three rows is set smaller; if it still does, the line before gives up its place.
+      const rows = () => Math.round(line.offsetHeight / parseFloat(getComputedStyle(line).lineHeight));
+      if (rows() > 2) line.classList.add("long");
+      previous.hidden = !previous.textContent || rows() > 2;
+      fitPrevious();
+      $("caption-label").textContent = text ? type : "";
+      readUntil = text ? performance.now() + readTime(text) : 0;
+    }
+
+    // The line before is never cut short: it is set smaller, then on two rows, and gives up its place if neither fits.
+    function fitPrevious() {
+      const previous = $("previous");
+      previous.classList.remove("wrap");
+      previous.style.fontSize = "";
+      if (previous.hidden) return;
+      let size = parseFloat(getComputedStyle(previous).fontSize);
+      while (previous.scrollWidth > previous.clientWidth && size > 9.5) {
+        size -= .5;
+        previous.style.fontSize = `${size}px`;
+      }
+      if (previous.scrollWidth <= previous.clientWidth) return;
+      previous.style.fontSize = "";
+      previous.classList.add("wrap");
+      const board = previous.closest(".commentary");
+      const style = getComputedStyle(board);
+      const room = board.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+      if (previous.parentElement.offsetHeight > room) previous.hidden = true;
+    }
+
+    window.addEventListener("resize", fitPrevious);
+
+    // How long a line stays on the board before the next one may take its place.
+    function readTime(text) {
+      return Math.min(4500, Math.max(1600, 900 + 75 * Array.from(text).length));
+    }
+
+    function unread() {
+      return Math.max(0, readUntil - performance.now());
+    }
+
+    // A line in the running order waits until the one before it has been read.
+    // A line that answers the director's hand goes out with caption(), at once.
+    async function narration(text, type = "実況", faint = false) {
+      await pause(unread());
+      caption(text, type, faint);
+    }
+
+    async function cue(text) {
+      await narration(text, "カンペ");
+      cueText = text;
+      paintGraphics();
+    }
+
+    function peak(value) {
+      const meter = $("meter");
+      meter.style.setProperty("--meter", value);
+      meter.style.setProperty("--meter-height", `${Math.max(1, meter.clientHeight)}px`);
+    }
+
+    function white(value) {
+      $("whiteout").style.opacity = value;
+    }
+
+    function setInterlock(open) {
+      $("interlock").classList.toggle("open", open);
+      $("locked").hidden = open;
+    }
+
+    async function go(number) {
+      session.scene = number;
+      save();
+      setControls();
+      $("gate").hidden = number !== 0;
+      room.hidden = number === 0 || number === 9;
+      $("ending").hidden = number !== 9;
+      if (number === 0) {
+        if (passed && !preview) showPass();
+        return;
+      }
+      room.classList.toggle("on-air", number >= 2);
+      room.classList.toggle("dim", number === 8 && session.leverPulled);
+      $("progress").textContent = number === 1 ? "本番前" : number >= 8 ? "本命" : `コーナー ${[0, 0, 1, 2, 3, 4, 5, 5][number]}`;
+      $("main-button").textContent = number === 1 ? "本番" : "カット";
+      setInterlock(number === 8 || (number === 7 && session.leverPulled));
+      if (number < 6) music("invite");
+      else if (number !== 9) music(null);
+      await scenes[number]();
+    }
+
+    const scenes = {
+      1: beforeAir, 2: snacks, 3: coupon, 4: diamond, 5: santa,
+      6: heavyLove, 7: rundown, 8: reveal, 9: ending
+    };
+
+    async function beforeAir() {
+      preloadVideo("c01");
+      await setStill("s0");
+      await narration("ディレクターが到着しました。");
+      await narration("出演者は着ぐるみで三時間待機しています。");
+      await waitForButton(["main-button"]);
+      effect("fanfare");
+      go(2);
+    }
+
+    async function snacks() {
+      await setStill("s0");
+      if (session.cut === null) {
+        $("headline").hidden = false;
+        await pause(2000);
+        $("headline").hidden = true;
+        await narration("現場のマイクが故障しています。出演者は筆談です。");
+        await cue("今年のプレゼント、発表します");
+        await pause(1450);
+        await clip("c01", "s1", { next: "c02" });
+        await narration("うまい棒です。一本です。");
+        const response = await waitForButton(["main-button"], 6000);
+        session.cut = Boolean(response);
+        save();
+      }
+      if (session.cut) {
+        effect("snap");
+        $("intermission").hidden = false;
+        caption("映像を切りました。現場はまだ説明を続けています。");
+        await setStill("s2");
+        await pause(Math.max(2500, unread()));
+        $("intermission").hidden = true;
+        await narration("二本に増えています。");
+      } else {
+        await clip("c02", "s2", { next: "c03" });
+        await narration("二本目が出ました。用意がありました。");
+      }
+      await pause(1450);
+      await clip("c03", "s3", { next: "c04" });
+      await narration("箱の底から、もう一枚出ました。");
+      go(3);
+    }
+
+    function zoomTicket() {
+      loadImage("z3a");
+      loadImage("z3b");
+      paintValue("zoom", 0);
+      let warned = false;
+
+      return new Promise(resolve => {
+        setControls({
+          zoom: {
+            async change(value) {
+              paintValue("zoom", value);
+              frame("s3", 1 + Math.min(value, 60) * .04, GEO.s3.aim);
+              if (value <= 60) {
+                if (stillId !== "s3" || warned) setStill("s3");
+                return;
+              }
+              if (!warned) {
+                warned = true;
+                caption("出演者が注意書きを隠しています。");
+              }
+              if (value <= 90) {
+                setStill("z3a");
+                return;
+              }
+              setControls();
+              await setStill("z3a");
+              await pause(unread());
+              await setStill("z3b");
+              caption("注意事項は二行です。二行とも角についてです。");
+              await pause(unread());
+              frame("s3", 1, GEO.s3.aim);
+              await setStill("s3");
+              paintValue("zoom", 0);
+              resolve();
+            }
+          }
+        });
+      });
+    }
+
+    function scoreCoupon() {
+      return new Promise(resolve => {
+        let commit;
+        let changed = false;
+        setControls({
+          score: {
+            start() { clearTimeout(commit); },
+            change(value) {
+              changed = true;
+              paintValue("score", value);
+              $("score-readout").textContent = value;
+              $("score-readout").hidden = false;
+            },
+            end(cancelled) {
+              if (!changed || cancelled) {
+                $("score-readout").hidden = true;
+                return;
+              }
+              commit = setTimeout(() => {
+                setControls();
+                $("score-readout").hidden = true;
+                effect("stamp");
+                resolve(values.score);
+              }, 800);
+            }
+          }
+        });
+      });
+    }
+
+    async function coupon() {
+      preloadVideo("c04");
+      await setStill("s3");
+      if (session.score === null) {
+        if (!session.ticketRead) {
+          await narration("字が小さくて読めません。ディレクター、ズームをお願いします。");
+          await zoomTicket();
+          session.ticketRead = true;
+          save();
+        }
+        await cue("何点？");
+        session.score = await scoreCoupon();
+        save();
+      }
+      paintValue("score", session.score);
+      paintGraphics();
+      await narration("採点は確定しています。");
+      await pause(1450);
+      await clip("c04", "s4", { next: "c05" });
+      added = true;
+      paintGraphics();
+      if (session.score === 100) {
+        await narration("百点です。出演者の用意した札は、使えませんでした。");
+      } else {
+        caption();
+        await pause(2000);
+      }
+      await cue("……じゃあ、金額で勝負");
+      await pause(1450);
+      go(4);
+    }
+
+    function adjustBrightness() {
+      let settled;
+      let seen = false;
+      let sawDark = false;
+      let range = "white";
+      loadImage("s6d");
+
+      return new Promise(resolve => {
+        function finish() {
+          clearTimeout(settled);
+          setControls();
+          resolve();
+        }
+
+        setControls({
+          brightness: {
+            change(value) {
+              paintValue("brightness", value);
+              white(Math.max(0, (value - 70) / 30));
+              const nextRange = value <= 15 ? "dark" : value <= 70 ? "correct" : "white";
+              if (range === nextRange) return;
+              range = nextRange;
+              clearTimeout(settled);
+              if (range === "dark") {
+                sawDark = true;
+                tag = false;
+                setStill("s6d");
+                caption("暗くしすぎました。出演者が不安がっています。");
+              } else {
+                tag = range === "correct";
+                setStill("s6");
+                if (range !== "correct") return;
+                if (!seen) {
+                  seen = true;
+                  caption("十万カラットです。レンタルです。");
+                }
+                if (sawDark) finish();
+                else settled = setTimeout(finish, 3000);
+              }
+            }
+          }
+        });
+      });
+    }
+
+    async function diamond() {
+      added = true;
+      await setStill("s4");
+      await clip("c05", "s5", { next: "c06" });
+      await clip("c06", "s6", {
+        next: "c07", cueAt: video => video.currentTime >= 1,
+        atCue: () => white(1), onFallback: () => white(1),
+        leaveAfterCue: 650   // under the white nothing is seen, so the still takes over and the clip is left
+      });
+      paintValue("brightness", 100);
+      await narration("映像が白くなっています。ディレクター、明るさをお願いします。");
+      await adjustBrightness();
+      paintValue("brightness", 62);
+      white(0);
+      await pause(1450);
+      tag = false;
+      go(5);
+    }
+
+    async function santa() {
+      added = true;
+      await setStill("s6");
+      if (session.santa === null) {
+        await clip("c07", "s7");
+        await narration("贈り物が尽きました。出演者から、逆にお願いが出ています。");
+        await cue("サンタの服、着てくれる？");
+        const answer = await waitForButton(["yes", "no"]);
+        session.santa = answer === "yes" ? "y" : "n";
+        save();
+      } else {
+        await setStill("s7");
+        await narration("贈り物が尽きました。出演者から、逆にお願いが出ています。");
+      }
+      effect("snap");
+      await clip(branch("c08"), branch("s8"), { next: branch("c09") });
+      await narration(session.santa === "y" ? "はいが入りました。回答を受領しました。" : "いいえが入りました。着用するのは出演者です。");
+      await pause(1450);
+      go(6);
+    }
+
+    function impact() {
+      room.classList.add("shake");
+      setTimeout(() => room.classList.remove("shake"), 300);
+      music("race", 1, .15);
+      added = false;
+      peak(1);
+    }
+
+    function adjustVolume() {
+      let settle;
+      let silent;
+      let told = false;
+      let lines = Promise.resolve();
+      let level = "";
+      let dragging = false;
+      for (const id of ["b1", "b2", "b3"]) loadImage(branch(id));
+
+      return new Promise(resolve => {
+        function finish() {
+          clearTimeout(settle);
+          clearTimeout(silent);
+          setControls();
+          resolve(lines.then(() => pause(unread())));
+        }
+
+        // The card goes on the board in his handwriting, each one after the line before has been read.
+        // A card he has already put down by then is skipped.
+        function subtitle(text) {
+          lines = lines.then(async () => {
+            if (board !== text) return;
+            await pause(unread());
+            if (board === text) caption(text, "カンペ");
+          });
+        }
+
+        function idle() {
+          clearTimeout(settle);
+          if (!dragging && values.volume <= 75) settle = setTimeout(finish, 4000);
+        }
+
+        setControls({
+          volume: {
+            start() {
+              dragging = true;
+              clearTimeout(settle);
+            },
+            change(value) {
+              paintValue("volume", value);
+              peak(value / 100);
+              if (value <= 15) music(null, 0, .25);
+              else music("race", value / 100, .18);
+
+              const nextLevel = value <= 15 ? "b3" : value <= 45 ? "b2" : value <= 75 ? "b1" : "s9";
+              if (level !== nextLevel) {
+                level = nextLevel;
+                clearTimeout(silent);
+                board = { b1: "好きです", b2: "好きです！", b3: "好き", s9: "" }[level];
+                setStill(branch(level));
+                if (!told && value <= 75) {
+                  told = true;
+                  caption("音量は下がりました。字幕は別系統です。");
+                }
+                if (board) subtitle(board);
+                if (level === "b3") silent = setTimeout(finish, 2500);
+              }
+              idle();
+            },
+            end() { dragging = false; idle(); }
+          }
+        });
+      });
+    }
+
+    async function heavyLove() {
+      added = true;
+      love = false;
+      await setStill(branch("s8"));
+      paintValue("volume", 100);
+      await clip(branch("c09"), branch("s9"), {
+        next: branch("c10"),
+        cueAt: video => video.currentTime >= video.duration * .6,
+        atCue: impact, onFallback: impact
+      });
+      love = true;
+      paintGraphics();
+      await narration("……聞こえません。ディレクター、音量をお願いします。", "実況", true);
+      await adjustVolume();
+      music(null, 0, .5);
+      peak(0);
+      board = "";
+      caption();
+      await setStill(branch("s9"));
+      await pause(450);
+      await clip(branch("c10"), branch("s10"), { next: branch("c11") });
+      await narration("進行表が出ています。ディレクター、寄ってください。");
+      go(7);
+    }
+
+    async function rundown() {
+      const image = branch("s10");
+      love = true;
+      await setStill(image);
+      preloadVideo(branch("c11"));
+      loadImage("z11");
+      await new Promise(resolve => {
+        setControls({
+          zoom: {
+            change(value) {
+              paintValue("zoom", value);
+              frame(image, 1 + value * .021, GEO[image].aim);
+              if (value > 50) {
+                setControls();
+                resolve();
+              }
+            }
+          }
+        });
+      });
+      frame(image, 1, GEO[image].aim);
+      paintValue("zoom", 0);
+      await pause(450);
+      await clip(branch("c11"), branch("s11"), { next: branch("c12") });
+      sheetCount = 1;
+      await setStill("z11");
+      // A line every half second. The last column is the point of the sheet, so it comes after a beat.
+      while (sheetCount < 7) {
+        await pause(sheetCount === 5 ? 1300 : sheetCount === 6 ? 900 : 500);
+        sheetCount++;
+        paintGraphics();
+      }
+      await narration("最後の欄だけ、書き直した跡がありません。");
+      await readMonitor(4500);
+      await setStill(held());
+      go(8);
+    }
+
+    function pullLever() {
+      return new Promise(resolve => {
+        setControls({
+          lever: {
+            change(value) {
+              paintValue("lever", value);
+              if (value === 100) {
+                setControls();
+                resolve();
+              }
+            },
+            end() { paintValue("lever", 0); }
+          }
+        });
+      });
+    }
+
+    function waitForCardTap() {
+      return new Promise(resolve => {
+        setControls({
+          room: () => {
+            setControls();
+            resolve();
+          }
+        }, { hint: false });
+      });
+    }
+
+    // Time to read what is on the monitor; a tap on it moves on sooner.
+    function readMonitor(ms) {
+      return new Promise(resolve => {
+        const monitor = $("picture");
+        const done = () => {
+          clearTimeout(timer);
+          monitor.removeEventListener("click", done);
+          resolve();
+        };
+        const timer = setTimeout(done, ms);
+        monitor.addEventListener("click", done);
+      });
+    }
+
+    room.addEventListener("click", event => {
+      if (!event.target.closest(".desk") || !event.target.closest(".slider, button")) tap("room");
+    });
+    room.addEventListener("keydown", event => {
+      if (controls.has("room") && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        tap("room");
+      }
+    });
+
+    async function reveal() {
+      cueText = "";
+      love = true;
+      await setStill(session.card >= 0 ? branch("s12") : held());
+      if (!session.leverPulled) {
+        preloadVideo(branch("c12"));
+        await pullLever();
+        session.leverPulled = true;
+        save();
+        effect("powerdown");
+      }
+      music(null, 0, .35);
+      caption();
+      room.classList.add("dim");
+      if (session.card < 0) {
+        await clip(branch("c12"), branch("s12"), { next: branch("c13") });
+        session.card = 0;
+        save();
+      } else {
+        preloadVideo(branch("c13"));
+      }
+      loadImage("gift");
+      room.tabIndex = 0;
+      while (true) {
+        caption(cards[session.card], "カンペ");
+        $("previous").hidden = true;
+        paintGraphics();
+        if (session.card === cards.length - 1) await pause(2500);
+        await waitForCardTap();
+        if (session.card === cards.length - 1) break;
+        effect("shutter", .32);
+        session.card++;
+        save();
+      }
+      room.removeAttribute("tabindex");
+      function flash() {
+        $("flash").style.transition = "opacity 1s ease";
+        $("flash").style.opacity = 1;
+      }
+      await clip(branch("c13"), branch("s13"), {
+        cueAt: video => video.duration - video.currentTime <= 1,
+        atCue: flash,
+        onFallback: async () => { flash(); await pause(1000); }
+      });
+      go(9);
+    }
+
+    async function ending() {
+      const result = await loadImage("gift");
+      $("gift").classList.toggle("placeholder", result.fallback);
+      $("gift").src = result.url;
+      $("credits").hidden = true;
+      $("flash").style.transition = "opacity .7s ease";
+      $("flash").style.opacity = 0;
+      if (!session.seenGift) {
+        session.seenGift = true;
+        const { cut, score, santa } = session;
+        notify("chosen", {
+          category: "本命を見た", action: "本命を見た", cut, score, santa,
+          hint: `${cut ? "カットした" : "カットしなかった"}／${score} 点／サンタ ${santa === "y" ? "はい" : "いいえ"}`
+        });
+      }
+      await pause(1500);
+      $("credits").hidden = false;
+      music("finale", .55);
+      paintMessage();
+    }
+
+    let returnFocus;
+
+    function openDialog(id, button) {
+      returnFocus = $(button);
+      $("ending").inert = true;
+      $(id).hidden = false;
+      $(id).querySelector("input, button").focus();
+    }
+
+    function closeDialog(dialog) {
+      dialog.hidden = true;
+      $("ending").inert = false;
+      returnFocus?.focus();
+    }
+
+    $("read-letter").addEventListener("click", () => openDialog("letter-dialog", "read-letter"));
+    $("write-message").addEventListener("click", () => openDialog("message-dialog", "write-message"));
+    for (const dialog of document.querySelectorAll(".dialog")) {
+      dialog.querySelector("[data-close]").addEventListener("click", () => closeDialog(dialog));
+      dialog.addEventListener("keydown", event => {
+        if (event.key === "Escape") closeDialog(dialog);
+      });
+    }
+
+    function paintMessage() {
+      const job = session.jobs.filter(job => job.label === "message").at(-1);
+      const status = $("message-status");
+      status.textContent = job ? { sending: "届けています…", success: "届きました", failure: "届きませんでした。もう一度送れます。" }[job.status] : "";
+      $("send").disabled = job?.status === "sending";
+      if (job?.status === "success" && $("message").value.trim() === job.payload.message) $("message").value = "";
+    }
+
+    $("message-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const message = $("message").value.trim();
+      if (!message || $("send").disabled) return;
+      notify("chosen", { action: "ひとこと", category: "出演者にひとこと", hint: message, message }, "message");
+      paintMessage();
+    });
+
+    $("restart").addEventListener("click", () => {
+      session = newSession();
+      if (preview) {
+        code = "";
+        paintDots();
+        $("door").hidden = false;
+        $("pass").hidden = true;
+        $("gate-note").textContent = "";
+      }
+      cueText = "";
+      added = tag = love = false;
+      board = "";
+      sheetCount = 0;
+      caption();
+      views.clear();
+      paintValue("score", 0);
+      paintValue("lever", 0);
+      paintValue("brightness", 62);
+      paintValue("volume", 50);
+      $("message").value = "";
+      music(null);
+      go(0);
+    });
+
+    go(session.scene);
+    if (!preview) session.jobs.forEach(deliver);
+  </script>
+</body>
+</html>

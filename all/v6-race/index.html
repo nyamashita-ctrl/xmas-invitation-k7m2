@@ -1,0 +1,2148 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#090a0b">
+<title>第 1 回 あきちゃん杯</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@600&family=Shippori+Mincho:wght@500;700;800&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --red: #d3252c;
+  --ink: #f6f3ec;
+  --paper: #efe7d3;
+  --paper-ink: #28231d;
+  --rule: #b7a98a;
+  --bar-h: 44px;
+  --ctl-h: 130px;
+  --cap-b: 146px;
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", Meiryo, sans-serif;
+  --hand: "Yusei Magic", "Hiragino Maru Gothic ProN", sans-serif;
+  --pen: "Klee One", "Hiragino Mincho ProN", serif;
+  --mono: "SF Mono", Menlo, Consolas, monospace;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .14 1.5 0 0 0 -.52'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (max-height: 700px) { :root { --ctl-h: 108px; --cap-b: 120px; } }
+@media (max-height: 600px) { :root { --ctl-h: 96px; --cap-b: 104px; } }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; background: #050606; }
+body { font-family: var(--sans); color: var(--ink); -webkit-user-select: none; user-select: none; -webkit-text-size-adjust: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.stage {
+  position: relative; overflow: hidden; overflow: clip;
+  width: min(100%, 480px, calc(100vh * .62)); width: min(100%, 480px, calc(100dvh * .62));
+  height: 100vh; height: 100dvh; margin: 0 auto;
+  background: linear-gradient(#10261c, #0b1a14 55%, #07100c);
+}
+
+/* 映像 */
+.film { position: absolute; inset: 0; z-index: 0; }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film img { opacity: 0; }
+.film video { z-index: 3; opacity: 0; }
+.film video.on { opacity: 1; }
+#blackout { position: absolute; inset: 0; z-index: 5; background: #000; opacity: 0; pointer-events: none; }
+#shade { position: absolute; inset: 0; z-index: 4; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.32), transparent 16%, transparent 62%, rgba(0,0,0,.5)); }
+#dim { position: absolute; inset: 0; z-index: 6; background: rgba(6,9,8,.8); opacity: 0; transition: opacity .7s ease; pointer-events: none; }
+.stage.dimmed #dim { opacity: 1; }
+#flash { position: absolute; inset: 0; z-index: 60; background: #fffdf7; opacity: 0; pointer-events: none; }
+#flash.go { animation: flash .75s ease-out; }
+@keyframes flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 上の帯 */
+#bar {
+  position: absolute; z-index: 30; top: 0; left: 0; right: 0; height: calc(var(--bar-h) + var(--sat));
+  padding: var(--sat) 46px 0 12px; display: flex; align-items: center; gap: 8px;
+  background: linear-gradient(rgba(5,6,7,.9), rgba(5,6,7,.74)); border-bottom: 1px solid rgba(255,255,255,.14);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.stage.nobar #bar { opacity: 0; transform: translateY(-100%); pointer-events: none; }
+#bar h1 { margin: 0 auto 0 0; display: flex; align-items: center; gap: 8px; font: 700 13px/1 var(--sans); letter-spacing: .1em; white-space: nowrap; }
+#bar h1::before { content: ""; width: 3px; height: 16px; background: var(--red); }
+.lamp {
+  padding: 5px 3px 5px 5px; border: 1px solid rgba(255,255,255,.2); border-radius: 2px;
+  color: rgba(255,255,255,.24); font: 700 10px/1 var(--sans); letter-spacing: .18em; white-space: nowrap;
+  transition: color .25s, background .25s, border-color .25s, box-shadow .25s;
+}
+.lamp.on { color: #fff; background: var(--red); border-color: #ff8a84; box-shadow: 0 0 12px rgba(235,45,55,.85); }
+.live { display: flex; align-items: center; gap: 5px; font: 700 10px/1 var(--mono); letter-spacing: .12em; }
+.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 6px rgba(235,45,55,.9); animation: blink 2.6s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .35; } }
+#mute { position: absolute; z-index: 56; top: var(--sat); right: 0; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: grid; place-items: center; color: rgba(255,255,255,.82); }
+#mute svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+#mute .off { display: none; }
+#mute[aria-pressed="true"] .off { display: inline; }
+#mute[aria-pressed="true"] .wave { display: none; }
+#mute[aria-pressed="true"] { color: rgba(255,255,255,.5); }
+
+#camera {
+  position: absolute; z-index: 26; top: calc(var(--bar-h) + var(--sat) + 8px); right: 8px;
+  padding: 5px 9px 5px 8px; border-left: 2px solid var(--red); background: rgba(5,6,7,.72);
+  font: 700 11px/1 var(--sans); letter-spacing: .12em; opacity: 0; transform: translateX(8px); transition: opacity .3s, transform .3s; pointer-events: none;
+}
+#camera.on { opacity: 1; transform: none; }
+
+/* 順位表 */
+#board {
+  position: absolute; z-index: 20; left: 8px; top: calc(var(--bar-h) + var(--sat) + 10px); width: 178px;
+  margin: 0; padding: 0; list-style: none; opacity: 0; transform: translateX(-14px);
+  transition: opacity .5s ease, transform .5s ease; pointer-events: none;
+}
+#board.on { opacity: 1; transform: none; }
+.row {
+  position: absolute; left: 0; top: 0; width: 100%; height: 26px; display: flex; align-items: center;
+  background: rgba(6,7,8,.7); color: #fff; font: 700 12px/1 var(--sans); white-space: nowrap;
+  transition: transform .6s cubic-bezier(.25,.85,.3,1), opacity .45s ease;
+}
+.row.new { opacity: 0; }
+.row .pos { flex: none; width: 19px; align-self: stretch; display: grid; place-items: center; background: rgba(0,0,0,.5); font: 700 11px/1 var(--mono); color: rgba(255,255,255,.86); }
+.row .chip { margin: 0 6px 0 5px; }
+.row .nm { letter-spacing: .02em; }
+.row .note { margin-left: 5px; padding: 2px 3px; border: 1px solid rgba(255,255,255,.5); font-size: 9px; letter-spacing: .04em; color: rgba(255,255,255,.9); }
+.row .note:empty { display: none; }
+.row .mine { margin-left: auto; margin-right: 6px; width: 13px; height: 9px; border-radius: 1px; background: var(--paper); box-shadow: inset 3px 0 0 var(--red); }
+.row.dim .chip, .row.dim .nm { filter: grayscale(1); opacity: .45; }
+.row.dim .pos { color: rgba(255,255,255,.4); }
+.row.tied::before { content: ""; position: absolute; left: 19px; top: 0; bottom: 0; width: 2px; background: #fff; }
+.row.tied.g-first::before { top: 6px; }
+.row.tied.g-last::before { bottom: 6px; }
+.row.tied:not(.g-last)::after { content: ""; position: absolute; left: 21px; right: 0; bottom: 0; height: 1px; background: rgba(255,255,255,.12); }
+
+.chip { flex: none; display: inline-grid; place-items: center; width: 24px; height: 18px; border-radius: 2px; font: 700 12px/1 var(--sans); letter-spacing: 0; }
+.chip.wide { font-size: 10px; letter-spacing: -.02em; }
+.f1 { background: #f8f6f0; color: #111; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.f2 { background: #151515; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
+.f3 { background: #cf2a30; color: #fff; }
+.f4 { background: #1d5fb3; color: #fff; }
+.f5 { background: #f0c51c; color: #111; }
+.f6 { background: #17884a; color: #fff; }
+
+/* 字幕・お知らせ */
+#caption { position: absolute; z-index: 24; left: 0; right: 0; bottom: calc(var(--cap-b) + var(--sab)); display: grid; pointer-events: none; }
+#caption p {
+  grid-area: 1 / 1; align-self: end; margin: 0; padding: 9px 26px 10px; text-align: center; text-wrap: balance;
+  font: 700 15.5px/1.5 var(--serif); letter-spacing: .04em; color: #fff;
+  background: linear-gradient(90deg, rgba(4,5,6,.2), rgba(4,5,6,.8) 9%, rgba(4,5,6,.8) 91%, rgba(4,5,6,.2));
+  animation: cap-in .28s ease both;
+}
+#caption p.out { animation: cap-out .2s ease both; }
+#caption p span { display: inline-block; }
+@keyframes cap-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes cap-out { to { opacity: 0; transform: translateY(-4px); } }
+#notice {
+  position: absolute; z-index: 25; left: 0; bottom: calc(var(--cap-b) + var(--sab) + 76px); max-width: calc(100% - 16px);
+  transform: translateX(-104%); transition: transform .55s cubic-bezier(.2,.8,.2,1); pointer-events: none;
+}
+#notice.on { transform: none; }
+#notice small { display: inline-block; padding: 5px 12px 5px 12px; background: #0a0a0b; color: #f4d320; font: 700 10px/1 var(--sans); letter-spacing: .18em; }
+#notice p { margin: 0; padding: 8px 30px 9px 12px; background: #f4d320; color: #111; font: 700 13px/1.5 var(--sans); letter-spacing: .02em; clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+#notice p span { display: inline-block; }
+
+/* 紙 */
+.paper { position: relative; isolation: isolate; color: var(--paper-ink); background: linear-gradient(104deg, #f3ecd9, #ede4cd 55%, #e7ddc4); }
+.paper::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; background-image: var(--grain); opacity: .55; mix-blend-mode: multiply; pointer-events: none; }
+.seal {
+  display: grid; place-items: center; border-radius: 50%; color: #c2242b; border: 2px solid currentColor;
+  box-shadow: inset 0 0 0 2px rgba(239,231,211,.0), inset 0 0 0 3.5px transparent;
+  font-family: var(--serif); font-weight: 800; line-height: 1; filter: url(#ink); mix-blend-mode: multiply;
+}
+
+/* 0 入場門 */
+#gate { position: absolute; inset: 0; z-index: 50; overflow: hidden; text-align: center;
+  background: radial-gradient(ellipse 72% 30% at 50% 106%, rgba(238,186,104,.2), transparent 70%), radial-gradient(ellipse 90% 50% at 50% 0%, #17191b, #0a0b0c 70%);
+  transition: opacity .7s ease, visibility 0s .7s; }
+#gate.leave { opacity: 0; visibility: hidden; }
+.gate-art { position: absolute; left: 0; top: var(--sat); width: 100%; height: auto; pointer-events: none; }
+.gate-art .glow { animation: lamp 5.2s ease-in-out infinite; }
+.gate-art .glow.b { animation-delay: -2.1s; }
+@keyframes lamp { 0%, 100% { opacity: .9; } 46% { opacity: 1; } 52% { opacity: .78; } 58% { opacity: .98; } }
+.gate-inner { position: relative; padding: calc(var(--sat) + 46%) 20px 0; }
+@media (max-height: 700px) { .gate-inner { padding-top: calc(var(--sat) + 37%); } }
+#gate h1 { margin: 0; font: 800 clamp(24px, 7.4vw, 30px)/1.3 var(--serif); letter-spacing: .08em; color: #f7eedb; text-shadow: 0 0 22px rgba(240,190,110,.35); }
+.gate-lead { margin: 10px 0 0; padding: 0 34px; font: 500 clamp(10.5px, 3.3vw, 12px)/1.7 var(--sans); letter-spacing: .04em; color: rgba(247,238,219,.78); }
+.gate-lead span { display: inline-block; }
+.slots { display: flex; justify-content: center; gap: 12px; margin: clamp(12px, 2.6vh, 24px) 0 6px; }
+.slots i { width: 34px; height: 42px; border-bottom: 1.5px solid rgba(247,238,219,.55); display: grid; place-items: center; }
+.slots i::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #f7eedb; transform: scale(0); transition: transform .14s ease; }
+.slots i.on::before { transform: scale(1); }
+.slots.miss { animation: miss .32s linear; }
+@keyframes miss { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.gate-note { height: 20px; margin: 0; font: 500 12px/20px var(--sans); letter-spacing: .06em; color: #e9b9a4; }
+.keypad { display: grid; grid-template-columns: repeat(3, 68px); justify-content: center; gap: clamp(5px, 1.1vh, 9px) 12px; margin-top: clamp(4px, 1.2vh, 12px); }
+.keypad button {
+  height: clamp(42px, 6.2vh, 50px); padding: 0; border: 1px solid rgba(247,238,219,.2); border-radius: 3px; background: rgba(255,255,255,.035);
+  font: 500 20px/1 var(--serif); color: #f7eedb; transition: background .12s, transform .08s;
+}
+.keypad button:active { background: rgba(247,238,219,.2); transform: translateY(1px); }
+.keypad [data-key="0"] { grid-column: 2; }
+.keypad [data-key="delete"] { border-color: transparent; background: none; display: grid; place-items: center; }
+.keypad svg { width: 22px; height: 22px; fill: none; stroke: rgba(247,238,219,.75); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.gate-pass { margin-top: clamp(16px, 4vh, 40px); display: grid; justify-items: center; gap: clamp(18px, 4vh, 34px); }
+.pass {
+  width: min(100%, 304px); padding: 7px; border-radius: 3px; text-align: left; transform: rotate(-1.4deg);
+  box-shadow: 0 16px 34px rgba(0,0,0,.6), 0 2px 0 rgba(255,255,255,.5) inset; animation: pass-in .8s cubic-bezier(.2,.9,.25,1) both;
+  -webkit-mask: radial-gradient(circle at 74px 0, transparent 5px, #000 5.5px) top / 100% 51% no-repeat, radial-gradient(circle at 74px 100%, transparent 5px, #000 5.5px) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle at 74px 0, transparent 5px, #000 5.5px) top / 100% 51% no-repeat, radial-gradient(circle at 74px 100%, transparent 5px, #000 5.5px) bottom / 100% 51% no-repeat;
+}
+@keyframes pass-in { from { opacity: 0; transform: translateY(-26px) rotate(-5deg); } }
+.pass-in { display: grid; grid-template-columns: 66px 1fr; min-height: 118px; border: 1px solid #8f7f62; outline: 1px solid #8f7f62; outline-offset: -4px; }
+.pass-stub { border-right: 1.5px dashed rgba(40,35,29,.45); display: grid; place-items: center; }
+.pass-stub i { width: 34px; height: 34px; border: 1.5px solid #8f2a2c; border-radius: 50%; position: relative; }
+.pass-stub i::before, .pass-stub i::after { content: ""; position: absolute; inset: 5px; border: 1px solid #8f2a2c; border-radius: 50%; }
+.pass-stub i::after { inset: 13px; background: #8f2a2c; }
+.pass-main { padding: 14px 12px 14px 18px; display: grid; align-content: center; gap: 9px; }
+.pass-main span { font: 700 12px/1 var(--serif); letter-spacing: .14em; color: #5a4c3a; padding-bottom: 9px; border-bottom: 1px solid var(--rule); }
+.pass-main strong { font: 800 clamp(22px, 6.6vw, 27px)/1.2 var(--serif); letter-spacing: .08em; white-space: nowrap; }
+
+/* 文字のボタン */
+.btn {
+  position: relative; min-width: 132px; min-height: 46px; padding: 0 24px; border: 1px solid rgba(255,255,255,.78); border-radius: 2px;
+  background: rgba(7,8,9,.66); color: #fff; font: 700 14px/1 var(--sans); letter-spacing: .16em; text-indent: .16em; white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(0,0,0,.55), 0 0 0 0 rgba(255,255,255,.4); transition: transform .08s ease, box-shadow .08s ease, background .15s;
+  animation: wait-line 2.8s ease-in-out infinite;
+}
+.btn::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.55); background: rgba(255,255,255,.16); }
+@keyframes wait-line { 50% { border-color: rgba(255,255,255,.34); } }
+.quiet { min-height: 44px; padding: 0 10px; border: 0; background: none; color: rgba(255,255,255,.78); font: 500 12px/1 var(--sans); letter-spacing: .1em; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 5px; }
+.quiet:active { color: #fff; }
+
+/* 1 出走表 */
+.panel { opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility 0s .5s; }
+.panel.on { opacity: 1; visibility: visible; transition: opacity .5s ease; }
+#card-wrap { position: absolute; z-index: 10; left: 0; right: 0; top: calc(var(--bar-h) + var(--sat)); bottom: calc(var(--cap-b) + var(--sab) + 46px); display: grid; place-items: center; padding: 8px 12px; }
+#card-wrap.on #card { transform: none; }
+#card-wrap.lift #card { transform: translateY(-18px) rotate(-.6deg); }
+#card { --row: clamp(36px, calc((100dvh - var(--cap-b) - 196px) / 6), 62px); width: 100%; max-width: 372px; border-radius: 2px; box-shadow: 0 18px 40px rgba(0,0,0,.6); transform: translateY(14px); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
+#card header { display: flex; align-items: baseline; justify-content: space-between; padding: clamp(8px, 1.6vh, 13px) 14px clamp(7px, 1.3vh, 10px); border-bottom: 3px double #5c5140; }
+#card header span { font: 700 12px/1 var(--serif); letter-spacing: .14em; color: #5a4c3a; }
+#card header strong { font: 800 clamp(17px, 2.7vh, 21px)/1 var(--serif); letter-spacing: .42em; margin-right: -.42em; }
+#entries { margin: 0; padding: 0; list-style: none; }
+#entries li + li { border-top: 1px solid var(--rule); }
+.entry {
+  position: relative; width: 100%; height: var(--row); padding: 0; border: 0; background: none; color: inherit; text-align: left;
+  display: grid; grid-template-columns: 46px calc(var(--row) - 4px) 1fr 31%; align-items: center; transition: background .2s;
+}
+.entry > * { position: relative; z-index: 1; }
+.entry .cell-no { height: 100%; display: grid; place-items: center; border-right: 1px solid var(--rule); }
+.entry .chip { width: 26px; height: 22px; font-size: 14px; }
+.entry .mug { width: calc(var(--row) - 12px); height: calc(var(--row) - 12px); margin-left: 7px; object-fit: cover; border-radius: 1px; outline: 1px solid rgba(40,35,29,.45); background: #c9bfa6; filter: saturate(.82) contrast(1.04); }
+.entry .name { padding-left: 10px; font: 800 clamp(15px, 4.5vw, 18px)/1.2 var(--serif); letter-spacing: .04em; white-space: nowrap; }
+.entry .word { height: 100%; display: grid; align-items: center; padding-left: 11px; border-left: 1px solid var(--rule); font: 500 12.5px/1.2 var(--sans); letter-spacing: .06em; color: #4c4335; white-space: nowrap; }
+.entry .pick { position: absolute; z-index: 2; left: 2px; top: 50%; width: 42px; height: 34px; transform: translateY(-50%) rotate(-4deg); fill: none; stroke: #c2242b; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 170; stroke-dashoffset: 170; transition: stroke-dashoffset .001s; opacity: .9; }
+.entry[aria-checked="true"] { background: rgba(194,36,43,.07); }
+.entry[aria-checked="true"] .pick { stroke-dashoffset: 0; transition: stroke-dashoffset .38s ease-out; }
+.entry:active { background: rgba(40,35,29,.07); }
+#card.sold .entry { pointer-events: none; }
+#impress { position: absolute; z-index: 4; right: 3px; width: 58px; height: 58px; margin-top: -29px; font-size: 18px; letter-spacing: .04em; border-width: 2.5px; transform: rotate(-11deg); opacity: 0; }
+#impress.hit { opacity: .96; animation: hit .16s ease-out; }
+@keyframes hit { from { opacity: 0; transform: rotate(-11deg) scale(1.5); } }
+#printer { position: absolute; z-index: 33; left: 50%; width: 252px; max-width: calc(100% - 60px); height: 12px; margin-left: 0; transform: translateX(-50%); border-radius: 3px;
+  background: linear-gradient(#3a3b3f, #17181a); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 6px 14px rgba(0,0,0,.6); opacity: 0; transition: opacity .3s; pointer-events: none; }
+#printer::after { content: ""; position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; border-radius: 2px; background: #000; }
+#printer.on { opacity: 1; }
+
+/* 操作の場所 */
+#controls { position: absolute; z-index: 28; left: 0; right: 0; bottom: var(--sab); height: var(--ctl-h); pointer-events: none; }
+.ctl { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
+.ctl.on { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition: opacity .35s ease, transform .35s ease; }
+
+/* 判（購入） */
+#seal {
+  width: 78px; height: 78px; padding: 0; border: 0; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 42%, #f6efdd, #e6dcc2 70%, #d3c7a8);
+  box-shadow: 0 7px 0 #1c1a17, 0 12px 18px rgba(0,0,0,.6), 0 0 0 4px #26231f, 0 0 0 5px rgba(255,255,255,.22);
+  color: #c2242b; font: 800 21px/1 var(--serif); letter-spacing: .06em; text-indent: .06em;
+  transition: transform .09s ease, box-shadow .09s ease, opacity .3s, filter .3s;
+}
+#seal::before { content: ""; position: absolute; inset: 7px; border: 2px solid currentColor; border-radius: 50%; }
+#seal::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; box-shadow: 0 0 0 0 rgba(211,37,44,.0); animation: seal-wait 2.8s ease-in-out infinite; }
+#seal:disabled { opacity: .42; filter: grayscale(.7); cursor: default; }
+#seal:disabled::after { animation: none; }
+#seal:not(:disabled):active, #seal.down { transform: translateY(6px); box-shadow: 0 1px 0 #1c1a17, 0 3px 6px rgba(0,0,0,.6), 0 0 0 4px #26231f, 0 0 0 5px rgba(255,255,255,.22); }
+@keyframes seal-wait { 50% { box-shadow: 0 0 22px 3px rgba(226,60,66,.65); } }
+
+/* レバー */
+#ctl-lever { place-items: center start; padding: 0 112px 0 16px; }
+.lever { position: relative; width: 100%; height: 54px; border-radius: 7px; touch-action: none; --x: 0px;
+  background: linear-gradient(#101113, #1e2023); box-shadow: inset 0 2px 7px #000, inset 0 0 0 1px rgba(255,255,255,.16), 0 1px 0 rgba(255,255,255,.1), 0 8px 18px rgba(0,0,0,.5); }
+.lever::before { content: ""; position: absolute; left: 16px; right: 16px; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #040405; box-shadow: inset 0 1px 2px #000, 0 1px 0 rgba(255,255,255,.12); }
+.lever-ticks { position: absolute; left: 34px; right: 34px; top: 7px; height: 5px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.34) 0 1px, transparent 1px 12.5%); border-right: 1px solid rgba(255,255,255,.34); }
+.lever-fill { position: absolute; left: 16px; top: 50%; height: 2px; margin-top: -1px; width: calc(var(--x) + 22px); background: var(--red); box-shadow: 0 0 8px rgba(235,45,55,.9); }
+.lever-goal { position: absolute; right: 13px; bottom: 7px; font: 700 10px/1 var(--sans); letter-spacing: .2em; color: rgba(255,255,255,.6); }
+#lever-knob {
+  position: absolute; left: 4px; top: 4px; width: 62px; height: 46px; padding: 0; border-radius: 5px; border: 1px solid #55565b; touch-action: none; cursor: grab;
+  background: linear-gradient(#f1f1f3, #c2c3c8 46%, #92939a 52%, #b1b2b8); box-shadow: 0 5px 9px rgba(0,0,0,.75), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.25);
+  transform: translateX(var(--x)); transition: transform .42s cubic-bezier(.3,1.55,.5,1), box-shadow .15s;
+}
+#lever-knob::before { content: ""; position: absolute; left: 50%; top: 9px; bottom: 9px; width: 20px; margin-left: -10px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.42) 0 2px, rgba(255,255,255,.7) 2px 3px, transparent 3px 6px); }
+#lever-knob::after { content: ""; position: absolute; inset: -5px; border-radius: 9px; animation: knob-wait 2.8s ease-in-out infinite; pointer-events: none; }
+@keyframes knob-wait { 50% { box-shadow: 0 0 18px 2px rgba(255,255,255,.55); } }
+.lever.drag #lever-knob { transition: none; cursor: grabbing; box-shadow: 0 2px 4px rgba(0,0,0,.8), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(0,0,0,.25); }
+.lever.drag #lever-knob::after, .lever.done #lever-knob::after { animation: none; }
+.lever.done #lever-knob { transition: transform .1s ease-out; }
+.lever.done .lever-goal { color: #fff; }
+
+/* 審議 */
+#ctl-shingi { grid-template-columns: 1fr auto 1fr; }
+.shingi-wrap { grid-column: 2; display: grid; justify-items: center; gap: 9px; }
+#shingi {
+  width: 72px; height: 72px; padding: 0; border: 0; border-radius: 50%; position: relative;
+  background: radial-gradient(circle at 50% 34%, #ee4a48, #cf242b 58%, #a3161d);
+  box-shadow: 0 6px 0 #5d0c11, 0 11px 16px rgba(0,0,0,.6), inset 0 2px 1px rgba(255,255,255,.35), 0 0 0 4px #17181a, 0 0 0 5px rgba(255,255,255,.3);
+  color: #fff; font: 800 19px/1 var(--serif); letter-spacing: .14em; text-indent: .14em; transition: transform .08s ease, box-shadow .08s ease;
+}
+#shingi::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; animation: red-wait 2.6s ease-in-out infinite; }
+@keyframes red-wait { 50% { box-shadow: 0 0 26px 5px rgba(240,50,58,.8); } }
+#shingi:active { transform: translateY(5px); box-shadow: 0 1px 0 #5d0c11, 0 3px 6px rgba(0,0,0,.6), inset 0 2px 1px rgba(255,255,255,.3), 0 0 0 4px #17181a, 0 0 0 5px rgba(255,255,255,.3); }
+.shingi-wrap small { font: 500 10.5px/1 var(--sans); letter-spacing: .1em; color: rgba(255,255,255,.82); text-shadow: 0 1px 3px #000; white-space: nowrap; }
+#back-live { grid-column: 1; justify-self: start; margin-left: 6px; white-space: nowrap; }
+@media (max-height: 700px) { #shingi { width: 62px; height: 62px; font-size: 17px; } .shingi-wrap { gap: 7px; } }
+
+/* 声援 */
+#cheer { position: relative; width: 66px; height: 66px; padding: 0; border: 2px solid #fff; border-radius: 50%; background: rgba(7,8,9,.5);
+  color: #fff; font: 700 15px/1 var(--serif); letter-spacing: .12em; text-indent: .12em; box-shadow: 0 4px 12px rgba(0,0,0,.5); transition: transform .07s ease, background .12s; }
+#cheer:active { transform: scale(.92); background: rgba(255,255,255,.24); }
+#cheer::after { content: ""; position: absolute; inset: -7px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; animation: ring-wait 2.8s ease-in-out infinite; }
+@keyframes ring-wait { 50% { opacity: .15; transform: scale(1.06); } }
+.spark { position: absolute; left: 50%; top: 6px; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 1px rgba(255,236,190,.9); pointer-events: none; animation: spark .95s ease-out forwards; }
+@keyframes spark { to { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.ring { position: absolute; inset: -2px; border: 1.5px solid #fff; border-radius: 50%; pointer-events: none; animation: ring .6s ease-out forwards; }
+@keyframes ring { to { transform: scale(1.7); opacity: 0; } }
+
+#ctl-hand { place-items: center end; padding-right: 14px; }
+#hand { min-width: 0; padding: 0 16px; }
+@media (max-width: 359px) { .stage.has-ticket #ctl-next { padding-right: 76px; } .btn { min-width: 0; padding: 0 16px; } }
+
+/* 馬券 */
+#ticket-scrim { position: absolute; inset: 0; z-index: 44; background: rgba(3,4,5,.66); opacity: 0; visibility: hidden; transition: opacity .4s, visibility 0s .4s; }
+#ticket-scrim.on { opacity: 1; visibility: visible; transition: opacity .4s; }
+#ticket {
+  position: absolute; z-index: 34; right: 10px; bottom: calc(20px + var(--sab)); width: 300px; aspect-ratio: 300 / 189; font-size: 16px;
+  transform-origin: 100% 100%; transition: transform .6s cubic-bezier(.2,.85,.25,1), opacity .4s ease; perspective: 900px; touch-action: none;
+}
+#ticket.open { z-index: 45; }
+#ticket.drag { transition: none; }
+#ticket.hide { opacity: 0; pointer-events: none; }
+#ticket.present .ticket-body { cursor: grab; }
+.ticket-body { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; transform-style: preserve-3d; }
+.ticket-body.nudge { animation: nudge .5s ease; }
+@keyframes nudge { 20% { transform: translateY(-5%) rotate(5deg); } 45% { transform: translateY(0) rotate(-4deg); } 70% { transform: rotate(2deg); } }
+.ticket-body.print { animation: print 1.15s steps(13) both; }
+@keyframes print { from { transform: translateY(-100%); clip-path: inset(100% 0 0 0); } to { transform: none; clip-path: inset(0); } }
+.ticket-flip { display: block; position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.3,.8,.3,1); }
+#ticket.open .ticket-flip { transform: rotateY(180deg); }
+#ticket.waiting .face { animation: tk-wait 2.8s ease-in-out infinite; }
+@keyframes tk-wait { 50% { box-shadow: 0 0 0 .1em rgba(255,255,255,.75), 0 0 2em .3em rgba(255,255,255,.5); } }
+.face {
+  position: absolute; inset: 0; display: block; border-radius: .22em; overflow: hidden; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  box-shadow: 0 .5em 1.2em rgba(0,0,0,.55);
+}
+.face.front { display: grid; grid-template-columns: 3.5em 1fr;
+  -webkit-mask: radial-gradient(circle at 3.5em 0, transparent .3em, #000 .34em) top / 100% 51% no-repeat, radial-gradient(circle at 3.5em 100%, transparent .3em, #000 .34em) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle at 3.5em 0, transparent .3em, #000 .34em) top / 100% 51% no-repeat, radial-gradient(circle at 3.5em 100%, transparent .3em, #000 .34em) bottom / 100% 51% no-repeat; }
+.face.back { transform: rotateY(180deg); padding: 1em 1.3em 1.5em; display: grid; grid-template-rows: repeat(3, 1fr); }
+.face.back::before { content: ""; position: absolute; inset: .4em; border: 1px solid rgba(40,35,29,.4); border-radius: .1em; pointer-events: none; }
+.stub { display: grid; place-items: center; background: #c4272d; color: #f7efdd; border-right: .1em dashed rgba(247,239,221,.75); }
+.stub b { writing-mode: vertical-rl; font: 800 1.55em/1 var(--serif); letter-spacing: .3em; margin-top: .3em; }
+.t-main { display: grid; grid-template-rows: 1fr auto auto; padding: .7em .9em .65em 1em; min-width: 0; }
+.t-row { display: flex; align-items: center; gap: .5em; min-width: 0; }
+.t-row .chip { width: 3.1em; height: 3.1em; border-radius: .2em; font: 900 1em/1 var(--sans); }
+.t-row .chip b { font-size: 2.2em; }
+.t-ban { font: 700 1em/1 var(--serif); margin-left: -.15em; }
+.t-name { font: 800 1.5em/1.15 var(--serif); letter-spacing: .02em; white-space: nowrap; }
+.t-name.long { font-size: 1.28em; letter-spacing: 0; }
+.t-foot { display: flex; justify-content: space-between; align-items: baseline; padding-top: .55em; border-top: 1px solid rgba(40,35,29,.55); font: 700 .8em/1 var(--serif); letter-spacing: .08em; white-space: nowrap; }
+.t-bars { height: .55em; margin-top: .5em; opacity: .7; background: repeating-linear-gradient(90deg, #28231d 0 .09em, transparent .09em .22em, #28231d .22em .4em, transparent .4em .5em, #28231d .5em .56em, transparent .56em .8em); }
+.b-line { display: flex; align-items: flex-end; padding-bottom: .42em; border-bottom: 1px dashed rgba(40,35,29,.5); font: 700 .98em/1 var(--serif); letter-spacing: .05em; color: #262a45; white-space: nowrap; }
+.b-line span { filter: url(#ink-fine); }
+.b-line span.fresh { animation: ink-in .35s ease-out; }
+@keyframes ink-in { from { opacity: 0; transform: scale(1.12); } }
+
+/* 7 写真判定 */
+#finish { position: absolute; inset: 0; z-index: 12; background: rgba(6,7,9,.95); }
+.finish-in { position: absolute; left: 0; right: 0; top: calc(var(--bar-h) + var(--sat)); bottom: calc(var(--cap-b) + var(--sab) + 72px); display: flex; flex-direction: column; padding: 0 8px; }
+#finish h2 { margin: 0; padding: clamp(6px, 1.5vh, 14px) 4px clamp(2px, .6vh, 6px); font: 700 clamp(14px, 2.2vh, 17px)/1 var(--serif); letter-spacing: .4em; text-align: center; }
+.loupe-zone { position: relative; z-index: 3; flex: 1 1 0; min-height: 10px; }
+#loupe { --d: clamp(74px, 13dvh, 108px); position: absolute; left: 0; bottom: 8px; width: var(--d); height: var(--d); border-radius: 50%; overflow: hidden; border: 2px solid #fff; background: #111;
+  box-shadow: 0 8px 22px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.6); }
+.loupe-zone.low #loupe { bottom: auto; top: 2px; }
+#loupe img { position: absolute; left: 0; top: 0; max-width: none; object-fit: cover; }
+#loupe i { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--red); box-shadow: 0 0 5px rgba(235,45,55,.9); }
+#photo { position: relative; flex: none; width: 100%; aspect-ratio: 3 / 2; border: 3px solid #f4f1ea; background: #0f1512; overflow: hidden; touch-action: none; cursor: ew-resize; }
+#photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+#line { position: absolute; left: 0; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--red); box-shadow: 0 0 7px rgba(235,45,55,.95); animation: line-wait 2.6s ease-in-out infinite; }
+#line::before, #line::after { content: ""; position: absolute; left: -5px; border: 6px solid transparent; }
+#line::before { top: 0; border-top-color: var(--red); }
+#line::after { bottom: 0; border-bottom-color: var(--red); }
+#photo.used #line { animation: none; }
+@keyframes line-wait { 50% { box-shadow: 0 0 16px 4px rgba(255,90,96,.95); } }
+#touch { position: absolute; bottom: 9px; left: 0; padding: 4px 7px; background: rgba(5,6,7,.82); border-left: 2px solid var(--red); font: 700 11px/1 var(--sans); letter-spacing: .04em; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+#touch.on { opacity: 1; }
+#touch.flip { border-left: 0; border-right: 2px solid var(--red); }
+#sweep { padding: 0 18px; font-size: 12.5px; }
+#places { flex: none; margin: 0; padding: 0; list-style: none; --ph: clamp(18px, 2.95dvh, 25px); border-top: 1px solid rgba(255,255,255,.28); }
+#places li { height: var(--ph); display: flex; align-items: center; gap: 8px; border-bottom: 1px solid rgba(255,255,255,.14); font: 700 clamp(11px, 1.6vh, 13px)/1 var(--sans); white-space: nowrap; }
+#places .pl { flex: none; width: 46px; align-self: stretch; display: grid; place-items: center; background: rgba(255,255,255,.07); font: 700 clamp(10.5px, 1.5vh, 12px)/1 var(--serif); letter-spacing: .1em; color: rgba(255,255,255,.5); }
+#places li.in .pl { color: #fff; background: rgba(255,255,255,.14); }
+#places .who { display: flex; align-items: center; gap: 6px; opacity: 0; transform: translateX(-10px); }
+#places li.in .who { opacity: 1; transform: none; transition: opacity .3s ease, transform .3s ease; }
+#places .chip { height: min(18px, calc(var(--ph) - 5px)); }
+#places .gap { margin-left: 6px; padding: 2px 5px; border: 1px solid rgba(255,255,255,.55); font-size: 10px; letter-spacing: .08em; }
+#places .mine { width: 13px; height: 9px; margin-left: 4px; border-radius: 1px; background: var(--paper); box-shadow: inset 3px 0 0 var(--red); }
+#places li.first.in { background: linear-gradient(90deg, rgba(211,37,44,.34), transparent 85%); }
+@media (max-height: 700px) { .finish-in { padding: 0 16px; } }
+@media (max-height: 620px) {
+  .finish-in { padding: 0 22px; }
+  #finish h2 { padding: 5px 4px 3px; font-size: 12px; }
+  #loupe { --d: clamp(70px, 12dvh, 100px); }
+  #places { --ph: clamp(16px, 2.95dvh, 25px); }
+}
+
+/* 8 引き換え */
+#sign { position: absolute; z-index: 20; left: 50%; top: calc(var(--bar-h) + var(--sat) + 22px); transform: translate(-50%, -8px); padding: 3px; background: #f1ecdf; border-radius: 2px;
+  box-shadow: 0 6px 16px rgba(0,0,0,.55); opacity: 0; transition: opacity .5s, transform .5s; pointer-events: none; }
+#sign.on { opacity: 1; transform: translate(-50%, 0); }
+#sign span { display: block; padding: 6px 15px 7px 20px; border: 1.5px solid #1f3a2b; color: #1f3a2b; font: 800 15px/1 var(--serif); letter-spacing: .34em; white-space: nowrap; }
+#slot { position: absolute; z-index: 19; left: 50%; top: 70%; width: 216px; max-width: calc(100% - 90px); height: 12px; transform: translateX(-50%); border-radius: 3px; background: linear-gradient(#3a3b3f, #17181a);
+  box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 6px 14px rgba(0,0,0,.6), 0 0 calc(var(--g, 0) * 26px) calc(var(--g, 0) * 3px) rgba(255,232,180,.85); opacity: 0; transition: opacity .4s; pointer-events: none; }
+#slot::after { content: ""; position: absolute; left: 8px; right: 8px; top: 4px; height: 3px; border-radius: 2px; background: #000; }
+#slot.on { opacity: 1; }
+#form-wrap { position: absolute; z-index: 14; left: 0; right: 0; top: calc(var(--bar-h) + var(--sat) + 62px); bottom: calc(var(--cap-b) + var(--sab) + 58px); display: grid; place-items: end center; padding: 0 12px; pointer-events: none; }
+#form { --fr: clamp(27px, 4.7dvh, 40px); width: 100%; max-width: 352px; padding: 0 clamp(9px, 3.4vw, 14px); border-radius: 2px; box-shadow: 0 18px 40px rgba(0,0,0,.6);
+  opacity: 0; transform: translateY(46px) scale(.96); transition: opacity .45s ease, transform .55s cubic-bezier(.2,.85,.25,1); }
+#form.on { opacity: 1; transform: none; }
+#form.leave { opacity: 0; transform: translateY(40px) scale(.94); }
+.form-head { height: 0; overflow: hidden; display: grid; place-items: center; text-align: center; border-bottom: 0 double #5c5140; transition: height .55s cubic-bezier(.3,.8,.3,1); }
+#form.all .form-head { height: calc(var(--fr) * 1.45); border-bottom-width: 3px; }
+.form-head strong { font: 800 clamp(14.5px, 4.3vw, 17.5px)/1.2 var(--serif); letter-spacing: .05em; white-space: nowrap; opacity: 0; }
+.form-head.said strong { opacity: 1; animation: ink-in .5s ease-out; }
+#form-rows { margin: 0; padding: 0; list-style: none; }
+#form-rows li { position: relative; height: 0; overflow: hidden; display: grid; grid-template-columns: 24px 18px 1fr 22px auto 38px; align-items: center; border-bottom: 0 solid var(--rule); transition: height .55s cubic-bezier(.3,.8,.3,1); font: 700 clamp(12.5px, 3.6vw, 14px)/1 var(--serif); white-space: nowrap; }
+#form-rows li.bought, #form.all #form-rows li { height: var(--fr); border-bottom-width: 1px; overflow: visible; }
+#form.all #form-rows li:last-child { border-bottom-width: 0; }
+#form:not(.all) #form-rows li.bought { border-bottom-width: 0; }
+#form-rows li > * { opacity: 0; transition: opacity .3s ease; }
+#form-rows li.shown > * { opacity: 1; }
+#form-rows .fb { padding-left: 3px; font-size: .86em; }
+#form-rows .fn { padding-left: 7px; letter-spacing: .03em; }
+#form-rows .fa { text-align: center; font-family: var(--sans); color: #6b5f4c; }
+#form-rows .fg { padding-right: 2px; letter-spacing: .03em; }
+#form-rows li.bought { background: linear-gradient(90deg, rgba(194,36,43,.09), rgba(194,36,43,.03)); margin: 0 calc(-1 * clamp(9px, 3.4vw, 14px)); padding: 0 clamp(9px, 3.4vw, 14px); }
+#form-rows .seal { position: absolute; z-index: 4; right: 5px; top: 50%; width: 42px; height: 42px; margin-top: -21px; font-size: 13.5px; transform: rotate(-12deg); opacity: 0 !important; }
+#form-rows .seal.hit { opacity: .9 !important; animation: hit2 .16s ease-out; }
+@keyframes hit2 { from { opacity: 0; transform: rotate(-12deg) scale(1.5); } }
+.form-margin { height: 0; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 10px; transition: height .4s ease; }
+#form.noted .form-margin { height: auto; padding: 9px 0 11px; border-top: 1px solid var(--rule); }
+.mstamp { padding: 4px 7px 5px; border: 1.5px solid currentColor; border-radius: 2px; color: #c2242b; font: 800 clamp(10.5px, 3.1vw, 12.5px)/1 var(--serif); letter-spacing: .05em; white-space: nowrap; filter: url(#ink-fine); mix-blend-mode: multiply; transform: rotate(-2deg); opacity: 0; }
+.mstamp:nth-child(2) { transform: rotate(1.6deg); }
+.mstamp.hit { opacity: 1; animation: hit3 .16s ease-out; }
+@keyframes hit3 { from { opacity: 0; scale: 1.4; } }
+
+/* 9 おわり */
+#ending { position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; padding: calc(var(--sat) + 30px) 20px calc(var(--sab) + 6px);
+  background: radial-gradient(ellipse 90% 60% at 50% 34%, #1c1a1c, #0c0b0d 70%); opacity: 0; visibility: hidden; transition: opacity 1.8s ease, visibility 0s 1.8s; }
+#ending.on { opacity: 1; visibility: visible; transition: opacity 1.8s ease; }
+#ending figure { flex: 1 1 0; min-height: 0; width: 100%; margin: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
+#gift { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border: 5px solid #f6f2e8; border-bottom-width: 5px; box-shadow: 0 18px 46px rgba(0,0,0,.7); }
+#gift.placeholder { height: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.words { flex: none; margin: clamp(12px, 2.4vh, 22px) 0 0; min-height: 4.2em; text-align: center; font: 400 clamp(18px, 5.3vw, 22px)/1.9 var(--hand); letter-spacing: .04em; color: #f7efdd; }
+.words span { display: block; opacity: 0; transform: translateY(6px); filter: blur(3px); transition: opacity 1.1s ease, transform 1.1s ease, filter 1.1s ease; }
+.words span.on { opacity: 1; transform: none; filter: none; }
+.count { flex: none; margin: clamp(8px, 1.8vh, 18px) 0 0; font: 500 10.5px/1 var(--sans); letter-spacing: .16em; color: rgba(247,239,221,.55); opacity: 0; transition: opacity 1.4s ease; white-space: nowrap; }
+.after { flex: none; display: flex; justify-content: center; gap: 8px; height: 44px; opacity: 0; visibility: hidden; transition: opacity 1.2s ease; }
+#ending.closing .count { opacity: 1; }
+#ending.linked .after { opacity: 1; visibility: visible; }
+.after .quiet { color: rgba(247,239,221,.62); font-size: 11.5px; }
+
+/* 手紙・ひとこと */
+.dialog { position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; padding: 18px; background: rgba(5,5,6,.86); }
+.dialog article { width: min(100%, 340px); max-height: 100%; overflow: auto; padding: 22px 22px 12px; border-radius: 2px; box-shadow: 0 20px 44px rgba(0,0,0,.7); }
+.letter-body { font: 600 15px/30px var(--pen); letter-spacing: .04em; background: repeating-linear-gradient(transparent 0 29px, rgba(120,104,78,.4) 29px 30px); }
+.letter-body p { margin: 0; min-height: 30px; }
+.dialog .quiet { color: #4c4335; text-decoration-color: rgba(76,67,53,.4); display: block; margin: 8px auto 0; }
+#message-dialog article { background: #141516; color: var(--ink); border: 1px solid rgba(255,255,255,.22); padding-bottom: 8px; }
+#message-dialog h2 { margin: 0 0 14px; font: 700 14px/1 var(--serif); letter-spacing: .14em; }
+#message-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#message { min-width: 0; height: 46px; padding: 0 12px; border: 1px solid rgba(255,255,255,.4); border-radius: 2px; background: #0a0b0c; font-size: 16px; -webkit-user-select: text; user-select: text; }
+#send { min-width: 0; animation: none; }
+#send:disabled { opacity: .5; }
+#message-status { height: 18px; margin: 10px 0 0; font: 500 11.5px/18px var(--sans); color: rgba(246,243,236,.75); }
+#message-dialog .quiet { color: rgba(246,243,236,.7); text-decoration-color: rgba(246,243,236,.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, #seal::after, #lever-knob::after, #shingi::after, #cheer::after, #line, .live i, .gate-art .glow, #ticket.waiting .face { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ink" x="-12%" y="-12%" width="124%" height="124%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale="1.5" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feGaussianBlur in="edge" stdDeviation=".26" result="bleed"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="11" result="blot"/>
+      <feColorMatrix in="blot" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.1 0 0 0 -.12" result="worn"/>
+      <feComposite in="bleed" in2="worn" operator="in"/>
+    </filter>
+    <filter id="ink-fine" x="-6%" y="-20%" width="112%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="rough"/>
+      <feDisplacementMap in="SourceGraphic" in2="rough" scale=".9" xChannelSelector="R" yChannelSelector="G" result="edge"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".2" numOctaves="2" seed="5" result="blot"/>
+      <feColorMatrix in="blot" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2.4 0 0 0 .05" result="worn"/>
+      <feComposite in="edge" in2="worn" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<div id="stage" class="stage nobar" data-scene="0">
+  <div class="film" aria-hidden="true">
+    <img id="still-a" alt="" decoding="async">
+    <img id="still-b" alt="" decoding="async">
+    <video id="clip" muted playsinline preload="auto" disablepictureinpicture></video>
+    <div id="shade"></div>
+    <div id="blackout"></div>
+    <div id="dim"></div>
+  </div>
+
+  <header id="bar">
+    <h1>第 1 回 あきちゃん杯</h1>
+    <span id="lamp-fixed" class="lamp" hidden>確定</span>
+    <span id="lamp-shingi" class="lamp">審議</span>
+    <span class="live"><i></i>LIVE</span>
+  </header>
+  <button id="mute" type="button" aria-label="音を消す" aria-pressed="false">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7.6h3l4-3.3v11.4l-4-3.3H3z"/><path class="wave" d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 7.6l4.2 4.8M17.4 7.6l-4.2 4.8"/></svg>
+  </button>
+  <div id="camera" aria-live="polite"></div>
+  <ol id="board" aria-label="順位表"></ol>
+  <div id="sign"><span>景品引き換え</span></div>
+  <div id="slot"></div>
+
+  <section id="card-wrap" class="panel" aria-label="馬券売り場">
+    <div id="card" class="paper">
+      <header><span>第 1 回 あきちゃん杯</span><strong>出走表</strong></header>
+      <ol id="entries" role="radiogroup" aria-label="出走表"></ol>
+      <span id="impress" class="seal" aria-hidden="true">購入</span>
+    </div>
+  </section>
+  <div id="printer" aria-hidden="true"></div>
+
+  <section id="finish" class="panel" aria-label="写真判定">
+    <div class="finish-in">
+      <h2>写真判定</h2>
+      <div class="loupe-zone" aria-hidden="true"><div id="loupe"><img id="loupe-img" alt=""><i></i></div></div>
+      <div id="photo"><img id="photo-img" alt="ゴールの判定写真"><i id="line"></i><span id="touch"></span></div>
+      <ol id="places" aria-label="着順"></ol>
+    </div>
+  </section>
+
+  <section id="form-wrap" aria-label="引き換えの帳票">
+    <div id="form" class="paper">
+      <div class="form-head"><strong>引き換えの品は、発走前に確定済み</strong></div>
+      <ol id="form-rows"></ol>
+      <div class="form-margin" id="form-margin"></div>
+    </div>
+  </section>
+
+  <div id="notice" role="status"><small>主催者よりお知らせ</small><p id="notice-text"></p></div>
+  <div id="caption" aria-live="polite"></div>
+
+  <div id="controls">
+    <div id="ctl-seal" class="ctl"><button id="seal" type="button" disabled>購入</button></div>
+    <div id="ctl-lever" class="ctl">
+      <div id="lever" class="lever">
+        <span class="lever-ticks"></span><span class="lever-fill"></span><span class="lever-goal">発走</span>
+        <button id="lever-knob" type="button" role="slider" aria-label="ゲートのレバー" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></button>
+      </div>
+    </div>
+    <div id="ctl-shingi" class="ctl">
+      <button id="back-live" class="quiet" type="button">中継にもどる</button>
+      <div class="shingi-wrap"><button id="shingi" type="button">審議</button><small>ずるだと思ったら押す</small></div>
+    </div>
+    <div id="ctl-cheer" class="ctl"><button id="cheer" type="button">声援</button></div>
+    <div id="ctl-sweep" class="ctl"><button id="sweep" class="quiet" type="button">判定を見る</button></div>
+    <div id="ctl-next" class="ctl"><button id="next" class="btn" type="button"></button></div>
+    <div id="ctl-hand" class="ctl"><button id="hand" class="btn" type="button">出す</button></div>
+  </div>
+
+  <div id="ticket-scrim"></div>
+  <div id="ticket" class="hide">
+    <button class="ticket-body" id="ticket-body" type="button" aria-label="馬券">
+      <span class="ticket-flip">
+        <span class="face front paper">
+          <span class="stub"><b>単勝</b></span>
+          <span class="t-main">
+            <span class="t-row"><span class="chip" id="t-chip"><b></b></span><span class="t-ban">番</span><span class="t-name" id="t-name"></span></span>
+            <span class="t-foot"><span>第 1 回 あきちゃん杯</span><span>1 枚</span></span>
+            <span class="t-bars"></span>
+          </span>
+        </span>
+        <span class="face back paper">
+          <span class="b-line"><span id="rec-shingi"></span></span>
+          <span class="b-line"><span id="rec-cheer"></span></span>
+          <span class="b-line"><span id="rec-place"></span></span>
+        </span>
+      </span>
+    </button>
+  </div>
+
+  <section id="ending" aria-label="プレゼント">
+    <figure><img id="gift" alt="プレゼントの写真"></figure>
+    <p class="words" id="words"></p>
+    <p class="count">第 1 回 あきちゃん杯　入場者数 1 名</p>
+    <div class="after">
+      <button id="read-letter" class="quiet" type="button">手紙を読む</button>
+      <button id="write-message" class="quiet" type="button">主催者にひとこと送る</button>
+    </div>
+  </section>
+
+  <section id="gate" hidden>
+    <svg class="gate-art" viewBox="0 0 390 844" aria-hidden="true">
+      <defs>
+        <radialGradient id="lampglow"><stop offset="0" stop-color="#ffd08a" stop-opacity=".62"/><stop offset=".25" stop-color="#f2b25f" stop-opacity=".2"/><stop offset="1" stop-color="#f2b25f" stop-opacity="0"/></radialGradient>
+        <linearGradient id="pillar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c88c" stop-opacity=".62"/><stop offset=".55" stop-color="#e9c88c" stop-opacity=".12"/><stop offset="1" stop-color="#e9c88c" stop-opacity="0"/></linearGradient>
+      </defs>
+      <circle class="glow" cx="52" cy="92" r="120" fill="url(#lampglow)"/>
+      <circle class="glow b" cx="338" cy="92" r="120" fill="url(#lampglow)"/>
+      <g fill="none" stroke="#e9c88c" stroke-opacity=".6" stroke-width="1.1">
+        <path d="M52 132 Q195 28 338 132"/><path d="M52 150 Q195 50 338 150"/>
+        <path d="M44 132h16M330 132h16M44 150h16M330 150h16"/>
+        <path d="M47 100h10v10h-10zM333 100h10v10h-10z"/><path d="M52 110v22M338 110v22"/>
+      </g>
+      <g fill="none" stroke="url(#pillar)" stroke-width="1.1"><path d="M45 150V844M59 150V844M331 150V844M345 150V844"/></g>
+      <circle cx="52" cy="92" r="6" fill="#ffe2ad"/><circle cx="338" cy="92" r="6" fill="#ffe2ad"/>
+    </svg>
+    <div class="gate-inner">
+      <h1>第 1 回 あきちゃん杯</h1>
+      <div id="gate-entry">
+        <p class="gate-lead"><span>ご招待のお客様は、</span><span>記念日の 4 けたを入れてください</span></p>
+        <div class="slots" id="slots" role="img" aria-label="入力 0 けた"><i></i><i></i><i></i><i></i></div>
+        <p class="gate-note" id="gate-note" role="status"></p>
+        <div class="keypad" id="keypad">
+          <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+          <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+          <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+          <button type="button" data-key="0">0</button>
+          <button type="button" data-key="delete" aria-label="1 けた消す"><svg viewBox="0 0 24 24"><path d="M9 6h11v12H9l-5-6z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></button>
+        </div>
+      </div>
+      <div class="gate-pass" id="gate-pass" hidden>
+        <div class="pass paper"><div class="pass-in"><div class="pass-stub"><i></i></div><div class="pass-main"><span>第 1 回 あきちゃん杯</span><strong>ご招待 1 名様</strong></div></div></div>
+        <button id="enter" class="btn" type="button">入場する</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="flash"></div>
+
+  <div id="letter-dialog" class="dialog" role="dialog" aria-modal="true" aria-label="手紙" hidden>
+    <article class="paper"><div class="letter-body" id="letter-body"></div><button class="quiet" type="button" data-close>とじる</button></article>
+  </div>
+  <div id="message-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="message-title" hidden>
+    <article>
+      <h2 id="message-title">主催者にひとこと</h2>
+      <form id="message-form"><input id="message" type="text" aria-label="ひとこと" maxlength="140" autocomplete="off" required><button id="send" class="btn" type="submit">送る</button></form>
+      <p id="message-status" role="status"></p>
+      <button class="quiet" type="button" data-close>とじる</button>
+    </article>
+  </div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const CONFIG = {
+    notifyUrl: "https://script.google.com/macros/s/AKfycbxRdLf9Tx-LvSfus4W5FKLGTTRC7o0FXtADgPXMNBTo41zFMj5v_7xP1iwA93uaOi05iQ/exec",
+    finalWords: ["ほしいって言ってたの、おぼえてた。", "これ、あげる。"],
+    message: "いつも不安にさせちゃって\nほんとにごめんね🥺\n\nあきちゃんのこと\n本当に本当に大好きだよ\n忙しくて連絡や電話が\n遅くなっちゃう日も\nあきちゃんへの気持ちは\n変わらないからね\n\n軽井沢の2日間\nずっと一緒にいられて\n俺はほんとにすごく幸せだった！\n\n不安にさせないように\nこれからも「好き」は\nちゃんと伝えていくね❤️"
+  };
+
+  // 判定写真の線の位置（写真の横幅に対する割合）。絵が入ったらここを合わせ直す。
+  const PHOTO = {
+    zoom: 2.2,      // 虫めがねの倍率
+    focusY: .60,    // 虫めがねが見る高さ（写真の縦に対する割合）
+    back: .052,     // 線が先端のこれだけ手前に入ったら名前を出す（from があればそこから）
+    marks: [
+      { at: .168, no: 3, touch: "3 番 マッサージ券",   place: 7, chip: "3",   who: "番 マッサージ券" },
+      { at: .28,  no: 2, touch: "2 番 ダイヤ",         place: 6, chip: "2",   who: "番 ダイヤ" },
+      { at: .42,  no: 1, touch: "1 番 うまい棒（b）",   place: 5, chip: "1-b", who: "うまい棒" },
+      { at: .545, no: 1, touch: "1 番 うまい棒（a）",   place: 4, chip: "1-a", who: "うまい棒" },
+      { at: .672, no: 5, touch: "5 番 重すぎる愛",     place: 3, chip: "5",   who: "番 重すぎる愛" },
+      { at: .757, no: 4, touch: "4 番 トナカイの鼻",   place: 2, chip: "4",   who: "番 トナカイ（鼻）", from: .716 },
+      { at: .928, no: 6, touch: "6 番 かごバッグ",     place: 1, chip: "6",   who: "番 かごバッグ", gap: "1 かご差", from: .785 }
+    ]
+  };
+
+  const RUNNERS = {
+    1: { name: "うまい棒", word: "軽い" },
+    2: { name: "ダイヤ", word: "まぶしい" },
+    3: { name: "マッサージ券", word: "もみたい" },
+    4: { name: "トナカイ", word: "主催者" },
+    5: { name: "重すぎる愛", word: "重い" },
+    6: { name: "かごバッグ", word: "……" }
+  };
+  const GATE6 = { k: "6", dim: true, note: "ゲート" };
+  const A1 = { k: "1", label: "1-a" }, B1 = { k: "1b", label: "1-b" };
+  const BOARDS = {
+    start:   [["1"], ["2"], ["3"], ["4"], ["5"], [GATE6]],
+    reverse: [["1"], ["2"], ["3"], ["5"], [{ k: "4", note: "逆走" }], [GATE6]],
+    massage: [["1"], ["2"], ["5", "3"], ["4"], [GATE6]],
+    split:   [[A1], [B1], ["2"], ["5", "3"], ["4"], [GATE6]],
+    carry:   [[A1], [B1], ["2"], ["5", "3"], ["4", "6"]],
+    ride:    [[A1], [B1], ["2"], ["4", "6", "5"], ["3"]],
+    lead:    [["4", "6", "5"], [A1], [B1], ["2"], ["3"]],
+    shaken:  [["4", "6"], [A1], [B1], ["2"], ["3"], ["5"]]
+  };
+  const CLIPS = ["r01", "r02", "r03", "r04", "r05", "r06", "r07", "r08", "r09"];
+  const ENTRY = [
+    { still: null, music: ["invite", .8] },
+    { still: "g1", music: ["invite", .8] },
+    { still: "g1", music: ["invite", .8], ticket: true },
+    { still: "g2", music: ["race", 1], ticket: true, board: "start", hooves: true },
+    { still: "g3", music: ["race", 1], ticket: true, board: "reverse", hooves: true },
+    { still: "a3", music: ["race", 1], ticket: true, board: "split", hooves: true },
+    { still: "a5", music: ["race", 1], ticket: true, board: "ride", hooves: true },
+    { still: "a7", music: [null, 1], ticket: true, board: "lead" },
+    { still: "a7", music: [null, 1], ticket: true },
+    { still: "w2", music: ["finale", .6] }
+  ];
+  const PLACE_TEXT = { 1: "4 着・5 着", 2: "6 着", 3: "7 着", 4: "2 着", 5: "3 着", 6: "1 着" };
+
+  const $ = id => document.getElementById(id);
+  const stage = $("stage");
+  // はみ出した部品に引かれて画面がずれないように（overflow: clip が効かない環境むけ）。
+  stage.addEventListener("scroll", () => { if (stage.scrollTop || stage.scrollLeft) stage.scrollTo(0, 0); });
+  const gateKey = "akichan-cup-gate";
+  const gateDigest = "2e5ed72b3fb2873db37208e0e498044ec287492b1e5dbb5b239f13d25b6e6109";
+  const storageKey = "akichan-race-v6b";
+  const retryDelays = [2000, 5000];
+  const qs = new URLSearchParams(location.search);
+  const sceneParam = qs.get("scene");
+  const preview = sceneParam !== null && /^[0-9]$/.test(sceneParam);
+  const SPEED = qs.get("fast") === "1" ? 4 : 1;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const presetBet = /^[1-6]$/.test(qs.get("bet") || "") ? Number(qs.get("bet")) : null;
+  let AUTO = preview && qs.get("auto") === "1";
+  const STOP = Symbol("stop");
+  const esc = text => String(text).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const buzz = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch {} };
+  const frames = n => new Promise(resolve => { const step = () => (n-- > 0 ? requestAnimationFrame(step) : resolve()); step(); });
+  const sleepReal = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+  function read(key) { try { return sessionStorage.getItem(key); } catch { return null; } }
+  function store(key, value) { try { sessionStorage.setItem(key, value); } catch {} }
+  let passed = read(gateKey) === "1";
+
+  function newSession() {
+    let sid;
+    try { sid = Array.from(crypto.getRandomValues(new Uint32Array(4)), part => part.toString(16).padStart(8, "0")).join(""); }
+    catch { sid = String(Date.now()) + Math.random().toString(16).slice(2); }
+    return { sid, scene: 0, bet: null, shingi: null, cheers: 0, opened: false, muted: false, jobs: [] };
+  }
+  function previewSession() {
+    const sample = newSession();
+    sample.scene = Number(sceneParam);
+    if (sample.scene >= 2) sample.bet = presetBet || 2;
+    const shingi = qs.get("shingi");
+    if (shingi === "1" || shingi === "0") { if (sample.scene >= 4) sample.shingi = shingi === "1"; }
+    else if (sample.scene >= 4) sample.shingi = true;
+    const cheers = qs.get("cheers");
+    if (/^\d{1,3}$/.test(cheers || "")) { if (sample.scene >= 5) sample.cheers = Number(cheers); }
+    else if (sample.scene >= 7) sample.cheers = 3;
+    return sample;
+  }
+  function loadSession() {
+    if (preview) return previewSession();
+    if (passed) {
+      try {
+        const saved = JSON.parse(read(storageKey));
+        if (saved && saved.sid && Number.isInteger(saved.scene) && saved.scene >= 0 && saved.scene <= 9 && Array.isArray(saved.jobs)) {
+          if (saved.scene >= 2 && !RUNNERS[saved.bet]) saved.scene = 1;
+          if (saved.scene === 1 && RUNNERS[saved.bet]) saved.scene = 2;
+          return saved;
+        }
+      } catch {}
+    }
+    return newSession();
+  }
+  let session = loadSession();
+  function save() { if (!preview && passed) store(storageKey, JSON.stringify(session)); }
+
+  /* ---------- 進行の土台 ---------- */
+  let runId = 0;
+  const cancels = new Set();
+  let waiting = null;
+
+  function wait(ms) {
+    const id = runId;
+    return new Promise((resolve, reject) => setTimeout(() => (id === runId ? resolve() : reject(STOP)), ms / SPEED));
+  }
+  function ask(kind, label) {
+    const id = runId;
+    showControl(kind, label);
+    return new Promise((resolve, reject) => {
+      cancels.add(reject);
+      const me = {
+        kind,
+        fire(value) {
+          if (id !== runId || waiting !== me) return;
+          waiting = null;
+          cancels.delete(reject);
+          hideControl(kind);
+          resolve(value);
+        }
+      };
+      waiting = me;
+      if (AUTO) setTimeout(() => { if (waiting === me) autoFire(kind); }, 320);
+    });
+  }
+  const fire = (kind, value) => { if (waiting && waiting.kind === kind) waiting.fire(value); };
+
+  function autoFire(kind) {
+    if (!waiting || waiting.kind !== kind) return;
+    if (kind === "buy") { select(presetBet || session.bet || 6); pressSeal(); }
+    else if (kind === "lever") pullLever();
+    else if (kind === "shingi") fire("shingi", qs.get("shingi") !== "0");
+    else if (kind === "photo") sweep();
+    else if (kind === "hand") handIn();
+    else if (kind === "key") fire("key", true);
+    else fire(kind);
+  }
+
+  /* ---------- 音 ---------- */
+  const trackLevels = { invite: .5, race: .42, finale: .5 };
+  const effectFiles = {
+    fanfare: "sfx_fanfare.mp3", gate: "sfx_gate.mp3", stamp: "sfx_stamp.mp3", shutter: "sfx_shutter.mp3",
+    roar: "sfx_roar.mp3", crowd: "sfx_crowd.wav", snap: "sfx_snap.mp3", hooves: "sfx_hooves.wav"
+  };
+  const effectLevels = { fanfare: .7, gate: .9, stamp: .75, shutter: .75, roar: .5, crowd: .5, snap: .8, hooves: .14 };
+  const tracks = new Map();
+  const buffers = new Map();
+  let soundContext = null, master = null, musicBus = null;
+  let musicId = null, musicLevel = 1, hoovesWanted = false, hoovesNode = null;
+
+  function ramp(param, value, seconds = 0) {
+    const now = soundContext.currentTime;
+    try {
+      if (param.cancelAndHoldAtTime) param.cancelAndHoldAtTime(now);
+      else { const held = param.value; param.cancelScheduledValues(now); param.setValueAtTime(held, now); }
+      if (seconds) param.linearRampToValueAtTime(value, now + seconds);
+      else param.setValueAtTime(value, now);
+    } catch {}
+  }
+
+  function primeSound() {
+    if (document.hidden || location.protocol === "file:") return;
+    try {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      if (!soundContext) {
+        soundContext = new AudioContext();
+        master = soundContext.createGain();
+        master.gain.value = session.muted ? 0 : 1;
+        master.connect(soundContext.destination);
+        musicBus = soundContext.createGain();
+        musicBus.connect(master);
+        for (const id of Object.keys(trackLevels)) {
+          const element = new Audio(`audio/music_${id}.mp3`);
+          const level = soundContext.createGain();
+          const seam = soundContext.createGain();
+          const transition = soundContext.createGain();
+          element.loop = true;
+          transition.gain.value = 0;
+          soundContext.createMediaElementSource(element).connect(level).connect(seam).connect(transition).connect(musicBus);
+          const track = { element, level, seam, transition, playing: false, lastTime: 0, fadingSeam: false };
+          tracks.set(id, track);
+          element.addEventListener("timeupdate", () => {
+            if (!track.playing) return;
+            const time = element.currentTime;
+            const left = element.duration - time;
+            if (time < track.lastTime && track.fadingSeam) {
+              track.fadingSeam = false;
+              ramp(seam.gain, 0);
+              ramp(seam.gain, 1, Math.max(0, .4 - time));
+            } else if (left > 0 && left <= 1.2 && !track.fadingSeam) {
+              track.fadingSeam = true;
+              ramp(seam.gain, left / 1.2);
+              ramp(seam.gain, 0, left);
+            }
+            track.lastTime = time;
+          });
+          // あとの場面で初めて鳴る曲も、最初の操作のうちに鳴らせる状態にしておく。
+          element.play().then(() => { if (!track.playing) stopTrack(track); }).catch(() => {});
+        }
+        for (const [id, file] of Object.entries(effectFiles)) {
+          buffers.set(id, fetch(`audio/${file}`)
+            .then(response => (response.ok ? response.arrayBuffer() : null))
+            .then(bytes => (bytes ? soundContext.decodeAudioData(bytes) : null))
+            .catch(() => null));
+        }
+      }
+      soundContext.resume().catch(() => {});
+      syncMusic();
+      syncHooves();
+    } catch {}
+  }
+  function stopTrack(track) {
+    track.element.pause();
+    try { track.element.currentTime = 0; } catch {}
+    track.lastTime = 0;
+    track.fadingSeam = false;
+    ramp(track.seam.gain, 1);
+  }
+  function syncMusic(fade = .8) {
+    if (!soundContext || document.hidden) return;
+    for (const [id, track] of tracks) {
+      if (id === musicId) {
+        clearTimeout(track.stopTimer);
+        ramp(track.level.gain, trackLevels[id] * musicLevel, track.playing ? .3 : 0);
+        if (!track.playing) { track.playing = true; ramp(track.transition.gain, 1, fade); }
+        if (track.element.paused) track.element.play().catch(() => {});
+      } else if (track.playing) {
+        track.playing = false;
+        ramp(track.transition.gain, 0, fade);
+        track.stopTimer = setTimeout(() => stopTrack(track), fade * 1000 + 30);
+      }
+    }
+  }
+  function music(id, level = 1, fade = .8) { musicId = id; musicLevel = level; syncMusic(fade); }
+  async function effect(id, scale = 1, max = 0) {
+    const buffer = await buffers.get(id);
+    if (!buffer || !soundContext || document.hidden) return;
+    try {
+      const source = soundContext.createBufferSource();
+      const gain = soundContext.createGain();
+      source.buffer = buffer;
+      gain.gain.value = effectLevels[id] * scale;
+      source.connect(gain).connect(master);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start();
+      if (max && buffer.duration > max) {
+        const now = soundContext.currentTime;
+        gain.gain.setValueAtTime(gain.gain.value, now + max - .3);
+        gain.gain.linearRampToValueAtTime(0, now + max);
+        source.stop(now + max + .03);
+      }
+    } catch {}
+  }
+  async function syncHooves() {
+    if (!soundContext) return;
+    if (hoovesWanted && !hoovesNode && !document.hidden) {
+      const buffer = await buffers.get("hooves");
+      if (!buffer || !hoovesWanted || hoovesNode) return;
+      try {
+        const source = soundContext.createBufferSource();
+        const gain = soundContext.createGain();
+        source.buffer = buffer;
+        source.loop = true;
+        gain.gain.value = 0;
+        source.connect(gain).connect(master);
+        source.start();
+        ramp(gain.gain, effectLevels.hooves, .6);
+        hoovesNode = { source, gain };
+      } catch {}
+    } else if ((!hoovesWanted || document.hidden) && hoovesNode) {
+      const node = hoovesNode;
+      hoovesNode = null;
+      ramp(node.gain.gain, 0, .4);
+      setTimeout(() => { try { node.source.stop(); } catch {} }, 480);
+    }
+  }
+  function hooves(on) { hoovesWanted = on; syncHooves(); }
+  function paintMute() {
+    $("mute").setAttribute("aria-pressed", String(!!session.muted));
+    $("mute").setAttribute("aria-label", session.muted ? "音を出す" : "音を消す");
+  }
+  $("mute").addEventListener("click", () => {
+    session.muted = !session.muted;
+    save();
+    paintMute();
+    if (soundContext) ramp(master.gain, session.muted ? 0 : 1, .15);
+  });
+  document.addEventListener("pointerdown", primeSound, true);
+  document.addEventListener("keydown", primeSound, true);
+  document.addEventListener("touchstart", () => {}, { passive: true });
+
+  /* ---------- 通知 ---------- */
+  const activeJobs = new Set();
+  function notify(event, details = {}, label = "") {
+    const job = {
+      payload: { event, at: new Date().toISOString(), sid: session.sid, site: "race", ...details },
+      label, status: "sending", attempt: 0, nextAt: Date.now()
+    };
+    session.jobs.push(job);
+    save();
+    if (preview) { job.status = "success"; paintMessage(); }
+    else deliver(job);
+  }
+  async function deliver(job) {
+    if (job.status !== "sending" || activeJobs.has(job)) return;
+    const owner = session;
+    activeJobs.add(job);
+    const delay = job.nextAt - Date.now();
+    if (delay > 0) await sleepReal(delay);
+    if (session !== owner) { activeJobs.delete(job); return; }
+    const request = new AbortController();
+    const timeout = setTimeout(() => request.abort(), 9000);
+    let ok = false;
+    try {
+      const response = await fetch(CONFIG.notifyUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(job.payload),
+        keepalive: true,
+        signal: request.signal
+      });
+      ok = (await response.json()).ok === true;
+    } catch {
+      // 通信が途切れたときは、同じ内容で送り直す。
+    } finally {
+      clearTimeout(timeout);
+      activeJobs.delete(job);
+    }
+    if (session !== owner) return;
+    if (ok) job.status = "success";
+    else if (job.attempt < retryDelays.length) job.nextAt = Date.now() + retryDelays[job.attempt++];
+    else job.status = "failure";
+    save();
+    paintMessage();
+    if (job.status === "sending") deliver(job);
+  }
+
+  /* ---------- 映像 ---------- */
+  const layers = [$("still-a"), $("still-b")];
+  const video = $("clip");
+  const blackout = $("blackout");
+  const stills = new Map();
+  const clips = new Map();
+  let topLayer = 0, stillId = null;
+  let placeholder = null;
+
+  function loadPlaceholder() {
+    if (!placeholder) placeholder = new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve("img/placeholder.webp");
+      image.onerror = () => resolve("");
+      image.src = "img/placeholder.webp";
+    });
+    return placeholder;
+  }
+  function loadStill(id) {
+    if (!stills.has(id)) stills.set(id, new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(`img/${id}.webp`);
+      image.onerror = () => loadPlaceholder().then(resolve);
+      image.src = `img/${id}.webp`;
+    }));
+    return stills.get(id);
+  }
+  // 画像が無いときは仮の絵に替える（仮の絵も無ければ隠して、地の色を見せる）。
+  function useImage(element, id) {
+    element.onerror = () => {
+      element.onerror = () => { element.style.visibility = "hidden"; };
+      element.classList.add("placeholder");
+      element.src = "img/placeholder.webp";
+    };
+    element.src = `img/${id}.webp`;
+  }
+  async function setStill(id, fade = 0) {
+    if (id === stillId) return;
+    const run = runId;
+    const url = await loadStill(id);
+    if (run !== runId) throw STOP;
+    const next = layers[1 - topLayer], prev = layers[topLayer];
+    if (url) {
+      if (next.getAttribute("src") !== url) next.src = url;
+      try { await next.decode(); } catch {}
+    }
+    if (run !== runId) throw STOP;
+    next.hidden = !url;
+    next.style.transition = "none";
+    next.style.opacity = 0;
+    next.style.zIndex = 2;
+    prev.style.zIndex = 1;
+    if (fade) {
+      next.getBoundingClientRect();
+      next.style.transition = `opacity ${fade / SPEED}ms linear`;
+      next.style.opacity = 1;
+      topLayer = 1 - topLayer;
+      stillId = id;
+      await wait(fade);
+    } else {
+      next.style.opacity = 1;
+      topLayer = 1 - topLayer;
+      stillId = id;
+    }
+    prev.style.transition = "none";
+    prev.style.opacity = 0;
+  }
+  async function cut(id) {
+    blackout.style.opacity = 1;
+    const ready = setStill(id);
+    ready.catch(() => {});
+    await wait(250);
+    await ready;
+    blackout.style.opacity = 0;
+  }
+  function loadClip(id) {
+    if (reduced || location.protocol === "file:") return Promise.resolve(null);
+    if (!clips.has(id)) clips.set(id, fetch(`video/${id}.mp4`)
+      .then(response => (response.ok ? response.blob() : null))
+      .then(blob => (blob && blob.size > 2000 ? URL.createObjectURL(blob) : null))
+      .catch(() => null));
+    return clips.get(id);
+  }
+  function startVideo(url) {
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = ok => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        video.onloadeddata = video.onerror = null;
+        resolve(ok);
+      };
+      const timer = setTimeout(() => finish(false), 3500);
+      video.onerror = () => finish(false);
+      video.onloadeddata = () => {
+        video.playbackRate = SPEED;
+        video.play().then(() => { video.classList.add("on"); finish(true); }, () => finish(false));
+      };
+      video.src = url;
+      video.load();
+    });
+  }
+  function videoEnd() {
+    return new Promise(resolve => {
+      const seconds = Number.isFinite(video.duration) ? video.duration : 5;
+      const done = () => { clearTimeout(timer); video.onended = video.onerror = null; resolve(); };
+      const timer = setTimeout(done, (seconds / SPEED) * 1000 + 3000);
+      video.onended = done;
+      video.onerror = done;
+    });
+  }
+  function stopVideo() {
+    video.onended = video.onerror = video.onloadeddata = null;
+    video.classList.remove("on");
+    try { video.pause(); } catch {}
+  }
+  // 動画 1 本。無ければ、いまの静止画から次の静止画へ 2.4 秒で溶かす。
+  function clip(id, to) {
+    const run = runId;
+    let markStarted, failStarted;
+    const started = new Promise((resolve, reject) => { markStarted = resolve; failStarted = reject; });
+    started.catch(() => {});
+    const done = (async () => {
+      loadStill(to);
+      const url = await Promise.race([loadClip(id), sleepReal(4000).then(() => null)]);
+      if (run !== runId) throw STOP;
+      const next = CLIPS[CLIPS.indexOf(id) + 1];
+      if (next) loadClip(next);
+      const ok = url ? await startVideo(url) : false;
+      if (run !== runId) throw STOP;
+      markStarted();
+      if (!ok) { stopVideo(); await setStill(to, 2400); return; }
+      await videoEnd();
+      if (run !== runId) throw STOP;
+      await setStill(to);
+      await frames(2);
+      if (run !== runId) throw STOP;
+      stopVideo();
+    })();
+    done.catch(() => failStarted(STOP));
+    return { started, done };
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      for (const track of tracks.values()) track.element.pause();
+      if (video.classList.contains("on")) video.pause();
+      syncHooves();
+    } else {
+      syncMusic();
+      syncHooves();
+      if (video.classList.contains("on") && !video.ended) video.play().catch(() => {});
+    }
+  });
+  window.addEventListener("pagehide", () => { for (const track of tracks.values()) track.element.pause(); });
+  window.addEventListener("pageshow", event => { if (event.persisted) syncMusic(); });
+
+  /* ---------- 中継の部品 ---------- */
+  const captionBox = $("caption");
+  let captionAt = 0;
+  function caption(text) {
+    for (const old of captionBox.children) {
+      old.classList.add("out");
+      setTimeout(() => old.remove(), 220);
+    }
+    if (!text) return;
+    captionAt = performance.now();
+    const line = document.createElement("p");
+    captionBox.append(line);
+    // 折り返しは文の切れ目で。1 文が幅に収まらなければ読点で。それでも 2 行に収まらなければ、ふつうの折り返しにもどす。
+    const row = parseFloat(getComputedStyle(line).lineHeight);
+    const fits = () => line.clientHeight <= row * 2 + 24 && [...line.children].every(part => part.offsetHeight < row * 1.5);
+    for (const cut of [/[^。]+。?/g, /[^。、]+[。、]?/g]) {
+      line.innerHTML = (text.match(cut) || [text]).map(part => `<span>${esc(part)}</span>`).join("");
+      if (fits()) return;
+    }
+    line.textContent = text;
+  }
+  // 実況 1 行。次の行までは 2.0 秒（長い行は読み切れるよう 2.7 秒）。
+  function say(text) {
+    caption(text);
+    return wait(text.length > 24 ? 2700 : 2000);
+  }
+  let noticeTimer = 0;
+  function notice(text) {
+    clearTimeout(noticeTimer);
+    $("notice-text").innerHTML = (text.match(/[^、（]+、?|（[^）]*）/g) || [text]).map(part => `<span>${esc(part)}</span>`).join("");
+    $("notice").classList.add("on");
+    effect("snap");
+    noticeTimer = setTimeout(() => $("notice").classList.remove("on"), 4000 / SPEED + 500);
+  }
+  let cameraTimer = 0;
+  function camera(text) {
+    clearTimeout(cameraTimer);
+    $("camera").textContent = text;
+    $("camera").classList.add("on");
+    cameraTimer = setTimeout(() => $("camera").classList.remove("on"), 2000);
+  }
+  function flash() {
+    const element = $("flash");
+    element.classList.remove("go");
+    element.getBoundingClientRect();
+    element.classList.add("go");
+  }
+  function lamp(id, on) { $(id).classList.toggle("on", on); }
+
+  const boardBox = $("board");
+  const rows = new Map();
+  let boardName = null;
+  function setBoard(name) {
+    boardName = name;
+    if (!name) { boardBox.classList.remove("on"); return; }
+    const seen = new Set();
+    let y = 0;
+    BOARDS[name].forEach((group, groupIndex) => {
+      group.forEach((raw, index) => {
+        const entry = typeof raw === "string" ? { k: raw } : raw;
+        const no = parseInt(entry.k, 10);
+        seen.add(entry.k);
+        let row = rows.get(entry.k);
+        if (!row) {
+          row = document.createElement("li");
+          row.className = "row new";
+          row.innerHTML = `<span class="pos"></span><span class="chip f${no}"></span><span class="nm">${esc(RUNNERS[no].name)}</span><span class="note"></span>${no === session.bet ? '<i class="mine"></i>' : ""}`;
+          const origin = entry.k === "1b" && rows.get("1") ? rows.get("1").y : y;
+          row.style.transform = `translateY(${origin}px)`;
+          boardBox.append(row);
+          rows.set(entry.k, row);
+          row.getBoundingClientRect();
+        }
+        const label = entry.label || String(no);
+        const chip = row.querySelector(".chip");
+        chip.textContent = label;
+        chip.classList.toggle("wide", label.length > 1);
+        row.querySelector(".pos").textContent = index === 0 ? groupIndex + 1 : "";
+        row.querySelector(".note").textContent = entry.note || "";
+        row.classList.toggle("dim", !!entry.dim);
+        row.classList.toggle("tied", group.length > 1);
+        row.classList.toggle("g-first", index === 0);
+        row.classList.toggle("g-last", index === group.length - 1);
+        row.classList.remove("new");
+        row.y = y;
+        row.style.transform = `translateY(${y}px)`;
+        y += 26;
+      });
+      y += 3;
+    });
+    for (const [key, row] of rows) {
+      if (!seen.has(key)) { row.remove(); rows.delete(key); }
+    }
+    boardBox.style.height = `${y - 3}px`;
+    boardBox.classList.add("on");
+  }
+  function clearBoard() {
+    for (const row of rows.values()) row.remove();
+    rows.clear();
+    boardName = null;
+    boardBox.classList.remove("on");
+  }
+
+  /* ---------- 操作の部品 ---------- */
+  const controlIds = { buy: "ctl-seal", lever: "ctl-lever", shingi: "ctl-shingi", next: "ctl-next", enter: null, hand: "ctl-hand", photo: "ctl-sweep", key: null };
+  function showControl(kind, label) {
+    if (kind === "next") $("next").textContent = label;
+    if (kind === "lever") resetLever();
+    if (kind === "hand") $("ticket").classList.add("waiting");
+    const id = controlIds[kind];
+    if (id) $(id).classList.add("on");
+  }
+  function hideControl(kind) {
+    const id = controlIds[kind];
+    if (id) $(id).classList.remove("on");
+    if (kind === "hand") $("ticket").classList.remove("waiting");
+  }
+  function hideAllControls() {
+    for (const element of document.querySelectorAll(".ctl")) element.classList.remove("on");
+    $("ticket").classList.remove("waiting");
+  }
+  $("next").addEventListener("click", () => fire("next"));
+  $("enter").addEventListener("click", () => fire("enter"));
+  $("shingi").addEventListener("click", () => { buzz(14); fire("shingi", true); });
+  $("back-live").addEventListener("click", () => fire("shingi", false));
+  $("hand").addEventListener("click", () => { if (waiting && waiting.kind === "hand") handIn(); });
+
+  // 出走表
+  const entriesBox = $("entries");
+  let picked = null;
+  entriesBox.innerHTML = Object.entries(RUNNERS).map(([no, runner]) => `<li><button class="entry" type="button" role="radio" aria-checked="false" data-no="${no}">
+      <span class="cell-no"><span class="chip f${no}">${no}</span></span>
+      <img class="mug" alt="" data-face="r${no}">
+      <span class="name">${esc(runner.name)}</span>
+      <span class="word">${esc(runner.word)}</span>
+      <svg class="pick" viewBox="0 0 60 46" aria-hidden="true"><path d="M33 5C17 2 5 10 4 22c-1 12 10 20 26 20 15 0 26-8 26-20C56 11 46 4 29 6"/></svg>
+    </button></li>`).join("");
+  for (const face of entriesBox.querySelectorAll(".mug")) useImage(face, face.dataset.face);
+  function select(no) {
+    if (!waiting || waiting.kind !== "buy") return;
+    picked = Number(no);
+    for (const button of entriesBox.querySelectorAll(".entry")) button.setAttribute("aria-checked", String(Number(button.dataset.no) === picked));
+    $("seal").disabled = false;
+  }
+  entriesBox.addEventListener("click", event => {
+    const button = event.target.closest(".entry");
+    if (button) { buzz(6); select(button.dataset.no); }
+  });
+  function pressSeal() {
+    if (!waiting || waiting.kind !== "buy" || !picked) return;
+    $("seal").classList.add("down");
+    buzz(18);
+    fire("buy", picked);
+  }
+  $("seal").addEventListener("click", pressSeal);
+
+  // レバー
+  const lever = $("lever"), knob = $("lever-knob");
+  let leverX = 0, leverMax = 0, leverDrag = null;
+  function setLever(x) {
+    leverX = x;
+    lever.style.setProperty("--x", `${x}px`);
+    knob.setAttribute("aria-valuenow", String(leverMax ? Math.round(x / leverMax * 100) : 0));
+  }
+  function resetLever() { lever.classList.remove("done", "drag"); leverDrag = null; setLever(0); }
+  function measureLever() { leverMax = Math.max(1, lever.clientWidth - knob.offsetWidth - 8); }
+  function pullLever() {
+    if (!waiting || waiting.kind !== "lever") return;
+    measureLever();
+    leverDrag = null;
+    lever.classList.remove("drag");
+    lever.classList.add("done");
+    setLever(leverMax);
+    buzz(24);
+    const me = waiting;
+    setTimeout(() => { if (waiting === me) fire("lever"); }, 160);
+  }
+  knob.addEventListener("pointerdown", event => {
+    if (!waiting || waiting.kind !== "lever" || lever.classList.contains("done")) return;
+    measureLever();
+    leverDrag = { id: event.pointerId, start: event.clientX - leverX };
+    try { knob.setPointerCapture(event.pointerId); } catch {}
+    lever.classList.add("drag");
+  });
+  knob.addEventListener("pointermove", event => {
+    if (!leverDrag || event.pointerId !== leverDrag.id) return;
+    setLever(Math.max(0, Math.min(leverMax, event.clientX - leverDrag.start)));
+    if (leverX >= leverMax * .97) pullLever();
+  });
+  function releaseLever(event) {
+    if (!leverDrag || event.pointerId !== leverDrag.id) return;
+    leverDrag = null;
+    lever.classList.remove("drag");
+    if (leverX >= leverMax * .9) pullLever();
+    else setLever(0);
+  }
+  knob.addEventListener("pointerup", releaseLever);
+  knob.addEventListener("pointercancel", releaseLever);
+  knob.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" || event.key === "Enter" || event.key === " ") { event.preventDefault(); pullLever(); }
+  });
+
+  // 声援
+  const cheer = $("cheer");
+  let cheerOn = false;
+  function showCheer(on) { cheerOn = on; $("ctl-cheer").classList.toggle("on", on); }
+  cheer.addEventListener("click", () => {
+    if (!cheerOn) return;
+    session.cheers += 1;
+    save();
+    effect(session.cheers % 2 ? "crowd" : "roar", 1, 1.3);
+    buzz(8);
+    const ring = document.createElement("i");
+    ring.className = "ring";
+    cheer.append(ring);
+    ring.addEventListener("animationend", () => ring.remove());
+    for (let i = 0; i < 6; i += 1) {
+      const spark = document.createElement("i");
+      spark.className = "spark";
+      spark.style.setProperty("--dx", `${Math.round((Math.random() - .5) * 84)}px`);
+      spark.style.setProperty("--dy", `${-Math.round(46 + Math.random() * 54)}px`);
+      spark.style.animationDelay = `${Math.round(Math.random() * 90)}ms`;
+      cheer.append(spark);
+      spark.addEventListener("animationend", () => spark.remove());
+    }
+    paintTicket("cheer");
+  });
+
+  /* ---------- 馬券 ---------- */
+  const ticket = $("ticket"), ticketBody = $("ticket-body"), scrim = $("ticket-scrim");
+  let ticketState = "hidden", placeText = "", ticketDrag = null;
+  function sizeTicket() {
+    const width = Math.min(300, stage.clientWidth - 24);
+    ticket.style.width = `${width}px`;
+    ticket.style.fontSize = `${width / 300 * 16}px`;
+  }
+  function ticketTransform(state, pull = 0) {
+    const W = ticket.offsetWidth, H = ticket.offsetHeight, SW = stage.clientWidth, SH = stage.clientHeight;
+    const at = (right, bottom, scale, turn = 0) => `translate(${right - (SW - 10)}px, ${bottom - (SH - 20)}px) scale(${scale}) rotate(${turn}deg)`;
+    if (state === "open") return at((SW + W) / 2, (SH + H) / 2 - 12, 1);
+    if (state === "print") {
+      const scale = Math.min(236, SW - 90) / W;
+      return at((SW + W * scale) / 2, SH * .4 + 8 + H * scale, scale);
+    }
+    if (state === "present") {
+      const room = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--cap-b")) - 34;
+      const scale = Math.min(172, room * W / H) / W * (1 - Math.min(.16, Math.max(0, -pull) / 900));
+      return at((SW + W * scale) / 2, SH - 22 + pull, scale);
+    }
+    if (state === "gone") {
+      const scale = 96 / W;
+      return at((SW + W * scale) / 2, SH * .70 + 10, scale);
+    }
+    return at(SW - 10, SH - 20, 86 / W, -5);
+  }
+  function placeTicket(state, pull = 0) {
+    ticketState = state;
+    ticket.classList.toggle("hide", state === "hidden" || state === "gone");
+    ticket.classList.toggle("open", state === "open");
+    ticket.classList.toggle("present", state === "present");
+    scrim.classList.toggle("on", state === "open");
+    stage.classList.toggle("has-ticket", state === "corner");
+    if (state !== "hidden") ticket.style.transform = ticketTransform(state, pull);
+  }
+  function paintTicket(fresh) {
+    const no = session.bet;
+    if (!RUNNERS[no]) return;
+    const chip = $("t-chip");
+    chip.className = `chip f${no}`;
+    chip.firstElementChild.textContent = no;
+    $("t-name").textContent = RUNNERS[no].name;
+    $("t-name").classList.toggle("long", RUNNERS[no].name.length > 5);
+    const lines = {
+      shingi: session.shingi ? "審議 1 件　逆走　対象 4 番" : "",
+      cheer: session.cheers > 0 ? `声援 ${session.cheers} 回` : "",
+      place: placeText ? `着順　${placeText}` : ""
+    };
+    for (const [key, text] of Object.entries(lines)) {
+      const element = $(`rec-${key}`);
+      element.textContent = text;
+      if (fresh === key) {
+        element.classList.remove("fresh");
+        element.getBoundingClientRect();
+        element.classList.add("fresh");
+      }
+    }
+    if (fresh) {
+      ticketBody.classList.remove("nudge");
+      ticketBody.getBoundingClientRect();
+      ticketBody.classList.add("nudge");
+    }
+  }
+  ticketBody.addEventListener("animationend", () => ticketBody.classList.remove("nudge", "print"));
+  ticketBody.addEventListener("click", () => {
+    if (ticketState === "corner") placeTicket("open");
+    else if (ticketState === "open") placeTicket("corner");
+  });
+  scrim.addEventListener("click", () => { if (ticketState === "open") placeTicket("corner"); });
+  function handIn() {
+    if (!waiting || waiting.kind !== "hand") return;
+    ticketDrag = null;
+    ticket.classList.remove("drag");
+    $("slot").style.setProperty("--g", 1);
+    placeTicket("gone");
+    buzz(16);
+    const me = waiting;
+    setTimeout(() => { $("slot").style.setProperty("--g", 0); if (waiting === me) fire("hand"); }, 560);
+  }
+  ticket.addEventListener("pointerdown", event => {
+    if (ticketState !== "present" || !waiting || waiting.kind !== "hand") return;
+    ticketDrag = { id: event.pointerId, start: event.clientY, pull: 0 };
+    try { ticket.setPointerCapture(event.pointerId); } catch {}
+    ticket.classList.add("drag");
+  });
+  ticket.addEventListener("pointermove", event => {
+    if (!ticketDrag || event.pointerId !== ticketDrag.id) return;
+    const moved = event.clientY - ticketDrag.start;
+    ticketDrag.pull = moved > 0 ? moved * .22 : moved;
+    ticket.style.transform = ticketTransform("present", ticketDrag.pull);
+    $("slot").style.setProperty("--g", Math.min(1, Math.max(0, -ticketDrag.pull) / 110));
+  });
+  function releaseTicket(event) {
+    if (!ticketDrag || event.pointerId !== ticketDrag.id) return;
+    const pull = ticketDrag.pull;
+    ticketDrag = null;
+    ticket.classList.remove("drag");
+    if (pull < -96) handIn();
+    else { $("slot").style.setProperty("--g", 0); if (ticketState === "present") placeTicket("present"); }
+  }
+  ticket.addEventListener("pointerup", releaseTicket);
+  ticket.addEventListener("pointercancel", releaseTicket);
+  ticket.addEventListener("keydown", event => {
+    if (ticketState === "present" && (event.key === "Enter" || event.key === "ArrowUp")) handIn();
+  });
+  window.addEventListener("resize", () => {
+    sizeTicket();
+    if (ticketState !== "hidden") { ticket.classList.add("drag"); ticket.style.transform = ticketTransform(ticketState); requestAnimationFrame(() => ticket.classList.remove("drag")); }
+    if ($("finish").classList.contains("on")) setLine(lineAt);
+  });
+
+  /* ---------- 写真判定 ---------- */
+  const photo = $("photo"), lineMark = $("line"), loupe = $("loupe"), loupeImage = $("loupe-img"), touchTag = $("touch"), placesBox = $("places");
+  let lineAt = 0, entered = 0, sweeping = 0, photoDrag = null, secondAt = 0;
+  function resetPhoto() {
+    entered = 0;
+    cancelAnimationFrame(sweeping);
+    sweeping = 0;
+    photo.classList.remove("used");
+    $("sweep").hidden = false;
+    placesBox.innerHTML = [1, 2, 3, 4, 5, 6, 7].map(place => `<li data-place="${place}"${place === 1 ? ' class="first"' : ""}><span class="pl">${place} 着</span><span class="who"></span></li>`).join("");
+  }
+  function setLine(value) {
+    lineAt = Math.max(0, Math.min(1, value));
+    const W = photo.clientWidth, H = photo.clientHeight, x = lineAt * W;
+    if (!W) return;
+    lineMark.style.transform = `translateX(${x}px)`;
+    const zone = loupe.parentElement;
+    const D = loupe.offsetWidth, Z = PHOTO.zoom;
+    zone.classList.toggle("low", zone.clientHeight < D + 10);
+    const left = Math.max(0, Math.min(W + 6 - D, x + 3 - D / 2));
+    const inner = x + 3 - left;
+    loupe.style.transform = `translateX(${left}px)`;
+    loupe.lastElementChild.style.left = `${inner - 2}px`;
+    loupeImage.style.width = `${W * Z}px`;
+    loupeImage.style.height = `${H * Z}px`;
+    const ty = Math.max(D - H * Z, Math.min(0, D / 2 - PHOTO.focusY * H * Z));
+    loupeImage.style.transform = `translate(${inner - 2 - x * Z}px, ${ty}px)`;
+    const near = PHOTO.marks.find(mark => lineAt >= (mark.from ?? mark.at - PHOTO.back) && lineAt <= mark.at + .012);
+    touchTag.classList.toggle("on", !!near);
+    if (near) {
+      touchTag.textContent = near.touch;
+      const flip = lineAt > .55;
+      touchTag.classList.toggle("flip", flip);
+      touchTag.style.transform = flip ? `translateX(${x - 4}px) translateX(-100%)` : `translateX(${x + 4}px)`;
+    }
+    while (waiting && waiting.kind === "photo" && entered < PHOTO.marks.length && lineAt >= PHOTO.marks[entered].at) enterPlace(PHOTO.marks[entered++]);
+  }
+  function enterPlace(mark) {
+    const row = placesBox.querySelector(`[data-place="${mark.place}"]`);
+    const frame = mark.chip.length > 1 ? "chip wide" : "chip";
+    row.querySelector(".who").innerHTML = `<span class="${frame} f${mark.no}">${esc(mark.chip)}</span><span>${esc(mark.who)}</span>${mark.gap ? `<span class="gap">${esc(mark.gap)}</span>` : ""}${mark.no === session.bet ? '<i class="mine"></i>' : ""}`;
+    row.classList.add("in");
+    if (mark.place === 2) {
+      caption("2 着、4 番トナカイ。自分で運んだものに負けました。");
+      secondAt = performance.now();
+    }
+    if (mark.no === session.bet) {
+      placeText = session.bet === 1 ? (mark.place === 5 ? "5 着" : PLACE_TEXT[1]) : PLACE_TEXT[session.bet];
+      effect("stamp");
+      buzz(12);
+      paintTicket("place");
+    }
+    if (mark.place === 1) {
+      const me = waiting;
+      setTimeout(() => { if (waiting === me) fire("photo"); }, 420 / SPEED);
+    }
+  }
+  function sweep() {
+    if (sweeping) return;
+    photo.classList.add("used");
+    $("sweep").hidden = true;
+    const from = lineAt, started = performance.now(), length = (1 - from) * 6400 / SPEED;
+    const step = now => {
+      const t = Math.min(1, (now - started) / Math.max(1, length));
+      setLine(from + (1 - from) * t);
+      sweeping = t < 1 && $("finish").classList.contains("on") ? requestAnimationFrame(step) : 0;
+    };
+    sweeping = requestAnimationFrame(step);
+  }
+  $("sweep").addEventListener("click", sweep);
+  function lineFromPointer(event) {
+    const box = photo.getBoundingClientRect();
+    cancelAnimationFrame(sweeping);
+    sweeping = 0;
+    photo.classList.add("used");
+    setLine((event.clientX - box.left - photo.clientLeft) / photo.clientWidth);
+  }
+  photo.addEventListener("pointerdown", event => {
+    photoDrag = event.pointerId;
+    try { photo.setPointerCapture(event.pointerId); } catch {}
+    lineFromPointer(event);
+  });
+  photo.addEventListener("pointermove", event => { if (photoDrag === event.pointerId) lineFromPointer(event); });
+  const releasePhoto = event => { if (photoDrag === event.pointerId) photoDrag = null; };
+  photo.addEventListener("pointerup", releasePhoto);
+  photo.addEventListener("pointercancel", releasePhoto);
+
+  /* ---------- 帳票 ---------- */
+  const form = $("form"), formRows = $("form-rows");
+  function resetForm() {
+    form.className = "paper";
+    form.querySelector(".form-head").classList.remove("said");
+    formRows.innerHTML = Object.entries(RUNNERS).map(([no, runner]) => `<li data-no="${no}"${Number(no) === session.bet ? ' class="bought"' : ""}>
+        <span class="chip f${no}">${no}</span><span class="fb">番</span><span class="fn">${esc(runner.name)}</span><span class="fa">→</span><span class="fg">かごバッグ 1 点</span>
+        ${Number(no) === session.bet ? '<span class="seal" aria-hidden="true">引換</span>' : ""}</li>`).join("");
+    const notes = [];
+    if (session.shingi) notes.push("審議 1 件　逆走 → 主催者の特例");
+    if (session.cheers > 0) notes.push(`声援 ${session.cheers} 回　たしかに届きました`);
+    $("form-margin").innerHTML = notes.map(text => `<span class="mstamp">${esc(text)}</span>`).join("");
+  }
+
+  /* ---------- 入場門 ---------- */
+  const slots = $("slots");
+  let code = "", checking = false;
+  function paintSlots() {
+    [...slots.children].forEach((slot, index) => slot.classList.toggle("on", index < code.length));
+    slots.setAttribute("aria-label", `入力 ${code.length} けた`);
+  }
+  async function matches(text) {
+    try {
+      const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`akichan-cup:${text}`));
+      return Array.from(new Uint8Array(bytes), part => part.toString(16).padStart(2, "0")).join("") === gateDigest;
+    } catch {
+      return false;
+    }
+  }
+  async function pressKey(key) {
+    if (checking || !waiting || waiting.kind !== "key") return;
+    if (key === "delete") code = code.slice(0, -1);
+    else if (code.length < 4) code += key;
+    $("gate-note").textContent = "";
+    paintSlots();
+    if (code.length < 4) return;
+    checking = true;
+    if (await matches(code)) {
+      buzz(13);
+      checking = false;
+      fire("key", true);
+      return;
+    }
+    $("gate-note").textContent = "この数字では開きません";
+    buzz(27);
+    slots.classList.remove("miss");
+    slots.getBoundingClientRect();
+    slots.classList.add("miss");
+    setTimeout(() => { code = ""; paintSlots(); checking = false; }, 460);
+  }
+  $("keypad").addEventListener("click", event => {
+    const key = event.target.closest("[data-key]");
+    if (key) pressKey(key.dataset.key);
+  });
+  document.addEventListener("keydown", event => {
+    if (!waiting || waiting.kind !== "key") return;
+    if (/^[0-9]$/.test(event.key)) pressKey(event.key);
+    else if (event.key === "Backspace") pressKey("delete");
+  });
+
+  /* ---------- 手紙・ひとこと ---------- */
+  $("letter-body").innerHTML = CONFIG.message.split(/\r\n|\r|\n/).map(line => `<p>${esc(line)}</p>`).join("");
+  let returnFocus = null;
+  function openDialog(id, from) {
+    returnFocus = $(from);
+    $(id).hidden = false;
+    const target = $(id).querySelector("input, [data-close]");
+    if (target) target.focus({ preventScroll: true });
+  }
+  function closeDialog(dialog) {
+    dialog.hidden = true;
+    if (returnFocus) returnFocus.focus({ preventScroll: true });
+  }
+  $("read-letter").addEventListener("click", () => openDialog("letter-dialog", "read-letter"));
+  $("write-message").addEventListener("click", () => { paintMessage(); openDialog("message-dialog", "write-message"); });
+  for (const dialog of document.querySelectorAll(".dialog")) {
+    dialog.querySelector("[data-close]").addEventListener("click", () => closeDialog(dialog));
+    dialog.addEventListener("click", event => { if (event.target === dialog) closeDialog(dialog); });
+    dialog.addEventListener("keydown", event => { if (event.key === "Escape") closeDialog(dialog); });
+  }
+  function paintMessage() {
+    const job = session.jobs.filter(item => item.label === "message").pop();
+    $("message-status").textContent = job ? { sending: "届けています…", success: "届きました", failure: "届きませんでした。もう一度送れます。" }[job.status] : "";
+    $("send").disabled = !!job && job.status === "sending";
+    if (job && job.status === "success" && $("message").value.trim() === job.payload.message) $("message").value = "";
+  }
+  $("message-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const message = $("message").value.trim();
+    if (!message || $("send").disabled) return;
+    // 受け口（Apps Script）が受け取るのは opened と chosen だけなので、ひとことも chosen の形で送る。
+    notify("chosen", { kind: "message", action: "ひとこと", category: "主催者にひとこと", hint: message, message }, "message");
+    paintMessage();
+  });
+
+  /* ---------- 場面 ---------- */
+  const betLine = (no, text) => (session.bet === no ? say(text) : Promise.resolve());
+  const runnerLabel = () => `${session.bet} 番 ${RUNNERS[session.bet].name}`;
+
+  async function scene0() {
+    $("gate").hidden = false;
+    $("gate").classList.remove("leave");
+    $("gate-entry").hidden = passed && !preview;
+    $("gate-pass").hidden = !(passed && !preview);
+    code = "";
+    paintSlots();
+    $("gate-note").textContent = "";
+    loadStill("g1");
+    if ($("gate-pass").hidden) {
+      await ask("key");
+      if (!preview) { passed = true; store(gateKey, "1"); save(); }
+      $("gate-entry").hidden = true;
+      $("gate-pass").hidden = false;
+    }
+    await ask("enter");
+    if (!session.opened) { session.opened = true; notify("opened"); }
+    $("gate").classList.add("leave");
+    await wait(500);
+  }
+
+  async function scene1() {
+    stage.classList.remove("nobar");
+    stage.classList.add("dimmed");
+    await setStill("g1");
+    $("gate").classList.add("leave");
+    picked = null;
+    for (const button of entriesBox.querySelectorAll(".entry")) button.setAttribute("aria-checked", "false");
+    $("seal").disabled = true;
+    $("seal").classList.remove("down");
+    $("card").classList.remove("sold");
+    $("impress").classList.remove("hit");
+    $("card-wrap").classList.remove("lift");
+    $("card-wrap").classList.add("on");
+    loadClip("r01");
+    await wait(500);
+    caption("勝つと思うものに、賭けてください。");
+    const bet = await ask("buy");
+    session.bet = bet;
+    save();
+    notify("chosen", { kind: "bet", action: "馬券", category: runnerLabel(), bet, hint: "", ua: navigator.userAgent });
+    $("card").classList.add("sold");
+    const row = entriesBox.querySelector(`[data-no="${bet}"]`);
+    $("impress").style.top = `${row.offsetTop + row.offsetHeight / 2}px`;
+    $("impress").classList.add("hit");
+    effect("stamp");
+    await wait(900);
+    caption("");
+    $("card-wrap").classList.add("lift");
+    $("card-wrap").classList.remove("on");
+    await wait(450);
+    // 馬券が刷られて出てくる
+    paintTicket();
+    sizeTicket();
+    ticket.classList.add("drag");
+    placeTicket("print");
+    const printer = $("printer");
+    printer.style.top = `${stage.clientHeight * .4}px`;
+    printer.classList.add("on");
+    await frames(2);
+    ticket.classList.remove("drag", "hide");
+    ticketBody.classList.add("print");
+    await sleepReal(1250);
+    await wait(900);
+    printer.classList.remove("on");
+    placeTicket("corner");
+    stage.classList.remove("dimmed");
+    await wait(900);
+  }
+
+  async function scene2() {
+    stage.classList.remove("nobar", "dimmed");
+    camera("ゲート前カメラ");
+    music(null, 1, 1.2);
+    effect("fanfare");
+    loadClip("r01");
+    await wait(500);
+    await say("各馬、ゲートに収まりました。");
+    caption("レバーを引くと、発走です。");
+    await ask("lever");
+    effect("gate");
+    music("race", 1, .3);
+    hooves(true);
+    const film = clip("r01", "g2");
+    await film.started;
+    await wait(2300);
+    setBoard("start");
+    await say("スタートしました。");
+    await say("6 番かごバッグ、出遅れました。");
+    await say("……足がありません。");
+    await betLine(6, "お客様の 6 番、ゲートを出た場合はお知らせします。");
+    await film.done;
+  }
+
+  async function scene3() {
+    music("race");
+    hooves(true);
+    caption("");
+    await cut("a0");
+    caption("先頭は 1 番うまい棒。4 番トナカイは 4 番手。");
+    await wait(2200);
+    let film = clip("r02", "a1");
+    await film.started;
+    await wait(500);
+    await say("4 番、止まりました。");
+    setBoard("reverse");
+    await say("4 番、逆走です。主催者です。");
+    await betLine(4, "お客様の 4 番が、逆走しています。");
+    await film.done;
+    const pressed = await ask("shingi");
+    session.shingi = pressed;
+    save();
+    notify("chosen", { kind: "shingi", action: "審議", category: pressed ? "審議を押した" : "審議を押さず、中継にもどった", shingi: pressed, bet: session.bet, hint: "" });
+    if (pressed) {
+      lamp("lamp-shingi", true);
+      paintTicket("shingi");
+      await wait(1200);
+      notice("忘れ物を取りに戻る場合に限り、主催者の逆走を認めます（ただいま制定）");
+      await wait(900);
+      await say("4 番の逆走が、認められました。");
+      await say("審議にかかった時間は、4 番が規則を書くまででした。");
+      lamp("lamp-shingi", false);
+    } else {
+      notice("忘れ物を取りに戻る場合に限り、主催者の逆走を認めます（ただいま制定）");
+      await wait(900);
+      await say("主催者より、お知らせが出ました。書いたのは 4 番です。");
+      await wait(600);
+    }
+    await wait(500);
+    caption("");
+    await cut("g2");
+    camera("ゲート前カメラ");
+    film = clip("r03", "g3");
+    await film.started;
+    await wait(1200);
+    caption("4 番、ゲートに戻りました。");
+    await wait(2200);
+    // この行は中継に戻ったあとも少し残す（場面 4 の頭、ダイヤが光るまでの字幕の空白を短くする）。
+    caption("……抱えました。そっとです。");
+    await film.done;
+  }
+
+  async function scene4() {
+    hooves(true);
+    await cut("a1");
+    showCheer(true);
+    let film = clip("r04", "a2");
+    await film.started;
+    // ダイヤが光るのは動画の 3.0 秒。前の行を 1.6 秒（出てから 2 秒以上）残し、空白は 1.2 秒まで。
+    const hold = Math.min(2800, Math.max(1600, 2000 - (performance.now() - captionAt) * SPEED));
+    await wait(hold);
+    caption("");
+    await wait(2800 - hold);
+    await say("2 番ダイヤ、まぶしい。");
+    await say("3 番マッサージ券、前が見えません。5 番の後ろに下がりました。");
+    setBoard("massage");
+    await say("3 番、施術を始めました。");
+    await betLine(3, "お客様の 3 番は、仕事中です。");
+    await film.done;
+    film = clip("r05", "a3");
+    await film.started;
+    await wait(1300);
+    await say("2 番が 1 番に並びかけて——接触。");
+    setBoard("split");
+    await say("1 番、2 頭になりました。頭数が合いません。");
+    await betLine(1, "お客様の馬券は、どちらも有効です。");
+    await film.done;
+  }
+
+  async function scene5() {
+    hooves(true);
+    showCheer(true);
+    let film = clip("r06", "a4");
+    await film.started;
+    await wait(1200);
+    await say("後方から 4 番。何か抱えています。");
+    await say("4 番、6 番を抱えて戻りました。6 番の歩数は、依然ゼロです。");
+    notice("6 番に限り、主催者による搬送を認めます（ただいま制定）");
+    setBoard("carry");
+    await wait(1600);
+    await film.done;
+    film = clip("r07", "a5");
+    await film.started;
+    await wait(900);
+    await say("4 番、3 番をかわした。");
+    await say("——5 番が飛びつきました。");
+    setBoard("ride");
+    await say("4 番、背負いました。重すぎる愛です。");
+    await betLine(5, "お客様の 5 番、乗り物を見つけました。");
+    await film.done;
+  }
+
+  async function scene6() {
+    hooves(true);
+    showCheer(true);
+    let film = clip("r08", "a6");
+    await film.started;
+    await wait(600);
+    await say("前は 1 番が 2 頭。ふさがっています。");
+    await say("4 番の風圧で、1 番が左右に飛びました。軽いです。");
+    setBoard("lead");
+    await say("4 番、先頭。抱えられた 6 番も先頭。");
+    await betLine(2, "お客様の 2 番は、後方でまだ光っています。");
+    await film.done;
+    setBoard("shaken");
+    await say("5 番、振り落とされました。");
+    film = clip("r09", "a7");
+    await film.started;
+    await wait(200);
+    await say("ゴール前。4 番、腕を伸ばした。");
+    await say("5 番、降ってきました。重すぎる愛です。");
+    setBoard("lead");
+    caption("6 番を、出した——");
+    await film.done;
+    effect("shutter");
+    flash();
+    music(null, 1, .05);
+    hooves(false);
+    showCheer(false);
+    notify("chosen", { kind: "cheers", action: "声援", category: `声援 ${session.cheers} 回`, cheers: session.cheers, bet: session.bet, hint: "" });
+    await wait(1700);
+  }
+
+  async function scene7() {
+    showCheer(false);
+    hooves(false);
+    music(null);
+    caption("");
+    setBoard(null);
+    resetPhoto();
+    $("finish").classList.add("on");
+    await frames(2);
+    setLine(0);
+    await wait(500);
+    effect("shutter", .6);
+    await ask("photo");
+    $("sweep").hidden = true;
+    $("lamp-shingi").hidden = true;
+    $("lamp-fixed").hidden = false;
+    await frames(1);
+    lamp("lamp-fixed", true);
+    // 2 着の一言が読めるだけ待ってから、1 着を出す。
+    await wait(Math.max(300, 2000 - (performance.now() - secondAt) * SPEED));
+    caption("1 着、6 番かごバッグ。歩数はゼロのままです。");
+    await wait(1500);
+    await ask("next", "引き換え窓口へ");
+    $("finish").classList.remove("on");
+    caption("");
+    await wait(350);
+  }
+
+  async function scene8() {
+    $("finish").classList.remove("on");
+    lamp("lamp-fixed", false);
+    $("lamp-fixed").hidden = true;
+    $("lamp-shingi").hidden = false;
+    if (!placeText) { placeText = PLACE_TEXT[session.bet]; paintTicket(); }
+    if (ticketState === "open") placeTicket("corner");
+    resetForm();
+    loadStill("w2");
+    await cut("w1");
+    camera("窓口カメラ");
+    $("sign").classList.add("on");
+    music("invite", .45);
+    await wait(700);
+    caption("馬券を、窓口へどうぞ。");
+    $("slot").classList.add("on");
+    placeTicket("present");
+    await wait(500);
+    await ask("hand");
+    $("slot").classList.remove("on");
+    caption("");
+    await wait(500);
+    // 帳票: まず買った番号の 1 行
+    const bought = formRows.querySelector(".bought");
+    bought.classList.add("shown");
+    form.classList.add("on");
+    await wait(800);
+    bought.querySelector(".seal").classList.add("hit");
+    effect("stamp");
+    buzz(14);
+    await wait(1600);
+    form.classList.add("all");
+    await sleepReal(560);
+    for (const row of formRows.children) {
+      if (row.classList.contains("shown")) continue;
+      row.classList.add("shown");
+      await wait(250);
+    }
+    await wait(700);
+    form.querySelector(".form-head").classList.add("said");
+    await wait(1100);
+    const notes = [...$("form-margin").children];
+    if (notes.length) {
+      form.classList.add("noted");
+      await sleepReal(420);
+      for (const note of notes) {
+        note.classList.add("hit");
+        effect("stamp", .7);
+        await wait(520);
+      }
+    }
+    await wait(400);
+    caption("どの馬券でも、引き換えは同じでした。");
+    await wait(1500);
+    await ask("next", "受け取る");
+    form.classList.add("leave");
+    form.classList.remove("on");
+    caption("");
+    music(null, 1, .5);
+    $("sign").classList.remove("on");
+    await wait(450);
+    await setStill("w2", 2400);
+    await wait(1500);
+    showGift(false);
+    music("finale", .6, 1.8);
+    await sleepReal(1800 / SPEED);
+    const words = [...$("words").children];
+    for (const word of words) {
+      await wait(600);
+      word.classList.add("on");
+      await wait(1900);
+    }
+  }
+
+  function showGift(done) {
+    $("words").innerHTML = CONFIG.finalWords.map(text => `<span${done ? ' class="on"' : ""}>${esc(text)}</span>`).join("");
+    $("ending").classList.add("on");
+  }
+
+  async function scene9() {
+    if (!$("ending").classList.contains("on")) showGift(true);
+    music("finale", .6);
+    stage.classList.add("nobar");
+    caption("");
+    setBoard(null);
+    placeTicket("hidden");
+    $("sign").classList.remove("on");
+    $("ending").classList.add("closing");
+    await wait(3200);
+    $("ending").classList.add("linked");
+  }
+
+  const scenes = [scene0, scene1, scene2, scene3, scene4, scene5, scene6, scene7, scene8, scene9];
+
+  // 途中の場面から始めるとき（確認用の入口・開き直し）に、前の場面までに出来ているはずの状態をそろえる。
+  function resetUI(n) {
+    const entry = ENTRY[n];
+    hideAllControls();
+    stopVideo();
+    clearTimeout(noticeTimer);
+    clearTimeout(cameraTimer);
+    cancelAnimationFrame(sweeping);
+    sweeping = 0;
+    captionBox.textContent = "";
+    $("notice").classList.remove("on");
+    $("camera").classList.remove("on");
+    blackout.style.opacity = 0;
+    stage.classList.toggle("nobar", n === 0 || n === 9);
+    stage.classList.remove("dimmed");
+    $("gate").hidden = n !== 0;
+    $("card-wrap").classList.remove("on", "lift");
+    $("printer").classList.remove("on");
+    $("finish").classList.remove("on");
+    form.className = "paper";
+    $("sign").classList.remove("on");
+    $("slot").classList.remove("on");
+    $("ending").classList.remove("on", "closing", "linked");
+    lamp("lamp-shingi", false);
+    lamp("lamp-fixed", false);
+    $("lamp-fixed").hidden = true;
+    $("lamp-shingi").hidden = false;
+    clearBoard();
+    if (entry.board) setBoard(entry.board);
+    showCheer(false);
+    placeText = n >= 8 ? PLACE_TEXT[session.bet] || "" : "";
+    sizeTicket();
+    paintTicket();
+    ticketBody.classList.remove("print", "nudge");
+    ticket.classList.add("drag");
+    placeTicket(entry.ticket && RUNNERS[session.bet] ? "corner" : "hidden");
+    requestAnimationFrame(() => ticket.classList.remove("drag"));
+    hoovesWanted = !!entry.hooves;
+    syncHooves();
+    music(entry.music[0], entry.music[1]);
+  }
+
+  function go(n, flow = false) {
+    n = Math.max(0, Math.min(9, Number(n) || 0));
+    if (n >= 2 && !RUNNERS[session.bet]) session.bet = presetBet || 2;
+    runId += 1;
+    const run = runId;
+    for (const cancel of cancels) cancel(STOP);
+    cancels.clear();
+    waiting = null;
+    session.scene = n;
+    stage.dataset.scene = n;
+    save();
+    (async () => {
+      if (!flow) {
+        resetUI(n);
+        if (ENTRY[n].still) await setStill(ENTRY[n].still);
+      }
+      await scenes[n]();
+      if (run === runId && n < 9) go(n + 1, true);
+    })().catch(error => {
+      if (error !== STOP) { api.errors.push(String(error && error.stack || error)); console.error(error); }
+    });
+  }
+
+  const api = {
+    errors: [],
+    get scene() { return session.scene; },
+    get state() {
+      return {
+        scene: session.scene, bet: session.bet, shingi: session.shingi, cheers: session.cheers, place: placeText,
+        waiting: waiting ? waiting.kind : null, board: boardName, ticket: ticketState, still: stillId,
+        video: video.classList.contains("on"), auto: AUTO, preview, jobs: session.jobs.length
+      };
+    },
+    go: n => go(n),
+    act(value) { if (waiting) { if (value === undefined) autoFire(waiting.kind); else fire(waiting.kind, value); } },
+    auto(on = true) { AUTO = !!on; if (AUTO && waiting) autoFire(waiting.kind); }
+  };
+  window.__race = api;
+  window.addEventListener("error", event => api.errors.push(String(event.message)));
+  window.addEventListener("unhandledrejection", event => { if (event.reason === STOP) event.preventDefault(); else api.errors.push(String(event.reason)); });
+
+  paintMute();
+  sizeTicket();
+  useImage($("gift"), "gift");
+  useImage($("photo-img"), "p1");
+  $("photo-img").addEventListener("load", () => { loupeImage.src = $("photo-img").currentSrc || $("photo-img").src; });
+  go(session.scene);
+  if (!preview) session.jobs.forEach(deliver);
+})();
+</script>
+</body>
+</html>

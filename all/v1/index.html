@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#241117">
+  <title>A Private Invitation</title>
+  <script>
+    const CONFIG = {
+      name: "〇〇",
+      from: "彼氏",
+      occasion: "Happy Birthday & Merry Christmas",
+      gifts: [
+        { title: "ショッピングデート券", description: "好きなお店で、好きな服を。{FROM}が荷物とお会計を担当します。", note: "Un après-midi", motif: "bag" },
+        { title: "ジュエリー券", description: "ネックレスでも、ピアスでも。一緒に選びに行きましょう。", note: "Un bijou", motif: "jewel" },
+        { title: "ごほうびステイ券", description: "何もしない贅沢を。ホテルか温泉で、一泊。", note: "Une escapade", motif: "moon" },
+        { title: "おまかせ", description: "{FROM}のセンスを信じる。（勇気が必要です）", note: "Une surprise", motif: "star" }
+      ],
+      message: "いつもありがとう。\n何を贈れば喜んでもらえるか、\n考えても分からなかったので、\n選んでもらうことにしました。\nこれからも、よろしくお願いします。",
+      ticketNo: "0001"
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #241117;
+      --paper: #f5ecdd;
+      --ink: #352128;
+      --muted: #6e514c;
+      --gold: #e2c490;
+      --bronze: #876142;
+      --line: #bd9e79;
+      --red: #562332;
+      --serif: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --ease: cubic-bezier(.2,.7,.25,1);
+    }
+    *, ::before, ::after { box-sizing: border-box; }
+    html { min-width: 0; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--paper);
+      background:
+        radial-gradient(ellipse at 50% 7%, #522a33 0%, transparent 57%),
+        radial-gradient(ellipse at 0% 100%, #391c25 0%, transparent 55%),
+        var(--bg);
+      font-family: var(--serif);
+      line-height: 1.9;
+      line-break: strict;
+      overflow-wrap: anywhere;
+    }
+    h1, h2, p, figure { margin: 0; }
+    button {
+      font: inherit;
+      color: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      cursor: pointer;
+    }
+    button:focus-visible { outline: 2px solid #8d4a22; outline-offset: 4px; }
+    [hidden] { display: none !important; }
+    .symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: min(100%, 740px);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      padding: calc(16px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+        calc(16px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    }
+    .masthead, .colophon {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      color: var(--gold);
+      text-align: center;
+      font: 600 .78rem/1.25 var(--display);
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .masthead::before, .masthead::after, .colophon::before, .colophon::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #a87e62);
+    }
+    .masthead::after, .colophon::after { transform: scaleX(-1); }
+    .masthead { padding: 8px 0 19px; }
+    .colophon { padding: 17px 0 5px; gap: 10px; }
+    .colophon svg { width: 17px; height: 17px; }
+    main { margin-block: auto; }
+    .sheet {
+      --padding: clamp(20px, 6vw, 57px);
+      position: relative;
+      isolation: isolate;
+      color-scheme: light;
+      color: var(--ink);
+      background:
+        repeating-linear-gradient(106deg, #77533207 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 48% 5%, #fff9ed, transparent 70%),
+        linear-gradient(140deg, #f6eedf, #efe1cb);
+      box-shadow: 0 20px 54px #10070b59;
+      padding: clamp(29px, 5vw, 56px) var(--padding);
+      text-align: center;
+      min-width: 0;
+      animation: turn-in .65s var(--ease) both;
+    }
+    .sheet::before, .sheet::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid #b38c60;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .sheet::after {
+      inset: 11px;
+      border-color: #bd9e7970;
+      background:
+        linear-gradient(var(--bronze), var(--bronze)) top left / 9px 1px,
+        linear-gradient(var(--bronze), var(--bronze)) top right / 9px 1px,
+        linear-gradient(var(--bronze), var(--bronze)) bottom left / 9px 1px,
+        linear-gradient(var(--bronze), var(--bronze)) bottom right / 9px 1px;
+      background-repeat: no-repeat;
+    }
+    @keyframes turn-in {
+      from { opacity: 0; transform: translateY(11px) perspective(900px) rotateX(3deg); }
+      to { opacity: 1; transform: none; }
+    }
+    .kicker {
+      color: var(--bronze);
+      font: 600 .91rem/1.15 var(--display);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .flourish {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 12px auto 16px;
+      color: var(--bronze);
+    }
+    .flourish::before, .flourish::after { content: ""; width: 26px; height: 1px; background: var(--line); }
+    .flourish svg { width: 15px; height: 15px; }
+    h1, h2 { font-weight: 600; letter-spacing: .065em; }
+    h1 { font-size: clamp(1.51rem, 5.7vw, 2.85rem); line-height: 1.58; }
+    h2 { font-size: clamp(1.33rem, 4.55vw, 2.16rem); line-height: 1.72; }
+    .ph { display: inline-block; }
+    h1, h2, .gift-description, .certificate p { text-wrap: balance; }
+    .sheet :is(h1,h2):focus { outline: none; }
+    .body-copy { margin: 13px auto 0; max-width: 30em; font-size: .9rem; line-height: 2.12; color: var(--muted); text-wrap: balance; }
+    .micro { font-size: .73rem; color: var(--muted); letter-spacing: .04em; }
+    .actions { display: grid; gap: 11px; margin: 24px auto 0; max-width: 440px; }
+    .action {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 49px;
+      min-width: 0;
+      padding: 11px 15px;
+      border: 1px solid var(--red);
+      border-radius: 0;
+      background: var(--red);
+      color: #fff5e8;
+      box-shadow: inset 0 0 0 2px #fff4db27;
+      font-size: .92rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      transition: background-color .25s, border-color .25s, transform .25s var(--ease);
+    }
+    .action.secondary { background: #fff7e735; color: var(--red); border-color: #9e735b; box-shadow: none; }
+    .arrow { width: 19px; height: 9px; flex: 0 0 auto; }
+    @media (hover: hover) {
+      .action:hover { background: #703347; border-color: #703347; }
+      .action.secondary:hover { background: #ead4be; border-color: var(--red); }
+    }
+    .action:active { transform: translateY(1px); }
+    .cover { overflow: hidden; padding-top: clamp(28px, 5.9vw, 47px); }
+    .cover::before { inset: 8px; }
+    .cover::after { inset: 12px; }
+    .cover .kicker { font-size: clamp(1.03rem, 4vw, 1.48rem); text-transform: none; letter-spacing: .12em; }
+    .cover .actions { max-width: 305px; margin-top: 19px; }
+    .envelope {
+      width: min(100%, 440px);
+      margin: 13px auto 5px;
+      aspect-ratio: 400 / 255;
+      position: relative;
+    }
+    .envelope svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .envelope-flap { transform-origin: 200px 67px; }
+    .wax { transform-origin: 200px 139px; }
+    .opening .envelope-flap { animation: unseal .64s var(--ease) both; }
+    .opening .wax { animation: loosen .52s ease both; }
+    .opening .envelope { animation: lift .64s var(--ease) both; }
+    @keyframes unseal {
+      36% { transform: scaleY(.84); }
+      to { transform: scaleY(-.65); opacity: .2; }
+    }
+    @keyframes loosen {
+      23% { transform: rotate(-9deg) scale(1.06); }
+      to { transform: translate(17px, 30px) rotate(35deg) scale(.74); opacity: 0; }
+    }
+    @keyframes lift { to { transform: translateY(-10px); } }
+    .cover-detail { margin-top: 15px; color: var(--bronze); font: italic 500 .93rem/1.35 var(--display); letter-spacing: .045em; }
+    .question-intro { font-size: .8rem; letter-spacing: .08em; color: var(--muted); margin-bottom: 8px; }
+    .reaction { min-height: 1.8em; margin: 12px 0 -5px; color: var(--red); font-size: .81rem; }
+    .reaction:empty { margin: 0; min-height: 0; }
+    .escape-stage {
+      position: relative;
+      max-width: 460px;
+      height: 174px;
+      margin: 13px auto -6px;
+      border-top: 1px solid #bd9e7955;
+    }
+    .runner {
+      position: absolute;
+      width: min(180px, 64%);
+      left: 50%;
+      top: 12px;
+      transform: translateX(-50%);
+      z-index: 6;
+      transition: left .34s var(--ease), top .34s var(--ease), transform .34s var(--ease);
+    }
+    .runner .action { width: 100%; padding-inline: 8px; }
+    .runner.loose .action { background: #f7ecd9; box-shadow: 0 12px 26px #12060a70; }
+    .runner-note { display: block; width: max-content; margin: 7px 0 0 50%; transform: translateX(-50%); padding: 3px 9px; background: #2b1219ee; color: #f3e4c8; font-size: .68rem; line-height: 1.55; letter-spacing: .02em; white-space: nowrap; }
+    .runner-note:empty { display: none; }
+    .cert-name { font-size: 1.02rem; letter-spacing: .22em; margin-bottom: 12px; }
+    .certificate {
+      position: relative;
+      margin: 20px auto 0;
+      max-width: 474px;
+      padding: 22px 13px 65px;
+      border: 3px double var(--line);
+      background: #fffaec70;
+    }
+    .certificate p + p { margin-top: 8px; }
+    .stamp {
+      position: absolute;
+      right: 12px;
+      bottom: 9px;
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: 3px double #993e45;
+      border-radius: 50%;
+      color: #993e45;
+      font-weight: 700;
+      font-size: .8rem;
+      transform: rotate(-13deg);
+      animation: stamp-in .5s var(--ease) .22s both;
+    }
+    @keyframes stamp-in {
+      from { opacity: 0; transform: scale(2.1) rotate(8deg); }
+      72% { opacity: 1; transform: scale(.94) rotate(-15deg); }
+    }
+    .santa-actions { justify-items: center; }
+    .yes {
+      width: var(--yes-width, 82%);
+      min-height: var(--yes-height, 49px);
+      font-size: var(--yes-size, 1rem);
+      transition: width .36s var(--ease), min-height .36s var(--ease), font-size .36s var(--ease), background-color .25s;
+    }
+    .no {
+      width: var(--no-width, 100%);
+      min-height: var(--no-height, 49px);
+      padding: 4px;
+      font-size: var(--no-size, .92rem);
+      letter-spacing: 0;
+      transition: width .36s var(--ease), min-height .36s var(--ease), font-size .36s var(--ease), opacity .26s, transform .26s;
+    }
+    .no.vanish { opacity: 0; transform: scale(.2); pointer-events: none; }
+    .choices { margin: 24px auto 0; display: grid; gap: 9px; max-width: 490px; }
+    .choices.days { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice, .gift-card {
+      display: grid;
+      min-width: 0;
+      align-items: center;
+      width: 100%;
+      color: var(--ink);
+      background: #fff9eb72;
+      border: 1px solid #ba9b79;
+      border-radius: 0;
+      font-size: .9rem;
+      line-height: 1.62;
+      transition: background-color .25s, border-color .25s, transform .25s var(--ease);
+    }
+    .choice { grid-template-columns: 29px minmax(0, 1fr) 14px; min-height: 60px; gap: 9px; padding: 11px; text-align: left; }
+    .choice > svg:last-child, .gift-card > svg:last-child { width: 14px; }
+    .choice svg, .gift-card svg { color: var(--bronze); }
+    .choice > svg:first-child { width: 25px; height: 25px; }
+    .days .choice { grid-template-columns: 1fr; text-align: center; justify-items: center; align-content: center; min-height: 95px; gap: 6px; }
+    .days .choice > svg:last-child { display: none; }
+    .days .choice span, .metals .choice span { white-space: nowrap; }
+    .metals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .metals .choice {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      align-content: center;
+      text-align: center;
+      min-height: 107px;
+      padding: 8px 3px;
+      font-size: .77rem;
+    }
+    .metals .choice > svg:last-child { display: none; }
+    .swatch {
+      display: block;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid #876142;
+      box-shadow: inset 0 0 0 2px #fff9e67a, 0 2px 5px #57371929;
+      background:
+        repeating-linear-gradient(105deg, #ffffff40 0 1px, transparent 1px 3px),
+        linear-gradient(140deg, #9b713b, #f8e3ac 32%, #b48443 57%, #fff2c5 75%, #b6894f);
+    }
+    .swatch.silver { border-color: #727176; background: linear-gradient(140deg, #6d6d74, #f7f4ef 32%, #a29fa2 57%, #fffdfa 75%, #888489); }
+    .swatch.mixed { background: linear-gradient(120deg, #ab8047, #f9e6b3 49%, #7f7b82 51%, #f5f1ef 75%, #989398); }
+    @media (hover: hover) {
+      .choice:hover, .gift-card:hover { background: #fff9ec; border-color: #80543b; transform: translateY(-2px); }
+    }
+    .choice:active, .gift-card:active { transform: translateY(1px); }
+    .gift-heading span { display: block; }
+    .gift-list { display: grid; gap: 9px; margin: 19px auto 0; max-width: 490px; }
+    .gift-card {
+      grid-template-columns: 38px minmax(0, 1fr) 14px;
+      gap: 9px;
+      padding: 9px;
+      text-align: left;
+    }
+    .gift-motif {
+      display: grid;
+      place-items: center;
+      width: 37px;
+      height: 44px;
+      background: #ead9c17a;
+      border: 1px solid #bd9e796b;
+    }
+    .gift-motif svg { width: 23px; height: 23px; }
+    .gift-text { min-width: 0; }
+    .gift-note {
+      display: block;
+      margin-bottom: 1px;
+      color: var(--bronze);
+      font: italic 600 .81rem/1.1 var(--display);
+      letter-spacing: .04em;
+    }
+    .gift-title { display: block; font-size: .92rem; font-weight: 700; }
+    .gift-description { display: block; margin-top: 2px; color: var(--muted); font-size: .72rem; line-height: 1.68; }
+    .confirm-note { margin-top: 15px; }
+    .result .actions { margin-top: 21px; }
+    .ticket {
+      --ticket-paper: #f8edd5;
+      position: relative;
+      margin: 16px auto 0;
+      max-width: 490px;
+      border: 1px solid #9e7951;
+      padding: 4px;
+      background: var(--ticket-paper);
+      box-shadow: 0 8px 21px #4c281c23;
+      animation: ticket-in .9s var(--ease) .34s both;
+    }
+    .ticket-face, .ticket-stub { border: 1px solid #b4986d; }
+    .ticket-face {
+      position: relative;
+      padding: 15px 10px 16px;
+      border-bottom: 0;
+      background: radial-gradient(ellipse at top, #fff8e8, transparent 80%);
+    }
+    .ticket-face > svg { color: var(--bronze); width: 24px; height: 24px; }
+    .occasion { color: var(--red); font: italic 600 clamp(1rem, 4.2vw, 1.45rem)/1.22 var(--display); text-wrap: balance; }
+    .ticket h2 { margin-top: 9px; font-size: clamp(1.1rem, 4.55vw, 1.85rem); letter-spacing: .04em; }
+    .ticket-name { margin-top: 5px; font-size: .85rem; }
+    .ticket-stub {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 3px 10px;
+      padding: 10px 9px 8px;
+      border-top: 1px dashed #a37b54;
+      text-align: left;
+    }
+    .ticket-stub::before, .ticket-stub::after {
+      position: absolute;
+      content: "";
+      width: 10px;
+      height: 10px;
+      top: -6px;
+      border: 1px solid #9e7951;
+      border-radius: 50%;
+      background: #f5ead8;
+    }
+    .ticket-stub::before { left: -10px; }
+    .ticket-stub::after { right: -10px; }
+    .serial { color: var(--bronze); font: 600 1rem/1.2 var(--display); letter-spacing: .07em; }
+    .letter {
+      text-align: left;
+      margin: 19px auto 0;
+      max-width: 440px;
+      border-left: 1px solid var(--line);
+      padding-left: 12px;
+      font-size: .84rem;
+      line-height: 2;
+    }
+    .letter p { white-space: pre-wrap; }
+    .letter footer { margin-top: 5px; text-align: right; color: var(--muted); }
+    .share-note { margin-top: 10px; text-wrap: balance; }
+    .share-note span { display: inline-block; }
+    @keyframes ticket-in {
+      from { opacity: 0; transform: translateY(17px) rotate(-2deg) scale(.97); }
+    }
+    .foil {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 3;
+    }
+    .foil i {
+      position: absolute;
+      top: -14px;
+      left: var(--x);
+      width: var(--size);
+      height: calc(var(--size) * 1.6);
+      opacity: 0;
+      background: linear-gradient(120deg, #fff8d5, #c79747 58%, #836039);
+      animation: fall var(--duration) linear var(--delay) both;
+    }
+    .foil i:nth-child(3n) { border-radius: 50%; background: #fff7e4; height: var(--size); }
+    @keyframes fall {
+      9%, 59% { opacity: .9; }
+      to { opacity: 0; transform: translate(var(--drift), 79vh) rotate(420deg) rotateY(670deg); }
+    }
+    @media (min-width: 620px) {
+      .shell { padding-block: calc(24px + env(safe-area-inset-top)) calc(19px + env(safe-area-inset-bottom)); }
+      .sheet { padding-inline: 66px; }
+      .gift-card { grid-template-columns: 46px minmax(0, 1fr) 17px; padding: 10px 14px; gap: 13px; }
+      .gift-motif { width: 46px; }
+      .ticket-stub { padding-inline: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after { animation: none !important; transition: none !important; }
+      .foil { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c1.2 7.4 4.6 10.8 12 12-7.4 1.2-10.8 4.6-12 12C10.8 16.6 7.4 13.2 0 12 7.4 10.8 10.8 7.4 12 0Z" fill="currentColor"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 12"><path d="M1 6h21m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="bag" viewBox="0 0 32 32"><path d="M6 11h20l2 16H4l2-16Zm6 3V8a4 4 0 1 1 8 0v6M8 24h16" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    <symbol id="jewel" viewBox="0 0 32 32"><path d="m9 7-6 7 13 14 13-14-6-7H9Zm-6 7h26M9 7l2 7 5 14 5-14 2-7m-12 7 5-7 5 7" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></symbol>
+    <symbol id="moon" viewBox="0 0 32 32"><path d="M23 24A11 11 0 0 1 10 7a11 11 0 1 0 13 17Z" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M22 4c.3 4 1 5 5 5.5-4 .5-4.7 1.4-5 5.5-.5-4.1-1.3-5-5-5.5 3.7-.5 4.5-1.5 5-5.5Z" fill="currentColor"/></symbol>
+    <symbol id="star" viewBox="0 0 32 32"><path d="M16 2c1 9 5 13 14 14-9 1-13 5-14 14C15 21 11 17 2 16 11 15 15 11 16 2Zm-7 7 14 14m0-14L9 23" fill="none" stroke="currentColor" stroke-width="1.05"/></symbol>
+    <symbol id="hour" viewBox="0 0 32 32"><path d="M8 4h16M8 28h16M10 4v4c0 4 6 6 6 8s-6 4-6 8v4M22 4v4c0 4-6 6-6 8s6 4 6 8v4m-10-4 4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    <symbol id="steam" viewBox="0 0 32 32"><path d="M5 21c1 6 21 6 22 0M7 28h18M10 18c-4-4 4-7 0-12m6 12c-4-5 4-9 0-15m6 15c-4-4 4-7 0-12" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="dine" viewBox="0 0 32 32"><path d="M4 23h24M6 21a10 10 0 0 1 20 0H6ZM9 27h14M16 9V6m-2 0h4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+    <symbol id="vista" viewBox="0 0 32 32"><path d="m3 25 10-17 10 17H3Zm16-7 3-6 7 13h-6M9 15l4 2 4-2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><circle cx="24" cy="7" r="2.2" fill="none" stroke="currentColor"/></symbol>
+  </svg>
+  <div class="shell">
+    <header class="masthead"><span lang="en">Private Correspondence</span></header>
+    <main id="app"></main>
+    <footer class="colophon" aria-hidden="true"><svg><use href="#spark"/></svg></footer>
+  </div>
+  <div class="foil" id="foil" aria-hidden="true"></div>
+  <noscript><p>招待状を開くには、ブラウザで JavaScript を有効にしてください。</p></noscript>
+  <template id="envelope">
+    <figure class="envelope" aria-hidden="true">
+      <svg viewBox="0 0 400 255" role="presentation">
+        <defs>
+          <linearGradient id="env-paper" x2=".88" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#b17b7f"/><stop offset=".42" stop-color="#86505b"/><stop offset="1" stop-color="#4d2330"/>
+          </linearGradient>
+          <linearGradient id="env-flap" x2=".28" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#b98583"/><stop offset=".44" stop-color="#935b64"/><stop offset="1" stop-color="#683342"/>
+          </linearGradient>
+          <linearGradient id="insert" x2="1" y2="1" gradientUnits="objectBoundingBox">
+            <stop stop-color="#fff9e8"/><stop offset="1" stop-color="#e4cda5"/>
+          </linearGradient>
+          <radialGradient id="seal-color" cx=".34" cy=".24" r=".78">
+            <stop stop-color="#bb6b6c"/><stop offset=".53" stop-color="#8d3d4b"/><stop offset="1" stop-color="#4c1c29"/>
+          </radialGradient>
+          <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+            <path d="M0 0v4" stroke="#f4cfaa" stroke-opacity=".17"/>
+          </pattern>
+        </defs>
+        <g fill="none" stroke="#aa815b" stroke-width=".7">
+          <ellipse cx="200" cy="127" rx="192" ry="108" stroke-dasharray="1 5"/>
+          <path d="M15 143h18m334 0h18M26 133v20m348-20v20M127 22h-15m176 0h-15M83 226h16m202 0h16"/>
+        </g>
+        <g color="#a67b54">
+          <use href="#spark" x="32" y="45" width="15" height="15"/>
+          <use href="#spark" x="351" y="39" width="12" height="12"/>
+          <use href="#spark" x="55" y="195" width="7" height="7"/>
+          <use href="#spark" x="345" y="203" width="9" height="9"/>
+          <use href="#spark" x="195" y="233" width="10" height="10"/>
+        </g>
+        <path d="M61 125h278v94H61z" fill="#452230" opacity=".16" style="filter:blur(9px)"/>
+        <g transform="rotate(-8 200 116)">
+          <path d="M87 40h219v153H87z" fill="url(#insert)" stroke="#a47a55" stroke-width=".8"/>
+          <path d="M93 46h207v141H93z" fill="none" stroke="#b69466" stroke-width=".6"/>
+          <path d="M97 50h199v133H97z" fill="none" stroke="#b69466" stroke-width=".4"/>
+          <use href="#spark" x="189" y="54" width="13" height="13" color="#9c734c"/>
+        </g>
+        <path d="M52 67h296v149H52z" fill="url(#env-paper)" stroke="#613340" stroke-width="1.2"/>
+        <path d="M52 67h296v149H52z" fill="url(#hatch)"/>
+        <path d="m52 215 133-99q15-11 30 0l133 99" fill="#371320" fill-opacity=".16" stroke="#c5968c" stroke-opacity=".71" stroke-width=".85"/>
+        <path d="M58 210V73h284v137Z" fill="none" stroke="#e0b39b" stroke-opacity=".65" stroke-width=".55"/>
+        <g class="envelope-flap">
+          <path d="M52 67h296L214 153q-14 9-28 0Z" fill="#31111c" opacity=".2" transform="translate(0 3)"/>
+          <path d="M52 67h296L214 153q-14 9-28 0Z" fill="url(#env-flap)" stroke="#653342" stroke-width=".9"/>
+          <path d="M64 72h272l-125 79q-11 7-22 0Z" fill="url(#hatch)" stroke="#e7bea5" stroke-opacity=".74" stroke-width=".55"/>
+        </g>
+        <g class="wax">
+          <path d="M201 111c8 1 14 2 19 8s7 11 7 19c0 10-3 14-8 20s-13 8-20 8c-8 0-14-2-20-7s-8-11-8-20c0-8 2-14 7-19 6-6 13-10 23-9Z" fill="#37131e" opacity=".43" transform="translate(1 3)"/>
+          <path d="M201 111c8 1 14 2 19 8s7 11 7 19c0 10-3 14-8 20s-13 8-20 8c-8 0-14-2-20-7s-8-11-8-20c0-8 2-14 7-19 6-6 13-10 23-9Z" fill="url(#seal-color)" stroke="#7c3a46"/>
+          <circle cx="199.5" cy="138.5" r="20" fill="none" stroke="#431a28" stroke-width="1.2"/>
+          <circle cx="199.5" cy="139" r="18.4" fill="none" stroke="#d79481" stroke-opacity=".7" stroke-width=".7"/>
+          <use href="#star" x="185" y="124" width="29" height="29" color="#efbc91"/>
+        </g>
+      </svg>
+    </figure>
+  </template>
+  <script>
+    "use strict";
+
+    const app = document.getElementById("app");
+    const foil = document.getElementById("foil");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const screens = ["cover", "q1", "q2", "q3", "q4", "q5", "q6", "gift", "result"];
+    const escapeNotes = {
+      1: "おや？",
+      2: "指がすべりましたか",
+      3: "このボタン、少し人見知りでして",
+      5: "潔白なので、押せない仕様です",
+      7: "粘りますね",
+      9: "そろそろ信じてみませんか"
+    };
+    const noLabels = ["いいえ", "ほんとうに？", "もう一度お考えを", "トナカイでも可", "……"];
+    const preferences = {
+      q4: {
+        heading: "贈りものでうれしいのは、|どちらですか？",
+        intro: "ここからは、まじめな質問です。",
+        options: [["長く使える “もの”", "jewel"], ["一緒に過ごす “時間”", "hour"], ["どちらも（よくばり）", "star"]]
+      },
+      q5: {
+        heading: "お休みの日、|いちばん行きたいのは？",
+        layout: "days",
+        options: [["温泉でのんびり", "steam"], ["街でお買いもの", "bag"], ["おいしいごはん", "dine"], ["遠くの景色へ", "vista"]]
+      },
+      q6: {
+        heading: "アクセサリーを選ぶなら？",
+        layout: "metals",
+        options: [["ゴールド", "gold"], ["シルバー", "silver"], ["どちらも", "mixed"]]
+      }
+    };
+
+    let answers = {};
+    let giftIndex = null;
+    let pendingGift = null;
+    let screen = "cover";
+    let phase = "";
+    let escapes = 0;
+    let noCount = 0;
+    let nextHoverAt = 0;
+    let blockRunnerClick = false;
+    let transitionTimer;
+    let foilTimer;
+    let busy = false;
+
+    function escapeHTML(value) {
+      const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(value).replace(/[&<>"']/g, character => entities[character]);
+    }
+
+    function giftDescription(gift) {
+      return escapeHTML(gift.description.replace(/\{FROM\}/g, () => CONFIG.from));
+    }
+
+    const name = escapeHTML(CONFIG.name);
+    const from = escapeHTML(CONFIG.from);
+
+    function icon(id, className = "") {
+      return `<svg class="${className}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
+    }
+
+    function action(label, command, classes = "", arrow = false) {
+      return `<button type="button" class="action ${classes}" data-action="${command}">${label}${arrow ? icon("arrow", "arrow") : ""}</button>`;
+    }
+
+    function ph(text) {
+      return text.split("<br>").map(line => line.includes("|")
+        ? line.split("|").map(part => `<span class="ph">${part}</span>`).join("")
+        : line).join("<br>");
+    }
+
+    function heading(label, title, tag = "h2", intro = "") {
+      return `<p class="kicker" lang="en">${label}</p>
+        <div class="flourish">${icon("spark")}</div>
+        ${intro ? `<p class="question-intro">${intro}</p>` : ""}
+        <${tag} id="screen-title" tabindex="-1">${ph(title)}</${tag}>`;
+    }
+
+    function question(title, content, intro = "") {
+      const number = screen.slice(1).padStart(2, "0");
+      return heading(`No. ${number} / 06`, title, "h2", intro) + content;
+    }
+
+    function cover() {
+      return `${heading("A Private Invitation", `${name} さまへ`, "h1")}
+        <p class="body-copy">${ph("いくつかの質問にお答えいただくと、|ささやかな贈りものを|ご用意しております。")}</p>
+        ${document.getElementById("envelope").innerHTML}
+        <div class="actions">${action("封を開ける", "open", "", true)}</div>
+        <p class="cover-detail" lang="en">${escapeHTML(CONFIG.occasion)}</p>`;
+    }
+
+    function firstQuestion() {
+      return question(`まず確認です。<br>${from}のこと、|好きですか？`,
+        `<div class="actions">
+          ${action("好き", "like")}
+          ${action("大好き", "love", "secondary")}
+        </div>
+        <p class="reaction" role="status"></p>`);
+    }
+
+    function secondQuestion() {
+      if (phase === "certificate") {
+        return question("潔白証明書", `<div class="certificate">
+          <p class="cert-name">${from} 殿</p>
+          <p>上記の者、浮気の事実は<br>一切ないことを証明します。</p>
+          <p class="micro">発行: ${name}さま（ご本人の意思により）</p>
+          <span class="stamp" aria-hidden="true">証明</span>
+        </div>
+        <div class="actions">${action("次へ", "next", "", true)}</div>`);
+      }
+
+      return question(`正直にお答えください。<br>${from}の浮気を、|疑っていますか？`,
+        `<div class="actions">${action("信じている", "trust")}</div>
+        <div class="escape-stage">
+          <div class="runner">
+            ${action("疑っている", "runner", "secondary")}
+            <span class="runner-note" role="status"></span>
+          </div>
+        </div>`);
+    }
+
+    function thirdQuestion() {
+      if (phase === "accepted") {
+        return question("ご快諾、|ありがとうございます。<br>記録いたしました。",
+          `<p class="body-copy">（${from}が喜んでいます）</p>
+          <div class="actions">${action("次へ", "next", "", true)}</div>`);
+      }
+
+      return question("クリスマスに、<br>サンタの衣装を|着てくれますか？",
+        `<div class="actions santa-actions">
+          ${action("はい", "yes", "yes")}
+          ${action("いいえ", "no", "secondary no")}
+        </div>`);
+    }
+
+    function preferenceQuestion() {
+      const { heading: title, intro, options, layout = "" } = preferences[screen];
+      const choices = options.map(([label, motif], index) => {
+        const visual = layout === "metals" ? `<span class="swatch ${motif}" aria-hidden="true"></span>` : icon(motif);
+        return `<button type="button" class="choice" data-action="preference" data-index="${index}">
+          ${visual}<span>${label}</span>${icon("arrow", "arrow")}
+        </button>`;
+      }).join("");
+      return question(title, `<div class="choices ${layout}">${choices}</div>`, intro);
+    }
+
+    function catalog() {
+      if (phase === "confirm") {
+        const gift = CONFIG.gifts[pendingGift];
+        return `${heading("Gift Selection", `“${escapeHTML(gift.title)}”<br>でよろしいですか？`)}
+          <p class="body-copy confirm-note">${giftDescription(gift)}</p>
+          <div class="actions">
+            ${action("これにする", "confirm", "", true)}
+            ${action("選び直す", "reselect", "secondary")}
+          </div>`;
+      }
+
+      const cards = CONFIG.gifts.map((gift, index) => {
+        const motif = ["bag", "jewel", "moon", "star"].includes(gift.motif) ? gift.motif : "star";
+        return `<button type="button" class="gift-card" data-action="gift" data-index="${index}">
+          <span class="gift-motif">${icon(motif)}</span>
+          <span class="gift-text">
+            <span class="gift-note" lang="fr">${escapeHTML(gift.note)}</span>
+            <span class="gift-title">${escapeHTML(gift.title)}</span>
+            <span class="gift-description">${giftDescription(gift)}</span>
+          </span>
+          ${icon("arrow", "arrow")}
+        </button>`;
+      }).join("");
+
+      return `<div class="gift-heading">${heading("The Gift Catalogue", `<span>${name}さま専用</span><span>ギフトカタログ</span>`)}</div>
+        <p class="body-copy">${ph("お好きなものを、|おひとつお選びください。")}</p>
+        <div class="gift-list">${cards}</div>`;
+    }
+
+    function result() {
+      const gift = CONFIG.gifts[giftIndex ?? 0];
+      const title = escapeHTML(gift.title);
+      return `<p class="kicker" lang="en">Gift Ticket</p>
+        <div class="flourish">${icon("spark")}</div>
+        <div class="ticket">
+          <div class="ticket-face">
+            ${icon("star")}
+            <p class="occasion" lang="en">${escapeHTML(CONFIG.occasion)}</p>
+            <h2 id="screen-title" tabindex="-1">${title}</h2>
+            <p class="ticket-name">${name}さま</p>
+          </div>
+          <div class="ticket-stub">
+            <span class="serial" lang="en">No. ${escapeHTML(CONFIG.ticketNo)}</span>
+            <span class="micro">有効期限: ずっと</span>
+            <span class="micro">発行: ${from}</span>
+          </div>
+        </div>
+        <blockquote class="letter">
+          <p>${escapeHTML(CONFIG.message)}</p>
+          <footer>${from}より</footer>
+        </blockquote>
+        <div class="actions">
+          ${action(`LINE で${from}に送る`, "share", "", true)}
+          ${action("もう一度はじめから", "restart", "secondary")}
+        </div>
+        <p class="micro share-note"><span>この画面をスクリーンショットして</span><span>送っても大丈夫です。</span></p>`;
+    }
+
+    const renderScreen = {
+      cover,
+      q1: firstQuestion,
+      q2: secondQuestion,
+      q3: thirdQuestion,
+      q4: preferenceQuestion,
+      q5: preferenceQuestion,
+      q6: preferenceQuestion,
+      gift: catalog,
+      result
+    };
+
+    function celebrate() {
+      if (reducedMotion.matches) return;
+      const pieces = document.createDocumentFragment();
+      for (let index = 0; index < 32; index += 1) {
+        const fleck = document.createElement("i");
+        fleck.style.setProperty("--x", `${Math.random() * 100}%`);
+        fleck.style.setProperty("--size", `${2 + Math.random() * 5}px`);
+        fleck.style.setProperty("--duration", `${1.35 + Math.random() * 1.25}s`);
+        fleck.style.setProperty("--delay", `${Math.random() * .49}s`);
+        fleck.style.setProperty("--drift", `${Math.random() * 120 - 60}px`);
+        pieces.append(fleck);
+      }
+      foil.replaceChildren(pieces);
+      foilTimer = window.setTimeout(() => foil.replaceChildren(), 3200);
+    }
+
+    function show(nextScreen, { subview = "", updateHash = true, focus = true } = {}) {
+      window.clearTimeout(transitionTimer);
+      window.clearTimeout(foilTimer);
+      foil.replaceChildren();
+      screen = nextScreen;
+      phase = subview;
+      busy = false;
+      escapes = 0;
+      noCount = 0;
+      nextHoverAt = 0;
+      blockRunnerClick = false;
+
+      app.innerHTML = `<section class="sheet ${screen}" aria-labelledby="screen-title">${renderScreen[screen]()}</section>`;
+      if (updateHash) {
+        const url = new URL(window.location.href);
+        url.hash = screen === "cover" ? "" : screen;
+        window.history.replaceState(null, "", url.href);
+      }
+      window.scrollTo(0, 0);
+      if (focus) document.getElementById("screen-title").focus({ preventScroll: true });
+      if (screen === "result") celebrate();
+    }
+
+    function syncHash(focus) {
+      const target = window.location.hash.slice(1).toLowerCase();
+      show(screens.includes(target) ? target : "cover", { updateHash: false, focus });
+    }
+
+    function overlaps(box, rect, gap) {
+      return box.left < rect.right + gap && box.right > rect.left - gap &&
+             box.top < rect.bottom + gap && box.bottom > rect.top - gap;
+    }
+
+    function reposition(runner, point) {
+      const stage = runner.parentElement.getBoundingClientRect();
+      const current = runner.getBoundingClientRect();
+      const buttonHeight = runner.querySelector("button").offsetHeight;
+      const viewport = window.visualViewport;
+      const viewWidth = document.documentElement.clientWidth;
+      const viewHeight = viewport ? viewport.height : window.innerHeight;
+      const width = runner.offsetWidth;
+      const height = buttonHeight + 58;
+      const edge = 14;
+      const near = point || { x: current.left + current.width / 2, y: current.top + buttonHeight / 2 };
+      const keepClear = [app.querySelector('[data-action="trust"]'), document.getElementById("screen-title")]
+        .map(element => element.getBoundingClientRect());
+      const options = [];
+      for (let row = 0; row <= 7; row += 1) {
+        for (let column = 0; column <= 2; column += 1) {
+          const left = edge + Math.max(0, viewWidth - width - edge * 2) * (column / 2);
+          const top = edge + Math.max(0, viewHeight - height - edge * 2) * (row / 7);
+          const box = { left, top, right: left + width, bottom: top + height };
+          if (keepClear.some(rect => overlaps(box, rect, 8))) continue;
+          const distance = Math.hypot(left + width / 2 - near.x, top + buttonHeight / 2 - near.y);
+          options.push({ left, top, distance });
+        }
+      }
+      if (!options.length) return;
+      const far = options.filter(option => option.distance > 170);
+      const pool = far.length ? far : options.sort((a, b) => b.distance - a.distance).slice(0, 3);
+      const destination = pool[Math.floor(Math.random() * pool.length)];
+      const tilt = reducedMotion.matches ? 0 : (Math.random() * 10 - 5).toFixed(1);
+      runner.classList.add("loose");
+      runner.style.left = `${destination.left - stage.left}px`;
+      runner.style.top = `${destination.top - stage.top}px`;
+      runner.style.transform = `rotate(${tilt}deg)`;
+    }
+
+    function flee(button, point) {
+      if (escapes >= 10) return;
+      escapes += 1;
+      nextHoverAt = performance.now() + (reducedMotion.matches ? 110 : 300);
+      const runner = button.parentElement;
+      const note = runner.querySelector(".runner-note");
+      if (escapes === 10) {
+        button.textContent = "信じている";
+        button.classList.remove("secondary");
+        note.textContent = "";
+        runner.classList.remove("loose");
+        runner.style.left = "";
+        runner.style.top = "";
+        runner.style.transform = "";
+        return;
+      }
+
+      reposition(runner, point);
+      if (escapeNotes[escapes]) note.textContent = escapeNotes[escapes];
+    }
+
+    function onRunnerPress(event) {
+      const button = event.target.closest('[data-action="runner"]');
+      if (!button) return;
+      blockRunnerClick = escapes < 10;
+      if (!blockRunnerClick) return;
+      event.preventDefault();
+      const contact = event.changedTouches ? event.changedTouches[0] : event;
+      flee(button, { x: contact.clientX, y: contact.clientY });
+    }
+
+    if ("PointerEvent" in window) {
+      app.addEventListener("pointerdown", onRunnerPress);
+    } else {
+      app.addEventListener("touchstart", onRunnerPress, { passive: false });
+      app.addEventListener("mousedown", onRunnerPress);
+    }
+
+    app.addEventListener("focusin", event => {
+      const button = event.target.closest('[data-action="runner"]');
+      if (button) flee(button);
+    });
+
+    function onRunnerMove(event) {
+      if (screen !== "q2" || phase || escapes >= 10 || performance.now() < nextHoverAt) return;
+      if (event.pointerType && event.pointerType !== "mouse") return;
+      const button = app.querySelector('[data-action="runner"]');
+      const bounds = button.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event;
+      const margin = 15;
+      if (x > bounds.left - margin && x < bounds.right + margin &&
+          y > bounds.top - margin && y < bounds.bottom + margin) {
+        flee(button, { x, y });
+      }
+    }
+    app.addEventListener("PointerEvent" in window ? "pointermove" : "mousemove", onRunnerMove);
+    window.addEventListener("resize", () => {
+      const runner = app.querySelector(".runner.loose");
+      if (runner) reposition(runner);
+    });
+
+    function shrinkNo(button) {
+      noCount += 1;
+      const controls = button.parentElement;
+      const yes = controls.querySelector(".yes");
+      const last = noCount === noLabels.length;
+      yes.style.setProperty("--yes-width", `${last ? 100 : 82 + noCount * 3}%`);
+      yes.style.setProperty("--yes-height", last ? "clamp(102px, 23dvh, 190px)" : `${49 + noCount * 13}px`);
+      yes.style.setProperty("--yes-size", last ? "clamp(2.2rem, 11vw, 3.6rem)" : `${1 + noCount * .17}rem`);
+      if (last) {
+        button.classList.add("vanish");
+        button.disabled = true;
+        yes.focus({ preventScroll: true });
+        transitionTimer = window.setTimeout(() => { button.hidden = true; }, reducedMotion.matches ? 0 : 270);
+        return;
+      }
+      button.textContent = noLabels[noCount];
+      button.style.setProperty("--no-width", `${100 - noCount * 15}%`);
+      button.style.setProperty("--no-height", `${49 - noCount * 5}px`);
+      button.style.setProperty("--no-size", `${.92 - noCount * .078}rem`);
+    }
+
+    function trust() {
+      answers.q2 = "信じている";
+      show("q2", { subview: "certificate" });
+    }
+
+    function share() {
+      const gift = CONFIG.gifts[giftIndex ?? 0];
+      const summary = [
+        `${CONFIG.name}から${CONFIG.from}へ`,
+        `選んだギフト: ${gift.title}`,
+        `うれしい贈りもの: ${answers.q4 ?? "未回答"}`,
+        `休日に行きたいところ: ${answers.q5 ?? "未回答"}`,
+        `アクセサリー: ${answers.q6 ?? "未回答"}`,
+        `サンタ衣装: ${answers.q3 ?? "はい"}`,
+        `浮気: ${answers.q2 ?? "信じている"}`
+      ].join("\n");
+      window.location.assign(`https://line.me/R/share?text=${encodeURIComponent(summary)}`);
+    }
+
+    const commands = {
+      open() {
+        busy = true;
+        app.querySelector(".cover").classList.add("opening");
+        transitionTimer = window.setTimeout(() => show("q1"), reducedMotion.matches ? 40 : 630);
+      },
+      like() { answerFirst("好き", "存じております。"); },
+      love() { answerFirst("大好き", "こちらこそ。"); },
+      trust,
+      runner(button, event) {
+        if (blockRunnerClick && event.detail !== 0) return;
+        if (escapes < 10) {
+          flee(button);
+          return;
+        }
+        trust();
+      },
+      yes() {
+        answers.q3 = "はい";
+        show("q3", { subview: "accepted" });
+      },
+      no: shrinkNo,
+      next() { show(screen === "q2" ? "q3" : "q4"); },
+      preference(button) {
+        answers[screen] = preferences[screen].options[Number(button.dataset.index)][0];
+        show(screen === "q6" ? "gift" : `q${Number(screen.slice(1)) + 1}`);
+      },
+      gift(button) {
+        pendingGift = Number(button.dataset.index);
+        show("gift", { subview: "confirm" });
+      },
+      reselect() {
+        const previous = pendingGift;
+        pendingGift = null;
+        show("gift");
+        app.querySelector(`[data-action="gift"][data-index="${previous}"]`).focus();
+      },
+      confirm() {
+        giftIndex = pendingGift;
+        pendingGift = null;
+        show("result");
+      },
+      share,
+      restart() {
+        answers = {};
+        giftIndex = null;
+        pendingGift = null;
+        show("cover");
+      }
+    };
+
+    function answerFirst(choice, reaction) {
+      busy = true;
+      answers.q1 = choice;
+      app.querySelector(".reaction").textContent = reaction;
+      transitionTimer = window.setTimeout(() => show("q2"), 850);
+    }
+
+    app.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
+      if (button && !busy) commands[button.dataset.action](button, event);
+    });
+    window.addEventListener("hashchange", () => syncHash(true));
+    syncHash(false);
+  </script>
+</body>
+</html>

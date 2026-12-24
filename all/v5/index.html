@@ -1,0 +1,2623 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#241117">
+  <meta property="og:title" content="あきちゃんへ">
+  <meta property="og:description" content="Merry Christmas">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://nyamashita-ctrl.github.io/xmas-invitation-k7m2/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="625">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="icon-64.png">
+  <title>あきちゃんへ</title>
+  <script>
+    const CONFIG = {
+      name: "あきちゃん",
+      from: "のんちゃん",
+      ticketLabel: "Christmas Gift Ticket",
+      occasion: "Merry Christmas",
+      ticketNo: "0001",
+      notifyUrl: "https://script.google.com/macros/s/AKfycbxRdLf9Tx-LvSfus4W5FKLGTTRC7o0FXtADgPXMNBTo41zFMj5v_7xP1iwA93uaOi05iQ/exec",
+      race: {
+        title: "第1回 あきちゃん杯",
+        subtitle: "クリスマス記念",
+        distance: 1225,
+        weather: "雪",
+        going: "ふわふわ",
+        winner: "bag",
+        carrier: "love"
+      },
+      horses: [
+        { id: "snack",    no: 1, name: "ウマイボーイ",         odds: "120.5",    mark: "",  note: "うまい棒。|とにかく軽い。折れやすい。",
+          bonus: "おまけ: うまい棒も、|ほんとにつけます。" },
+        { id: "jewel",    no: 2, name: "ジュウマンカラット",   odds: "3.4",      mark: "○", note: "10万円級のアクセサリー。|まぶしい。絡まりやすい。",
+          bonus: "ジュウマンカラットは、|次走に期待。" },
+        { id: "coupon",   no: 3, name: "ツボオシテイオー",     odds: "999.9",    mark: "",  note: "マッサージ券（手書き）。|有効期限に不安。",
+          bonus: "おまけ: マッサージは、|いつでもやります。" },
+        { id: "reindeer", no: 4, name: "トナカイニナルヨ",     odds: "25.0",     mark: "",  note: "主催者がトナカイになる。|サンタとはぐれがち。",
+          bonus: "おまけ: トナカイのコスプレは、|責任をもってやります。" },
+        { id: "pledge",   no: 5, name: "ゲンチイタダキ",       odds: "8.8",      mark: "▲", note: "サンタコスの言質。|すでに満足している。",
+          bonus: "なお、サンタコスの言質は|すでにいただいています。" },
+        { id: "secret",   no: 6, name: "アダルトオモチャーノ", odds: "非公開",   mark: "",  note: "大人のおもちゃ。|放送に不安。",
+          bonus: "アダルトオモチャーノについては、|個別にご相談ください。" },
+        { id: "love",     no: 7, name: "アイガヘビーキュウ",   odds: "測定不能", mark: "",  note: "主催者の愛。|とにかく重い。",
+          bonus: "なお、アイガヘビーキュウは|毎日お支払い済みです。" },
+        { id: "bag",      no: 8, name: "ロエベノカゴバッグ",   odds: "1.0",      mark: "◎", note: "かごバッグ。|足がない。", bonus: "" }
+      ],
+      prize: {
+        ticketTitle: "ロエベのカゴバッグ",
+        ticketNote: "第1回 あきちゃん杯 優勝記念",
+        handover: "引き換えは、手渡しで。"
+      },
+      message: "いつも不安にさせちゃって\nほんとにごめんね🥺\n\nあきちゃんのこと\n本当に本当に大好きだよ\n忙しくて連絡や電話が\n遅くなっちゃう日も\nあきちゃんへの気持ちは\n変わらないからね\n\n軽井沢の2日間\nずっと一緒にいられて\n俺はほんとにすごく幸せだった！\n\n不安にさせないように\nこれからも「好き」は\nちゃんと伝えていくね❤️"
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Shippori+Mincho:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --cream: #f7eedc;
+      --muted: rgba(247,238,220,.78);
+      --gold: #e9c98d;
+      --edge: rgba(233,201,141,.55);
+      --glow: 0 0 18px rgba(233,201,141,.35);
+      --red: linear-gradient(#b8242c, #8c141c);
+      --glass: rgba(34,22,30,.52);
+      --ease: cubic-bezier(.22,.61,.36,1);
+      --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+      --latin: "Cormorant Garamond", Georgia, serif;
+      --shade: 0 1px 12px rgba(20,10,20,.55);
+      --width: 430px;
+      --gutter: 24px;
+      --top: env(safe-area-inset-top, 0px);
+      --bottom: env(safe-area-inset-bottom, 0px);
+      --left: env(safe-area-inset-left, 0px);
+      --right: env(safe-area-inset-right, 0px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { background: #24161e; }
+    body { margin: 0; color: var(--cream); font: 500 16px/1.8 var(--serif); text-shadow: var(--shade); }
+    h1, h2, h3, p, blockquote { margin: 0; }
+    h1, h2, .headline { font-size: 30px; line-height: 1.4; letter-spacing: .04em; font-weight: 700; }
+    h3, .large { font-size: 20px; line-height: 1.4; }
+    a, button { color: inherit; font: inherit; text-shadow: inherit; -webkit-tap-highlight-color: transparent; }
+    button { border: 0; background: none; padding: 0; cursor: pointer; touch-action: manipulation; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    #screen-title:focus, #gate-title:focus { outline: none; }
+    .fine { font-size: 13px; color: var(--muted); }
+    .latin { font: italic 500 20px/1.4 var(--latin); letter-spacing: .09em; }
+    .ph { display: inline-block; max-width: 100%; }
+    .emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+    .ribbon { display: block; width: min(55%, 235px); height: 25px; margin: 5px auto; color: var(--gold); }
+    .glass { background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(10px); border-radius: 14px; }
+
+    .gate {
+      position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; text-align: center;
+      background: rgba(24,15,27,.46); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      transition: opacity 600ms var(--ease);
+    }
+    .gate.open { opacity: 0; pointer-events: none; }
+    .gate-inner {
+      --key: clamp(52px, 10svh, 68px);
+      width: min(100%, var(--width)); display: grid; justify-items: center;
+      padding: calc(var(--top) + 16px) var(--gutter) calc(var(--bottom) + 16px);
+    }
+    .gate-lock { width: 40px; height: 48px; color: var(--gold); overflow: visible; filter: drop-shadow(0 0 9px rgba(233,201,141,.35)); }
+    .gate-lock .shackle { transform-box: view-box; transform-origin: 34px 23px; transition: transform 350ms var(--ease); }
+    .gate.solved .shackle { transform: translateY(-4px) rotate(32deg); }
+    .gate .headline { margin-top: 8px; }
+    .gate-dots { display: flex; gap: 16px; margin-top: 14px; }
+    .gate-dots i { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--gold); transition: background 120ms linear; }
+    .gate-dots i.on { background: var(--gold); box-shadow: var(--glow); }
+    .gate-note { min-height: 1.8em; margin-top: 6px; }
+    .gate-keys { display: grid; grid-template-columns: repeat(3, var(--key)); gap: 10px 24px; margin-top: 4px; }
+    .gate-keys button {
+      width: var(--key); height: var(--key); border-radius: 50%; background: var(--glass); border: 1px solid var(--edge);
+      font: italic 500 30px/1 var(--latin); transition: transform 100ms var(--ease), filter 100ms var(--ease);
+    }
+    .gate-keys button:active { transform: scale(.94); filter: brightness(1.5); }
+    .gate-keys .gate-delete { grid-column: 3; background: none; border-color: transparent; font: 500 13px/1 var(--serif); }
+    .gate-keys [data-key="0"] { grid-column: 2; }
+
+    .scene { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .scene-inner { position: absolute; inset: 0; max-width: var(--width); margin-inline: auto; overflow: hidden; }
+    .photo, .scene-inner::after, .race-media, .race-media img, .race-media video, .race-media::after {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .photo { background: center 60% / cover no-repeat; opacity: 0; }
+    .photo.current { opacity: 1; transition: opacity 400ms var(--ease); }
+    .scene-outer .photo { filter: blur(24px) brightness(.54); scale: 1.13; }
+    .scene-inner::after, .race-media::after {
+      content: ""; background: linear-gradient(rgba(24,15,27,.42), transparent 44%, transparent 62%, rgba(24,15,27,.6));
+    }
+    .scene-inner::after { z-index: 1; }
+    .snow, .foil { position: fixed; inset: 0; width: min(100%, var(--width)); height: 100%; margin-inline: auto; pointer-events: none; }
+    .snow { z-index: 2; }
+    .foil { z-index: 8; overflow: hidden; }
+    .foil i { position: absolute; left: var(--x); top: -12px; width: var(--size); height: calc(var(--size) * 1.5); background: var(--gold); animation: confetti var(--duration) var(--delay) linear both; }
+    .foil i:nth-child(even) { background: var(--cream); }
+    @keyframes confetti { to { transform: translate(var(--drift), 95svh) rotate(420deg); opacity: 0; } }
+
+    #frame { position: relative; z-index: 3; width: min(100%, var(--width)); margin-inline: auto; text-align: center; }
+    .nav, .bet-dock { position: fixed; width: min(100%, var(--width)); left: 50%; translate: -50% 0; }
+    .nav {
+      z-index: 10; top: 0; padding: var(--top) max(14px, var(--right)) 0 max(14px, var(--left));
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+    .nav button { pointer-events: auto; }
+    .nav .sound-toggle { margin-left: auto; }
+    .text-button { min-height: 44px; min-width: 44px; padding: 0 7px; font-size: 13px; }
+    .action {
+      width: 100%; max-width: 340px; min-height: 60px; padding: 5px 10px; margin-inline: auto;
+      display: flex; justify-content: center; align-items: center; text-decoration: none;
+      background: var(--red); border: 1.5px solid var(--gold); border-radius: 999px;
+      font-size: 20px; font-weight: 700; line-height: 1.4;
+      box-shadow: inset 0 1.5px 0 rgba(255,255,255,.35), var(--glow);
+      transition: transform 100ms var(--ease), filter 100ms var(--ease);
+    }
+    .action:active { transform: scale(.98); filter: brightness(.88); }
+    .actions { display: grid; gap: 14px; width: 100%; max-width: 340px; margin-inline: auto; }
+    .screen {
+      position: relative; padding: calc(var(--top) + 56px) max(var(--right), var(--gutter)) calc(var(--bottom) + 24px) max(var(--left), var(--gutter));
+      animation: arrive 320ms var(--ease) backwards;
+    }
+    @keyframes arrive { from { opacity: 0; transform: translateY(8px); } }
+    .portrait-screen { height: 100svh; display: flex; flex-direction: column; }
+    .cover { padding-top: calc(var(--top) + clamp(56px, 7.3svh, 100px)); }
+    .cover .body-copy { margin-top: 10px; }
+    .cover-controls { width: 100%; margin: auto auto clamp(0px, 5.5svh, 56px); }
+    .cover-sound { margin-top: 4px; }
+    .question { overflow: clip; }
+    .question .question-intro { line-height: 1.5; }
+    .question h2 { margin-top: 4px; }
+    .question-footer { margin-top: auto; position: relative; }
+    .question-footer .reaction { min-height: 21px; margin-top: 6px; line-height: 1.55; }
+    .q1, .q2, .q3 { padding-bottom: calc(var(--bottom) + clamp(10px, 4svh, 45px)); }
+    .choice { position: relative; }
+    .choice .action { position: relative; }
+    .split { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .split .action { min-width: 0; padding-inline: 2px; }
+    .typing > span::after { content: ""; display: inline-block; height: 1em; border-left: 1px solid; vertical-align: -.14em; margin-left: 2px; }
+    .hold-ring { position: absolute; inset: 3px 5px; width: calc(100% - 10px); height: calc(100% - 6px); pointer-events: none; overflow: visible; }
+    .hold-ring rect { fill: none; stroke: var(--cream); stroke-width: 2px; stroke-dasharray: 100; stroke-dashoffset: 100; vector-effect: non-scaling-stroke; }
+    .snow-cap { position: absolute; inset: -8px -3px 0; pointer-events: none; background: linear-gradient(#fff, #d7dbe8); clip-path: polygon(1% 90%, 5% 59%, 13% 42%, 23% 47%, 35% 20%, 47% 32%, 61% 10%, 73% 34%, 83% 26%, 93% 57%, 99% 91%, 95% 100%, 5% 100%); }
+    .ice { position: absolute; inset: 0; pointer-events: auto; border-radius: 999px; border: 3px solid #ecf7ff; background: linear-gradient(65deg, transparent 37%, #effaff 37.4%, transparent 38.2%), linear-gradient(125deg, transparent 62%, #effaff 62.4%, transparent 63%), rgba(173,217,253,.52); }
+    .reindeer-carry { position: absolute; width: 72px; height: 72px; border: 1.5px solid var(--gold); border-radius: 50%; right: 4px; top: -6px; pointer-events: none; }
+    .slot-window { display: block; height: 28px; overflow: hidden; }
+    .slot-strip { display: grid; grid-auto-rows: 28px; justify-items: center; }
+
+    .errors { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; background: rgba(20,10,20,.42); }
+    .error-stack { width: min(calc(100% - 60px), 326px); display: grid; }
+    .error-window { grid-area: 1 / 1; position: relative; overflow: hidden; text-align: left; box-shadow: var(--glow); background: rgba(34,22,30,.88); translate: var(--offset) var(--offset); animation: pop 200ms var(--ease) both; }
+    .error-title { padding: 5px 12px; border-bottom: 1px solid var(--edge); color: var(--cream); }
+    .error-title span { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; background: var(--red); }
+    .error-copy { padding: 12px 15px 0; }
+    .error-window .action { min-height: 44px; width: auto; min-width: 76px; margin: 10px 12px 12px auto; font-size: 16px; }
+    @keyframes pop { from { opacity: 0; transform: scale(.93); } }
+
+    .centered { justify-content: center; gap: 14px; }
+    .certificate { text-align: left; position: relative; padding: 20px 16px 66px; }
+    .certificate p + p { margin-top: 8px; }
+    .certificate h2 { text-align: center; font-size: 20px; margin-bottom: 12px; }
+    .stamp {
+      display: inline-grid; place-items: center; position: absolute; right: 13px; bottom: 11px;
+      min-width: 54px; height: 54px; border: 2px solid currentColor; border-radius: 50%;
+      color: #ffa5a0; font-size: 20px; font-weight: 700; rotate: -13deg;
+      animation: imprint 200ms var(--ease) both;
+    }
+    @keyframes imprint { from { opacity: 0; scale: 1.6; } }
+    .accepted { padding-top: calc(var(--top) + 104px); gap: 8px; }
+    .accepted > .actions { margin-top: auto; margin-bottom: clamp(10px, 4svh, 45px); }
+    .prelude { gap: clamp(5px, 1.4svh, 15px); }
+    .prelude .ribbon { margin-block: 0; }
+    .prelude > .actions { margin-top: auto; }
+    .lineup-faces { list-style: none; margin: auto; padding: 0; display: grid; grid-template-columns: repeat(4, 64px); gap: 7px clamp(3px, 1.5vw, 13px); }
+    .lineup-faces li { position: relative; width: 64px; height: 64px; }
+    .lineup-faces img { width: 100%; height: 100%; object-fit: cover; border: 1.5px solid var(--gold); border-radius: 50%; }
+    .bib { display: inline-grid; min-width: 21px; height: 22px; place-items: center; background: var(--cream); color: #2c1e23; text-shadow: none; border-radius: 5px; font-size: 13px; font-weight: 700; line-height: 1; }
+    .lineup-faces .bib { position: absolute; right: 0; bottom: 0; }
+    .entry-details { margin: 6px 0 16px; }
+    .entries { display: grid; gap: 7px; }
+    .race-entry {
+      display: grid; grid-template-columns: 56px 21px minmax(0,1fr) auto; gap: 6px; align-items: center;
+      position: relative; width: 100%; min-height: 64px; padding: 3px 7px 3px 3px; text-align: left; line-height: 1.4;
+    }
+    .race-entry img, .wager-selection img { width: 56px; height: 56px; object-fit: cover; border-radius: 11px; }
+    .entry-copy strong { display: block; font-weight: 700; }
+    .entry-copy .fine { display: block; line-height: 1.4; }
+    .note-line { display: block; }
+    .entry-odds { justify-self: end; white-space: nowrap; }
+    .entry-mark { font-size: 13px; color: var(--gold); }
+    .race-entry[aria-pressed="true"] { padding-block: 14px 7px; background: var(--red); border-color: var(--gold); box-shadow: var(--glow); }
+    .bet-stamp { display: none; position: absolute; top: 0; right: 8px; font-size: 13px; line-height: 1.15; color: var(--gold); }
+    [aria-pressed="true"] > .bet-stamp { display: block; }
+    .entry-note { margin-top: 16px; }
+    .bet-ready .bet { padding-bottom: calc(var(--bottom) + 154px); }
+    .bet-dock { z-index: 9; bottom: 0; border-radius: 14px 14px 0 0; padding: 5px var(--gutter) calc(var(--bottom) + 9px); }
+    .sound-choice { display: flex; justify-content: center; gap: 6px; margin-bottom: 4px; }
+    .sound-choice button { border-radius: 999px; border: 1px solid transparent; }
+    .sound-choice [aria-pressed="true"] { border-color: var(--edge); background: rgba(233,201,141,.14); }
+
+    .payout { min-height: 100svh; }
+    .wager-ticket { position: relative; margin-top: 22px; padding: 24px 12px 12px; text-align: left; }
+    .wager-serial { position: absolute; right: 9px; top: 2px; }
+    .wager-selection { display: flex; align-items: center; gap: 9px; line-height: 1.45; padding-right: 78px; }
+    .wager-stamp { position: absolute; right: 10px; bottom: 5px; rotate: -13deg; font-size: 20px; font-weight: 700; border: 2px solid currentColor; border-radius: 8px; background: rgba(34,22,30,.88); padding: 2px 6px; animation: imprint 200ms var(--ease) both; }
+    .hit-stamp { color: #ffa5a0; }
+    .miss-stamp { color: #d2cbca; }
+    .payout-sequence, .payout-final { margin-top: 22px; }
+    .payout-final .actions { margin-top: 14px; }
+    .payout-prize { font-weight: 700; }
+    .payout-card { padding: 14px 12px; }
+    .payout-bonus { margin-top: 4px; line-height: 1.6; }
+    .lamp { display: inline-block; padding: 2px 12px; border: 1px solid var(--gold); border-radius: 999px; background: var(--red); }
+    .lamp.decided { background: #295442; }
+    .payout-message { margin-top: 5px; min-height: 3.6em; }
+
+    .result { padding: 0; }
+    .result-hero {
+      height: 100svh; display: flex; flex-direction: column; align-items: center;
+      padding: calc(var(--top) + clamp(48px, 7svh, 78px)) max(var(--left), var(--gutter)) calc(var(--bottom) + 24px) max(var(--right), var(--gutter));
+    }
+    .result-hero .large, .result-hero .fine { margin-top: 5px; }
+    .result-hint { margin-top: auto; }
+    .result-hint span { display: block; animation: down-once 900ms var(--ease) 500ms both; }
+    @keyframes down-once { from { translate: 0 -7px; } }
+    .result-details { padding: 24px var(--gutter) calc(var(--bottom) + 24px); background: linear-gradient(transparent, rgba(24,15,27,.76)); }
+    .letter { padding: 28px; text-align: left; line-height: 2; }
+    .letter .gap { height: 1em; }
+    .result-details .fine, .result-details .actions { margin-top: 12px; }
+    #notification:empty { display: none; }
+    .result-details .actions { gap: 4px; }
+
+    .race-media { z-index: 2; transition: opacity 600ms var(--ease); overflow: hidden; background: #24161e; }
+    .race-media img, .race-media video { object-fit: cover; object-position: 50% 60%; }
+    .race-media video { opacity: 0; transition: opacity 180ms var(--ease); }
+    .race-media video.visible { opacity: 1; }
+    .race-media::after { z-index: 3; }
+    .race-live .scene-inner::after, .race-live .snow { display: none; }
+    .race-live, .race-live body { overflow: hidden; }
+    .race { height: 100svh; position: relative; overflow: hidden; transition: opacity 600ms var(--ease); isolation: isolate; }
+    .race.settled, .race-media.settled { opacity: 0; }
+    .race-live .nav { top: calc(var(--top) + 62px); padding-top: 0; }
+    .skip-spacer { height: 44px; }
+    .race #screen-title { font-weight: 700; font-size: 16px; line-height: 1.4; white-space: nowrap; }
+    .race-hud { position: relative; z-index: 2; padding: calc(var(--top) + 18px) max(var(--right), 13px) 0 max(var(--left), 13px); }
+    .broadcast-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 5px; }
+    .broadcast-name { display: flex; align-items: center; gap: 5px; }
+    .broadcast-head .ribbon { width: 95%; height: 18px; }
+    .live { padding: 1px 7px; font: italic 500 13px/1.65 var(--latin); white-space: nowrap; }
+    .live i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; vertical-align: .2em; background: var(--cream); animation: live-dot 1.6s ease-in-out infinite alternate; }
+    @keyframes live-dot { from { opacity: .4; } }
+    .distance { font-size: 16px; text-align: right; white-space: nowrap; }
+    .distance strong { font: italic 500 20px/1 var(--latin); }
+    .rank-tower.faded { opacity: 0; }
+    .rank-tower { transition: opacity 300ms linear; position: absolute; left: max(var(--left), 7px); top: calc(var(--top) + 64px); display: flex; gap: 4px; padding: 4px 5px 4px 6px; border-radius: 10px; background: rgba(34,22,30,.56); }
+    .rank-places { display: grid; grid-auto-rows: 29px; align-items: center; justify-items: center; width: 10px; font: italic 500 13px/1 var(--latin); }
+    .rank-bibs { position: relative; width: 52px; height: 232px; }
+    .rank-row { position: absolute; left: 0; top: 0; height: 29px; display: flex; align-items: center; gap: 4px; transition: transform 380ms var(--ease), opacity 250ms linear; }
+    .rank-row img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 1px solid var(--gold); }
+    .rank-row.chosen .bib { background: var(--gold); box-shadow: var(--glow); }
+    .rank-row.chosen img { border-color: var(--cream); box-shadow: var(--glow); }
+    .rank-row.retired { opacity: .4; }
+    .race-notices { display: grid; justify-items: end; gap: 3px; margin-top: 34px; }
+    .withdrawn, .race-results { padding: 2px 7px; font-size: 13px; }
+    .withdrawn { color: #8c141c; background: var(--cream); border-radius: 5px; text-shadow: none; }
+    .review { position: absolute; left: 50%; top: calc(var(--top) + 110px); translate: -50% 0; font-size: 13px; white-space: nowrap; }
+    .race-bottom {
+      position: absolute; z-index: 2; inset: auto max(13px, var(--right)) calc(var(--bottom) + 10px) max(13px, var(--left));
+      display: grid; gap: 4px; justify-items: center;
+    }
+    .caption-line { width: 100%; min-height: 4.5em; display: grid; place-items: center; padding: 6px 7px; line-height: 1.45; }
+    .caption-line p { animation: caption-in 150ms var(--ease) both; }
+    @keyframes caption-in { from { opacity: 0; } }
+    .skip { justify-self: end; }
+    .race-winner { position: absolute; z-index: 2; top: calc(var(--top) + 196px); left: 0; width: 100%; font-weight: 700; }
+    .race-event { position: absolute; z-index: 1; inset: 0; pointer-events: none; display: grid; place-items: center; }
+    .battery { position: relative; width: 54px; height: 29px; border: 3px solid var(--cream); border-radius: 4px; background: rgba(34,22,30,.56); animation: battery-blink 800ms steps(1) both; }
+    .battery::after { content: ""; position: absolute; top: 5px; left: 100%; width: 7px; height: 12px; background: var(--cream); }
+    @keyframes battery-blink { 25%, 75%, 100% { opacity: 0; } 0%, 50% { opacity: 1; } }
+    .race-flash { animation: flash 120ms linear both; }
+    .race-finish-flash { animation: flash 120ms linear 2 both; }
+    @keyframes flash { from { background: rgba(255,255,255,.86); } to { background: transparent; } }
+    .race-noise { background: repeating-linear-gradient(transparent 0 3px, rgba(250,247,255,.3) 4px 5px), repeating-conic-gradient(rgba(108,62,103,.55) 0% 25%, rgba(28,19,26,.5) 0% 50%) 0 0 / 49px 25px; animation: interference 400ms steps(1) 3 both; }
+    @keyframes interference { 0% { opacity: .72; } 29%, 100% { opacity: 0; } }
+    .race-paused .race * { animation-play-state: paused; }
+
+    @media (max-width: 350px) {
+      h1, h2, .headline { font-size: 26px; }
+      .entry-copy strong { overflow-wrap: anywhere; }
+      .race-entry { grid-template-columns: 56px 21px minmax(0,1fr) auto; gap: 4px; }
+    }
+    @media (max-height: 650px) {
+      .cover { padding-top: calc(var(--top) + 49px); }
+      .cover-controls { margin-bottom: 0; }
+      .question, .prelude { padding-top: calc(var(--top) + 45px); }
+      .prelude { gap: 3px; }
+      .prelude .ribbon { height: 14px; }
+      .prelude .body-copy { line-height: 1.5; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }
+      .snow { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene" aria-hidden="true">
+    <div class="scene-outer"><div class="photo"></div><div class="photo"></div></div>
+    <div class="scene-inner">
+      <div class="photo"></div><div class="photo"></div>
+      <div class="race-media" hidden>
+        <img width="720" height="1280" decoding="async" alt="">
+        <video muted playsinline preload="auto" disablepictureinpicture></video>
+        <video muted playsinline preload="auto" disablepictureinpicture></video>
+      </div>
+    </div>
+  </div>
+  <canvas class="snow" aria-hidden="true"></canvas>
+  <div id="frame">
+    <nav class="nav" aria-label="操作">
+      <button type="button" id="back" class="text-button" hidden>← もどる</button>
+      <button type="button" class="text-button sound-toggle" data-action="toggleSound">♪ <span>音なし</span></button>
+    </nav>
+    <main id="app"></main>
+  </div>
+  <div class="foil" aria-hidden="true"></div>
+  <div class="errors" hidden><div class="error-stack"></div></div>
+  <div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
+    <div class="gate-inner">
+      <svg class="gate-lock" viewBox="0 0 48 58" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path class="shackle" d="M14 26V16a10 10 0 0 1 20 0v10"/>
+        <rect x="6" y="26" width="36" height="28" rx="6"/>
+        <path d="M24 37v7"/>
+      </svg>
+      <p class="headline" id="gate-title" tabindex="-1"></p>
+      <svg class="ribbon" viewBox="0 0 240 32" aria-hidden="true" focusable="false">
+        <path d="M2 4C31 24 66 8 92 15m56 0c26-7 61 9 90-11M117 14C98-3 97 2 98 14c.5 9 12 6 19 1m6-1c19-17 20-12 19 0-.5 9-12 6-19 1m-6 2-15 13 3-7m18-6 15 13-3-7"
+          fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="15" rx="2.5" ry="3.3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      </svg>
+      <p>ふたりの記念日を、<span class="ph">数字 4 けたで。</span></p>
+      <div class="gate-dots" role="img" aria-label="入力 0 けた"><i></i><i></i><i></i><i></i></div>
+      <p class="fine gate-note" role="status"></p>
+      <div class="gate-keys">
+        <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+        <button type="button" data-key="0">0</button><button type="button" class="gate-delete" data-key="delete">けす</button>
+      </div>
+    </div>
+  </div>
+  <script>
+
+    const app = document.getElementById("app");
+    const back = document.getElementById("back");
+    const nav = back.parentElement;
+    const foil = document.querySelector(".foil");
+    const errors = document.querySelector(".errors");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const easing = "cubic-bezier(.22,.61,.36,1)";
+    const storageKey = "akichan-cup-v5";
+
+    const routeOrder = ["cover", "q1", "q2", "certificate", "q3", "accepted", "prelude", "bet", "race", "payout", "result"];
+    const hashes = ["cover", "q1", "q2", "q3", "prelude", "bet", "race", "payout", "result"];
+    const escapeNotes = [
+      "", "怪しくないぞ🥰", "おっと", "このボタン、人見知りなんよ", "逃げ足には自信あるんよ",
+      "潔白だから押せない仕様です", "粘るねえ笑", "あきちゃん、しつこいぞ🥺", "そろそろ信じてみない？",
+      "次で最後ね", "ということで、潔白です🥰"
+    ];
+
+    function newSession() {
+      const random = crypto.getRandomValues(new Uint32Array(4));
+      return {
+        sid: Array.from(random, part => part.toString(16).padStart(8, "0")).join(""),
+        route: "cover",
+        opened: false,
+        q1: null,
+        q2: null,
+        q3: null,
+        stats: { kirai: 0, ayashii: 0, santaNo: 0 },
+        pick: null,
+        bet: null,
+        sound: false,
+        seenRace: false,
+        submissions: 0,
+        jobs: []
+      };
+    }
+
+    function loadSession() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey));
+        if (saved?.sid && routeOrder.includes(saved.route)) {
+          const previousJewelId = ["neck", "lace"].join("");
+          for (const field of ["pick", "bet"]) {
+            if (saved[field] === previousJewelId) saved[field] = "jewel";
+          }
+          saved.sound = saved.sound === true;
+          return saved;
+        }
+      } catch {}
+      return newSession();
+    }
+
+    const gate = document.querySelector(".gate");
+    const gateKey = "akichan-cup-gate";
+    const gateDigest = "2e5ed72b3fb2873db37208e0e498044ec287492b1e5dbb5b239f13d25b6e6109";
+
+    function gatePassed() {
+      try { return sessionStorage.getItem(gateKey) === "1"; } catch { return false; }
+    }
+
+    if (!gatePassed()) {
+      try { sessionStorage.removeItem(storageKey); } catch {}
+    }
+
+    let session = loadSession();
+    let route = session.route;
+    let busy = false;
+    let returning = false;
+    let availableAt = 0;
+    let transitionTimer;
+    let foilTimer;
+
+    function save() {
+      try { sessionStorage.setItem(storageKey, JSON.stringify(session)); } catch {}
+    }
+
+    function escapeHTML(value) {
+      const entities = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(value).replace(/[&<>"']/g, character => entities[character]);
+    }
+
+    const name = escapeHTML(CONFIG.name);
+    const from = escapeHTML(CONFIG.from);
+
+    function emoji(text) {
+      return text.replace(/🥰|🥺|😌|☺️|❤️|🎅/gu, '<span class="emoji">$&</span>');
+    }
+
+
+    function ph(text) {
+      return text.split("<br>").map(line => line.includes("|")
+        ? line.split("|").map(part => `<span class="ph">${emoji(part)}</span>`).join("")
+        : emoji(line)).join("<br>");
+    }
+
+
+    function action(label, command, classes = "") {
+      return `<button type="button" class="action ${classes}" data-action="${command}"><span>${emoji(label)}</span></button>`;
+    }
+
+    function textButton(label, command, classes = "") {
+      return `<button type="button" class="text-button ${classes}" data-action="${command}">${label}</button>`;
+    }
+
+    function ribbon() {
+      return `<svg class="ribbon" viewBox="0 0 240 32" aria-hidden="true" focusable="false">
+        <path d="M2 4C31 24 66 8 92 15m56 0c26-7 61 9 90-11M117 14C98-3 97 2 98 14c.5 9 12 6 19 1m6-1c19-17 20-12 19 0-.5 9-12 6-19 1m-6 2-15 13 3-7m18-6 15 13-3-7"
+          fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="120" cy="15" rx="2.5" ry="3.3" fill="none" stroke="currentColor" stroke-width="1.25"/>
+      </svg>`;
+    }
+
+    function title(text, tag = "h2") {
+      return `<${tag} id="screen-title" tabindex="-1">${ph(text)}</${tag}>`;
+    }
+
+    function portrait(horse) {
+      return `<img src="img/h${horse.no}.webp" width="360" height="360" decoding="async" alt="">`;
+    }
+
+    function buttons(content) {
+      return `<div class="actions">${content}</div>`;
+    }
+
+    function cover() {
+      return `${title(`${name}へ`, "h1")}${ribbon()}
+        <p class="headline">${ph("クリスマス|プレゼントだよ🥰")}</p>
+        <p class="body-copy">${ph("何がもらえるか、|楽しみにしててね。")}</p>
+        <div class="cover-controls">
+          ${action("あける", "open")}
+          ${textButton("♪ 音ありで楽しむ", "toggleSound", "cover-sound")}
+        </div>`;
+    }
+
+    function question(number, text, choices, intro = "") {
+      return `<p class="latin" lang="en">QUESTION ${number} / 3</p>${ribbon()}${intro}${title(text)}
+        <div class="question-footer">${buttons(choices)}<p class="fine reaction" role="status"></p></div>`;
+    }
+
+    function firstQuestion() {
+      return question(1, `まず確認です。<br>${name}は、<br>彼氏（${from}）|のこと|好きですか？`,
+        action("好き", "like") + action("大好き", "love") + action("きらい", "tease"),
+        '<p class="fine question-intro">プレゼントの前に、ちょっとだけ質問です。</p>');
+    }
+
+    function suspectChoice() {
+      return `<div class="choice suspect-choice">${action("怪しいぞ☺️", "suspect")}</div>`;
+    }
+
+    function secondQuestion() {
+      return question(2, `正直に答えてね。<br>彼氏（${from}）|のこと|疑ってますか？`,
+        action("信じてる", "trust") + suspectChoice());
+    }
+
+    function certificate() {
+      const count = session.stats.ayashii;
+      const record = count ? `なお「怪しいぞ」を|${count}回押そうとした|記録が残っています。` : "一発で信じてくれました🥺";
+      return `<div class="certificate glass">
+        ${title("潔白証明書")}
+        <p class="large">${from} 殿</p>
+        <p>${ph("上記の者、浮気の事実は|一切ないことを証明します。")}</p>
+        <p class="fine">発行: ${name}（本人の意思により）</p>
+        <p class="fine">${ph(record)}</p>
+        <span class="stamp">潔白</span>
+      </div>${buttons(action("次へ", "next"))}`;
+    }
+
+    function thirdQuestion() {
+      return question(3, "クリスマス、<br>サンタさんのコスプレ<br>してくれますか？",
+        action("はい", "yes") + `<div class="choice no-choice">${action("いいえ", "no")}</div>`);
+    }
+
+    function accepted() {
+      return `${title("やったああああ🎅<br>言質いただきました。")}
+        <p>（めちゃくちゃ喜んでいます）</p>${buttons(action("次へ", "next"))}`;
+    }
+
+    function horseById(id) {
+      return CONFIG.horses.find(horse => horse.id === id);
+    }
+
+    function bib(horse, classes = "") {
+      return `<span class="bib ${classes}">${horse.no}</span>`;
+    }
+
+    function prelude() {
+      const faces = CONFIG.horses.map(horse => `<li>${portrait(horse)}${bib(horse)}</li>`).join("");
+      return `<p class="fine">質問は、ここまで。</p>
+        ${title("プレゼントは、<br>レースで決めます。")}${ribbon()}
+        <p class="body-copy">${ph("プレゼント候補の 8 頭が走って、<br>1 着になった馬が、<br>あきちゃんの|クリスマスプレゼントになります。")}</p>
+        <p class="large"><strong>${ph("欲しいプレゼント（馬）に|賭けてください。")}</strong></p>
+        <ol class="lineup-faces">${faces}</ol>
+        ${buttons(action("出馬表を見る", "next"))}`;
+    }
+
+    function betting() {
+      const { title: raceTitle, distance, weather, going } = CONFIG.race;
+      const cards = CONFIG.horses.map(horse => {
+        const odds = Number.isFinite(Number(horse.odds)) ? `${horse.odds}倍` : horse.odds;
+        const note = (horse.note + (horse.id === "love" ? "|馬体重　重い（前走比 ＋∞）" : ""))
+          .split("|").map(part => `<span class="note-line">${part}</span>`).join("");
+        return `<button type="button" class="glass race-entry" data-action="pickHorse" data-horse="${horse.id}" aria-pressed="false">
+          ${portrait(horse)}${bib(horse)}
+          <span class="entry-copy"><strong>${horse.name}</strong><span class="fine">${note}</span></span>
+          <span class="entry-odds"><span class="entry-mark">${horse.mark}</span> ${odds}</span>
+          <span class="bet-stamp" aria-hidden="true">単勝</span>
+        </button>`;
+      }).join("");
+      return `<p class="fine">${raceTitle} 出馬表</p>${ribbon()}${title("どの馬に賭ける？")}
+        <p class="fine entry-details">芝 ${distance}m　天候: ${weather}　馬場: ${going}</p>
+        <div class="entries" role="group" aria-label="出走馬">${cards}</div>
+        <p class="fine entry-note">${ph("※ 本紙予想には、主催者の|強い希望が含まれています。")}</p>
+        <div class="glass bet-dock" hidden>
+          <div class="sound-choice" role="group" aria-label="実況の音">
+            <button type="button" class="text-button" data-action="betSound" data-sound="on">実況の音あり</button>
+            <button type="button" class="text-button" data-action="betSound" data-sound="off">音なし</button>
+          </div>
+          ${action("この馬で勝負する", "startBet")}
+        </div>`;
+    }
+
+    function paintBet() {
+      const pick = horseById(session.pick);
+      app.querySelectorAll(".race-entry").forEach(card => {
+        card.setAttribute("aria-pressed", pick?.id === card.dataset.horse);
+      });
+      app.querySelectorAll("[data-sound]").forEach(button => {
+        button.setAttribute("aria-pressed", (button.dataset.sound === "on") === session.sound);
+      });
+      app.querySelector(".bet-dock").hidden = !pick;
+      document.body.classList.toggle("bet-ready", Boolean(pick));
+    }
+
+    const finishOrder = [8, 7, 5, 2, 1, 3, 6, 4];
+
+    function raceScreen() {
+      const horse = selected();
+      return `<header class="race-hud">
+          <div class="broadcast-head">
+            <div>
+              <div class="broadcast-name"><span class="live lamp"><i></i> LIVE</span>${title(CONFIG.race.title)}</div>
+              ${ribbon()}
+            </div>
+            <p class="distance">残り <strong>1200m</strong></p>
+          </div>
+          <div class="rank-tower">
+            <div class="rank-places" aria-hidden="true">${CONFIG.horses.map((entry, index) => `<i>${index + 1}</i>`).join("")}</div>
+            <div class="rank-bibs" role="img">${CONFIG.horses.map(entry => `<span class="rank-row${entry === horse ? " chosen" : ""}"><img src="img/h${entry.no}.webp" width="360" height="360" decoding="async" alt="">${bib(entry)}</span>`).join("")}</div>
+          </div>
+          <div class="race-notices">
+            <p class="withdrawn" hidden></p>
+            <p class="glass race-results" hidden>1 着 8　2 着 7　3 着 5</p>
+          </div>
+          <p class="lamp review" hidden>審議</p>
+        </header>
+        <div class="race-event" aria-hidden="true"></div>
+        <div class="race-winner large" hidden>優勝　ロエベノカゴバッグ${ribbon()}</div>
+        <div class="race-bottom">
+          <p class="fine">あなたの馬券: ${horse.no}番 ${horse.name}</p>
+          <div class="caption-line glass" aria-live="polite"></div>
+          ${session.seenRace ? textButton("飛ばす", "skipRace", "skip") : '<div class="skip-spacer" aria-hidden="true"></div>'}
+        </div>`;
+    }
+
+    function payout() {
+      const horse = selected();
+      const hit = horse.id === CONFIG.race.winner;
+      return `<p class="fine">${CONFIG.race.title}</p>${title("払戻し")}${ribbon()}
+        <div class="wager-ticket glass">
+          <span class="fine wager-serial" lang="en">No. ${CONFIG.ticketNo}</span>
+          <div class="wager-selection">${portrait(horse)}<span>単勝 ${horse.no}番<br><strong>${horse.name}</strong></span></div>
+          <span class="wager-stamp ${hit ? "hit-stamp" : "miss-stamp"}">${hit ? "的中" : "ハズレ"}</span>
+        </div>
+        <div class="payout-sequence" ${hit ? "hidden" : ""}>
+          <p class="payout-lamp lamp" hidden>審議</p>
+          <p class="payout-message" role="status"></p>
+        </div>
+        <div class="payout-final" hidden>
+          <div class="glass payout-card">
+            <p class="large payout-prize">払戻金: ${CONFIG.prize.ticketTitle} 1個</p>
+            <p class="payout-bonus">${ph(hit ? "さすが、あきちゃん。|お目が高い。" : horse.bonus)}</p>
+          </div>
+          ${buttons(action("払戻しを受け取る", "takePrize"))}
+        </div>`;
+    }
+
+    function result() {
+      const { ticketTitle, ticketNote, handover } = CONFIG.prize;
+      const link = `https://line.me/R/share?text=${encodeURIComponent(`あきちゃん杯、${selected().name}に賭けたよ！`)}`;
+      const letter = CONFIG.message.split(/\r\n|\r|\n/).map(line => line
+        ? `<p>${emoji(escapeHTML(line))}</p>`
+        : '<p class="gap" aria-hidden="true"></p>').join("");
+      return `<div class="result-hero">
+          <p class="latin" lang="en">${escapeHTML(CONFIG.occasion)}</p>
+          ${ribbon()}${title(escapeHTML(ticketTitle))}
+          <p class="large">${name} さま</p>
+          <p class="fine">${escapeHTML(ticketNote)}</p>
+          <p class="result-hint">${emoji("おめでとう🥰")}<span aria-hidden="true">↓</span></p>
+        </div>
+        <div class="result-details">
+          <blockquote class="letter glass">${letter}</blockquote>
+          <p class="fine">${escapeHTML(handover)}<br>No. ${CONFIG.ticketNo}　有効期限: ずっと　発行: 主催者</p>
+          <p class="fine" id="notification" role="status"></p>
+          ${buttons(`<a class="action" href="${link}">LINE で報告する</a>
+            ${textButton("もう一度レースを見る", "replay")}${textButton("最初からやり直す", "restart")}`)}
+        </div>`;
+    }
+
+    const renderRoute = {
+      cover, q1: firstQuestion, q2: secondQuestion, certificate,
+      q3: thirdQuestion, accepted, prelude, bet: betting, race: raceScreen, payout, result
+    };
+
+    function celebrate() {
+      if (reducedMotion.matches || session.celebrated) return;
+      session.celebrated = true;
+      save();
+      const pieces = document.createDocumentFragment();
+      for (let index = 0; index < 36; index += 1) {
+        const fleck = document.createElement("i");
+        fleck.style.setProperty("--x", `${Math.random() * 100}%`);
+        fleck.style.setProperty("--size", `${2 + Math.random() * 4}px`);
+        fleck.style.setProperty("--duration", `${1.4 + Math.random()}s`);
+        fleck.style.setProperty("--delay", `${Math.random() * .5}s`);
+        fleck.style.setProperty("--drift", `${Math.random() * 110 - 55}px`);
+        pieces.append(fleck);
+      }
+      foil.replaceChildren(pieces);
+      foilTimer = setTimeout(() => foil.replaceChildren(), 3000);
+    }
+
+    const giftPhoto = "img/bg_gift.webp";
+    const coursePhoto = "img/bg_course.webp";
+    const winnerPhoto = "img/winner.webp";
+    const photoLayers = [...document.querySelectorAll(".scene-outer, .scene-inner")]
+      .map(layer => [...layer.querySelectorAll(":scope > .photo")]);
+    let scenePhoto;
+    let photoLayer = 0;
+    let photoRevision = 0;
+    let photoFadeTimer;
+    const photoRequests = new Map();
+
+    function setScene(view) {
+      const photo = view === "result" ? winnerPhoto :
+        ["prelude", "bet", "race", "payout"].includes(view) ? coursePhoto : giftPhoto;
+      if (photo === scenePhoto) return;
+      scenePhoto = photo;
+      const revision = ++photoRevision;
+      const paint = url => {
+        if (revision !== photoRevision) return;
+        clearTimeout(photoFadeTimer);
+        const nextLayer = photoLayer;
+        photoLayers.forEach(layers => {
+          const incoming = layers[nextLayer];
+          const outgoing = layers[1 - nextLayer];
+          incoming.style.backgroundImage = `url("${url}")`;
+          incoming.style.zIndex = 1;
+          outgoing.style.zIndex = 0;
+          incoming.classList.add("current");
+        });
+        photoLayer = 1 - nextLayer;
+        photoFadeTimer = setTimeout(() => {
+          photoLayers.forEach(layers => layers[1 - nextLayer].classList.remove("current"));
+        }, reducedMotion.matches ? 0 : 400);
+      };
+      requestPhoto(photo).then(paint);
+    }
+
+    function requestPhoto(photo) {
+      if (!photoRequests.has(photo)) {
+        photoRequests.set(photo, new Promise(resolve => {
+          const image = new Image(900, 1603);
+          image.decoding = "async";
+          image.onload = () => resolve(photo);
+          image.onerror = () => resolve(giftPhoto);
+          image.src = photo;
+        }));
+      }
+      return photoRequests.get(photo);
+    }
+
+    const canvas = document.querySelector(".snow");
+    const snow = canvas.getContext("2d");
+    const flakes = Array.from({ length: 48 }, () => ({
+      x: Math.random(), y: Math.random(), size: .55 + Math.random() * 1.55,
+      speed: .012 + Math.random() * .027, alpha: .18 + Math.random() * .63
+    }));
+    let snowFrame = 0;
+    let snowTime = 0;
+
+    function drawSnow(now) {
+      const dt = snowTime ? Math.min((now - snowTime) / 1000, .05) : 0;
+      snowTime = now;
+      const { width, height } = canvas;
+      snow.clearRect(0, 0, width, height);
+      for (const flake of flakes) {
+        flake.x = (flake.x + dt * flake.speed * .4) % 1;
+        flake.y = (flake.y + dt * flake.speed) % 1;
+        snow.fillStyle = `rgba(255,250,238,${flake.alpha})`;
+        snow.beginPath();
+        snow.arc(flake.x * width, flake.y * height, flake.size, 0, Math.PI * 2);
+        snow.fill();
+      }
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    function syncSnow() {
+      cancelAnimationFrame(snowFrame);
+      snowTime = 0;
+      if (reducedMotion.matches || document.hidden || route === "race") return;
+      canvas.width = canvas.clientWidth;
+      canvas.height = canvas.clientHeight;
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    addEventListener("resize", syncSnow);
+    document.addEventListener("visibilitychange", syncSnow);
+    reducedMotion.addEventListener("change", syncSnow);
+
+    const startPositions = CONFIG.horses.map(() => 0);
+    const selected = () => horseById(session.bet);
+
+    function raceScript() {
+      const { ayashii, kirai } = session.stats;
+      const horse = selected();
+      const betCall = horse.id === CONFIG.race.winner
+        ? `あきちゃんの馬券は${horse.name}。|現在、スタート地点です。`
+        : `あきちゃんの馬券は${horse.name}。|現在${horse.no}番手です。`;
+      // 各配列は馬番順の走行距離。4番は離脱、6番は停止、8番は迎えを待つ。
+      return [
+        [1, "のんちゃん競馬場、本日のメインレース。|第1回 あきちゃん杯です。", startPositions, 3500],
+        [2, "芝 1,225メートル。|天候は雪、馬場はふわふわ。", startPositions, 2900],
+        ...(ayashii ? [[3, `なお「怪しいぞ」が${ayashii > 10 ? "何度も" : `${ayashii}回`}押された影響で、|発走が少し遅れております。`, startPositions, 3000]] : []),
+        ...(kirai ? [[4, "「きらい」と言われたアイガヘビーキュウ、|ゲートの中で泣いています。", startPositions, 3000]] : []),
+        [5, "各馬、ゲートに収まりました。", startPositions, 2500],
+        [6, "スタートしました！", [100, 86, 74, 62, 50, 38, 24, 0], 2600, "gate"],
+        [7, "まず飛び出したのはウマイボーイ！|軽い！とにかく軽い！", [220, 201, 180, 159, 138, 117, 91, 0], 3000],
+        [8, "2番手、ジュウマンカラット。|まぶしい！後ろがまぶしがっています！", [303, 285, 265, 246, 228, 208, 182, 0], 2400],
+        [9, "3番手、ツボオシテイオー。|手書きです。文字がにじんでいます。", [381, 360, 342, 322, 304, 284, 257, 0], 2300],
+        [10, "中団にトナカイニナルヨ。|鼻が赤い。主催者に似ています。", [463, 441, 420, 401, 383, 363, 332, 0], 2400],
+        [11, "内からゲンチイタダキ。|すでに満足した顔で走っています。", [538, 519, 499, 479, 462, 440, 407, 0], 2450],
+        [12, "アダルトオモチャーノ。|……映像が乱れております。", [607, 588, 566, 546, 532, 510, 479, 0], 2300],
+        [13, "後方にアイガヘビーキュウ。|重い。愛が重い。", [680, 660, 641, 617, 604, 585, 552, 0], 2300],
+        [14, "1番人気ロエベノカゴバッグは最後方。|……動きません。|カゴなので、足がありません。", [750, 728, 707, 685, 668, 642, 618, 0], 3400],
+        [15, betCall, [805, 787, 767, 748, 729, 701, 677, 0], 2800],
+        [16, "あっと！ウマイボーイ折れた！|2本になって走っています！", [831, 869, 850, 807, 820, 770, 744, 0], 3100, "break"],
+        [17, "ジュウマンカラット、絡まった！|ほどけません！", [891, 905, 944, 862, 920, 832, 812, 0], 3000, "tangle"],
+        [18, "ツボオシテイオー、|ここで有効期限が切れました。", [943, 992, 956, 926, 978, 888, 870, 0], 2900, "expiry"],
+        [19, "トナカイニナルヨ、サンタを探して|コースの外へ！競走中止です！", [979, 1018, 994, 926, 1003, 928, 965, 0], 3300, "exit"],
+        [20, "アダルトオモチャーノ、電池が切れた！|止まりました！", [1010, 1060, 1021, 926, 1048, 928, 991, 0], 3100, "battery"],
+        [21, "先頭はなんとゲンチイタダキ！|しかし、もう満足しています！|歩いています！", [1043, 1062, 1032, 926, 1090, 928, 1021, 0], 3300, "walk"],
+        [22, "さあ最後の直線！|アイガヘビーキュウが下がっていく…", [1078, 1103, 1056, 926, 1128, 928, 0, 0], 3000],
+        [23, "いや違う！カゴバッグを迎えに行った！|背負った！背負って走っています！", [1096, 1120, 1083, 926, 1149, 928, 1030, 1030], 3400, "carry"],
+        [24, "これは反則ではないのか！|……審議の結果、問題ありません！|主催者がそう言っています！", [1110, 1138, 1099, 926, 1162, 928, 1100, 1100], 3000, "review"],
+        [25, "大外一気！ロエベノカゴバッグ！|まとめて抜いた！", [1126, 1149, 1112, 926, 1173, 928, 1188, 1188], 3300],
+        [26, "ロエベノカゴバッグ、|ゴールイン！！", [1133, 1159, 1119, 926, 1186, 928, 1251, 1251], 3400, "photo"],
+        [27, "背負っていたアイガヘビーキュウ、|まだ離しません。|重い。愛が重い。", [1145, 1176, 1132, 926, 1203, 928, 1300, 1300], 3200]
+      ].map(([number, text, positions, minimum, event]) => ({ number, text, positions, minimum, event, clip: clipId(number, horse.id, ayashii) }));
+    }
+
+
+    const recordings = new Map();
+    const effects = new Map();
+    const music = new Map();
+    const musicFiles = {
+      invite: "music_invite.mp3", race: "music_race.mp3", finale: "music_finale.mp3"
+    };
+    const effectLevels = {
+      fanfare: .7, gate: .8, hooves: .3, crowd: .16, snap: .8, stamp: .7,
+      powerdown: .6, roar: .75, shutter: .7, sleigh: .5
+    };
+    const raceLoops = new Map();
+    let manifestRequest;
+    let audioManifest;
+    let soundContext;
+    let soundBus;
+    let musicBus;
+    let activeMusic;
+    let trackBus;
+    let noiseBuffer;
+    let commentary;
+    let race = null;
+    let payoutTimers = [];
+
+    function clipId(number, horse, ayashii) {
+      const base = `b${String(number).padStart(2, "0")}`;
+      if (number === 3) return `${base}_${ayashii > 10 ? "many" : ayashii}`;
+      if (number === 15) return `${base}_${horse}`;
+      return base;
+    }
+
+    function fetchRecording(collection, id, file, seconds) {
+      if (collection.has(id) || !Number.isFinite(seconds) || seconds <= 0) return;
+      const recording = { seconds };
+      collection.set(id, recording);
+      fetch(`audio/${file}`)
+        .then(response => response.ok ? response.arrayBuffer() : null)
+        .then(bytes => {
+          recording.bytes = bytes;
+          decodeRecording(recording);
+        })
+        .catch(() => {});
+    }
+
+    function loadAudioManifest() {
+      manifestRequest ??= (location.protocol === "file:" ? Promise.resolve(null) :
+        fetch("audio/manifest.json").then(response => response.ok ? response.json() : null).catch(() => null))
+        .then(manifest => {
+          audioManifest = manifest;
+          Object.keys(effectLevels).forEach(id => {
+            const effect = manifest?.sfx?.[id];
+            if (effect) fetchRecording(effects, id, effect.file, effect.sec);
+          });
+          return manifest;
+        });
+      return manifestRequest;
+    }
+
+    function prefetchAudio() {
+      const { ayashii, kirai } = session.stats;
+      const ids = Array.from({ length: 27 }, (_, i) => i + 1)
+        .filter(number => number !== 15 && (number !== 3 || ayashii) && (number !== 4 || kirai))
+        .map(number => clipId(number, "", ayashii));
+      ids.push(...CONFIG.horses.map(({ id }) => clipId(15, id)));
+      loadAudioManifest().then(manifest => {
+        ids.forEach(id => fetchRecording(recordings, id, `${id}.mp3`, manifest?.clips?.[id]));
+      });
+    }
+
+    function decodeRecording(recording) {
+      if (!soundContext || !recording.bytes || recording.decoding) return;
+      recording.decoding = true;
+      soundContext.decodeAudioData(recording.bytes).then(buffer => {
+        recording.buffer = buffer;
+      }).catch(() => {}).finally(() => { recording.bytes = null; });
+    }
+
+    function ramp(param, value, seconds, now = soundContext.currentTime) {
+      if (typeof param.cancelAndHoldAtTime === "function") {
+        param.cancelAndHoldAtTime(now);
+      } else {
+        const held = param.value;
+        param.cancelScheduledValues(now);
+        param.setValueAtTime(held, now);
+      }
+      if (seconds) param.linearRampToValueAtTime(value, now + seconds);
+      else param.setValueAtTime(value, now);
+    }
+
+    function primeSound() {
+      if (!session.sound || document.hidden) return;
+      try {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+        if (!soundContext) {
+          soundContext = new Audio();
+          musicBus = soundContext.createGain();
+          musicBus.connect(soundContext.destination);
+          noiseBuffer = soundContext.createBuffer(1, soundContext.sampleRate * 2, soundContext.sampleRate);
+          const samples = noiseBuffer.getChannelData(0);
+          for (let i = 0; i < samples.length; i += 1) samples[i] = Math.random() * 2 - 1;
+        }
+        soundContext.resume().catch(() => {});
+        recordings.forEach(decodeRecording);
+        effects.forEach(decodeRecording);
+        ramp(musicBus.gain, 1, 0);
+        syncMusic();
+        // Unlock each media element during the tap, including the tracks used later.
+        if (location.protocol !== "file:") {
+          for (const id of Object.keys(musicFiles)) {
+            const track = musicTrack(id);
+            if (track.unlocked || track === activeMusic) continue;
+            track.element.play().then(() => {
+              track.unlocked = true;
+              if (!track.playing) resetMusic(track);
+            }).catch(() => {});
+          }
+        }
+      } catch {}
+    }
+
+    function musicTrack(id) {
+      if (music.has(id)) return music.get(id);
+      const element = document.createElement("audio");
+      element.preload = "none";
+      element.loop = true;
+      element.src = `audio/${audioManifest?.music?.[id]?.file || musicFiles[id]}`;
+      element.load();
+      const level = soundContext.createGain();
+      const seam = soundContext.createGain();
+      const transition = soundContext.createGain();
+      transition.gain.value = 0;
+      soundContext.createMediaElementSource(element).connect(level).connect(seam).connect(transition).connect(musicBus);
+      const track = { id, element, level, seam, transition, lastTime: 0, playing: false, unlocked: false };
+      element.addEventListener("timeupdate", () => {
+        if (!track.playing) return;
+        const time = element.currentTime;
+        const duration = Number.isFinite(element.duration) ? element.duration : audioManifest?.music?.[id]?.sec;
+        const left = duration - time;
+        if (time < track.lastTime && track.fadingSeam) {
+          track.fadingSeam = false;
+          ramp(seam.gain, 0, 0);
+          ramp(seam.gain, 1, Math.max(0, .4 - time));
+        } else if (left <= 1.2 && left > 0 && !track.fadingSeam) {
+          track.fadingSeam = true;
+          ramp(seam.gain, left / 1.2, 0);
+          ramp(seam.gain, 0, left);
+        }
+        track.lastTime = time;
+      });
+      music.set(id, track);
+      return track;
+    }
+
+    function playMusic(track) {
+      track.element.play().then(() => {
+        track.unlocked = true;
+        if (!track.playing || document.hidden) track.element.pause();
+      }).catch(() => {});
+    }
+
+    function resetMusic(track) {
+      clearTimeout(track.stopTimer);
+      track.playing = false;
+      track.retiringAt = null;
+      track.element.pause();
+      track.element.currentTime = 0;
+      track.lastTime = 0;
+      track.fadingSeam = false;
+      ramp(track.seam.gain, 1, 0);
+      ramp(track.transition.gain, 0, 0);
+    }
+
+    function scheduleMusicStop(track) {
+      clearTimeout(track.stopTimer);
+      const remaining = Math.max(0, track.retiringAt - soundContext.currentTime);
+      track.stopTimer = setTimeout(() => resetMusic(track), remaining * 1000 + 25);
+    }
+
+    function retireMusic(track, seconds) {
+      if (!track) return;
+      ramp(track.transition.gain, 0, seconds);
+      track.retiringAt = soundContext.currentTime + seconds;
+      scheduleMusicStop(track);
+    }
+
+    function syncMusic() {
+      if (!soundContext || !session.sound || document.hidden || location.protocol === "file:") return;
+      let id = "invite";
+      if (route === "payout" || route === "result" || race?.finished) id = "finale";
+      else if (route === "race") id = race?.beat.number >= 6 && !race.crossed ? "race" : null;
+      if (activeMusic?.id === id && activeMusic.playing) {
+        if (activeMusic.element.paused) playMusic(activeMusic);
+        return;
+      }
+      if (race?.crossed && !race.finished && !id) return;
+      retireMusic(activeMusic, .8);
+      activeMusic = id ? musicTrack(id) : null;
+      if (!activeMusic) return;
+      resetMusic(activeMusic);
+      activeMusic.playing = true;
+      refreshMix(0);
+      ramp(activeMusic.transition.gain, 1, .8);
+      playMusic(activeMusic);
+    }
+
+    function stopSound(fade = 0) {
+      const bus = soundBus;
+      if (bus) {
+        ramp(bus.gain, 0, fade);
+        if (commentary) {
+          commentary.stop(soundContext.currentTime + fade);
+          commentary = null;
+        }
+        for (const loop of raceLoops.values()) loop.source?.stop(soundContext.currentTime + fade);
+        raceLoops.clear();
+        if (fade) setTimeout(() => bus.disconnect(), fade * 1000 + 20);
+        else bus.disconnect();
+      }
+      soundBus = trackBus = null;
+    }
+
+    function soundOutput() {
+      if (!session.sound || document.hidden || !soundContext || soundContext.state === "closed") return null;
+      if (!soundBus) {
+        soundBus = soundContext.createGain();
+        soundBus.connect(soundContext.destination);
+        trackBus = soundContext.createGain();
+        trackBus.connect(soundBus);
+      }
+      return soundBus;
+    }
+
+    function tone(frequency, duration, volume, delay = 0, shape = "triangle", echo = false) {
+      const output = soundOutput();
+      if (!output) return;
+      const at = soundContext.currentTime + delay;
+      const oscillator = soundContext.createOscillator();
+      const envelope = soundContext.createGain();
+      oscillator.type = shape;
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(.001, at);
+      envelope.gain.exponentialRampToValueAtTime(volume, at + .038);
+      envelope.gain.exponentialRampToValueAtTime(.001, at + duration);
+      oscillator.connect(envelope).connect(output);
+      if (echo) {
+        const reflection = soundContext.createDelay(.3);
+        const wet = soundContext.createGain();
+        reflection.delayTime.value = .13;
+        wet.gain.value = .23;
+        envelope.connect(reflection).connect(wet).connect(output);
+        oscillator.onended = () => setTimeout(() => reflection.disconnect(), 180);
+      }
+      oscillator.start(at);
+      oscillator.stop(at + duration);
+    }
+
+    function noise(duration, center, volume, delay = 0, rise = .018, track = false) {
+      const output = soundOutput();
+      if (!output) return;
+      const at = soundContext.currentTime + delay;
+      const source = soundContext.createBufferSource();
+      const filter = soundContext.createBiquadFilter();
+      const envelope = soundContext.createGain();
+      source.buffer = noiseBuffer;
+      source.loop = true;
+      filter.type = "bandpass";
+      filter.frequency.value = center;
+      filter.Q.value = .85;
+      envelope.gain.setValueAtTime(.001, at);
+      envelope.gain.exponentialRampToValueAtTime(volume, at + rise);
+      envelope.gain.exponentialRampToValueAtTime(.001, at + duration);
+      source.connect(filter).connect(envelope).connect(track ? trackBus : output);
+      source.start(at);
+      source.stop(at + duration);
+    }
+
+    const fanfare = [[0, 293.66, .32], [.32, 466.16, .19], [.55, 349.23, .47],
+      [1.07, 440, .26], [1.36, 329.63, .27], [1.66, 554.37, .36], [2.07, 392, .76]];
+
+    function playFanfare() {
+      fanfare.forEach(([at, frequency, length], index) => {
+        tone(frequency, length, .044, at, "triangle", true);
+        tone(frequency * 1.5, length * .92, .016, at, "sine", true);
+        tone(frequency * (index < 4 ? .6 : .625), length, .026, at, "triangle", true);
+        tone(frequency / 2, length, .036, at, "sine", true);
+      });
+    }
+
+    const fallbackEffect = {
+      fanfare: playFanfare,
+      gate: () => noise(.24, 430, .13),
+      snap: () => noise(.12, 940, .10),
+      stamp() {
+        noise(.17, 220, .14);
+        tone(108, .13, .04);
+      },
+      powerdown() {
+        tone(420, .13, .04);
+        tone(255, .22, .035, .14);
+      },
+      roar: () => noise(2.15, 700, .09, 0, .55),
+      shutter: () => noise(.08, 1450, .065),
+      sleigh() {
+        tone(880, .9, .065);
+        tone(1318.5, .73, .035, .055);
+      }
+    };
+
+    function playEffect(id) {
+      const output = soundOutput();
+      if (!output) return 0;
+      const recording = effects.get(id);
+      if (!recording?.buffer) {
+        fallbackEffect[id]();
+        return id === "fanfare" ? 3.02 : 0;
+      }
+      const source = soundContext.createBufferSource();
+      const gain = soundContext.createGain();
+      source.buffer = recording.buffer;
+      gain.gain.value = effectLevels[id];
+      source.connect(gain).connect(output);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      source.start();
+      return source.buffer.duration;
+    }
+
+    function startLoop(id) {
+      if (!soundOutput()) return;
+      const buffer = effects.get(id)?.buffer;
+      const current = raceLoops.get(id);
+      if (current) {
+        if (current.recorded || !buffer) return;
+        stopLoop(id);
+      }
+      if (!buffer && id === "hooves") {
+        raceLoops.set(id, {});
+        return;
+      }
+      const source = soundContext.createBufferSource();
+      const gain = soundContext.createGain();
+      source.buffer = buffer || noiseBuffer;
+      source.loop = true;
+      gain.gain.value = 0;
+      if (buffer) {
+        source.connect(gain);
+      } else {
+        const filter = soundContext.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 580;
+        filter.Q.value = .72;
+        source.connect(filter).connect(gain);
+      }
+      gain.connect(soundBus);
+      source.onended = () => { source.disconnect(); gain.disconnect(); };
+      raceLoops.set(id, { source, gain, recorded: Boolean(buffer) });
+      source.start();
+    }
+
+    function stopLoop(id) {
+      const loop = raceLoops.get(id);
+      raceLoops.delete(id);
+      if (loop?.source) {
+        ramp(loop.gain.gain, 0, .08);
+        loop.source.stop(soundContext.currentTime + .08);
+      }
+    }
+
+    function syncRaceLoops() {
+      if (!race || race.finished || race.index < 0 || !session.sound) return;
+      startLoop("crowd");
+      if (race.beat.number >= 6 && race.beat.number <= 26) startLoop("hooves");
+      else stopLoop("hooves");
+    }
+
+    function refreshMix(seconds = .3) {
+      const beat = race?.beat.number || 0;
+      const speaking = Boolean(commentary);
+      if (activeMusic) {
+        const level = activeMusic.id === "race" ? (speaking ? .2 : beat >= 25 ? .55 : .42) : .5;
+        ramp(activeMusic.level.gain, level, seconds);
+      }
+      const hooves = raceLoops.get("hooves");
+      const crowd = raceLoops.get("crowd");
+      if (hooves?.source) {
+        ramp(hooves.gain.gain, speaking ? .12 : effectLevels.hooves, seconds);
+        const rate = beat >= 25 ? 1.2 : beat === 21 ? .95 : beat >= 22 ? 1.06 : beat === 6 ? 1.12 : 1;
+        ramp(hooves.source.playbackRate, rate, .25);
+      }
+      if (trackBus) ramp(trackBus.gain, speaking ? .4 : 1, seconds);
+      if (crowd) {
+        const level = effectLevels.crowd * (beat >= 22 ? 2 : 1);
+        ramp(crowd.gain.gain, level * (speaking ? .6 : 1) * (crowd.recorded ? 1 : .3), seconds);
+      }
+    }
+
+    function vibrate(duration) {
+      navigator.vibrate?.(duration);
+    }
+
+    function playCommentary(beat, offset = 0) {
+      const recording = recordings.get(beat.clip);
+      if (!recording?.buffer || offset >= recording.buffer.duration || !soundOutput() || soundContext.state !== "running") return null;
+      const source = soundContext.createBufferSource();
+      const voiceGain = soundContext.createGain();
+      source.buffer = recording.buffer;
+      voiceGain.gain.value = .68;
+      source.connect(voiceGain).connect(soundBus);
+      source.onended = () => {
+        if (commentary === source) {
+          commentary = null;
+          refreshMix();
+        }
+        source.disconnect();
+        voiceGain.disconnect();
+      };
+      commentary = source;
+      source.start(0, offset);
+      return Math.max(beat.minimum, (Math.max(recording.seconds, source.buffer.duration) + .35) * 1000);
+    }
+
+    function paintSound() {
+      const button = document.querySelector(".sound-toggle");
+      const label = session.sound ? "音あり" : "音なし";
+      button.setAttribute("aria-pressed", session.sound);
+      button.querySelector("span").textContent = label;
+      button.setAttribute("aria-label", label);
+      const coverButton = app.querySelector(".cover-sound");
+      if (coverButton) {
+        coverButton.setAttribute("aria-pressed", session.sound);
+        coverButton.textContent = session.sound ? "♪ 音あり" : session.coverSoundSet ? "音なし" : "♪ 音ありで楽しむ";
+      }
+      race?.caption.setAttribute("aria-live", session.sound ? "off" : "polite");
+      if (route === "bet") paintBet();
+    }
+
+    function setSound(enabled) {
+      if (route === "cover") session.coverSoundSet = true;
+      if (enabled === session.sound) {
+        if (enabled) primeSound();
+        return;
+      }
+      session.sound = enabled;
+      save();
+      paintSound();
+      if (enabled) {
+        primeSound();
+        syncRaceLoops();
+        refreshMix(.05);
+      } else {
+        stopSound(.15);
+        for (const track of music.values()) {
+          if (track.playing) retireMusic(track, .15);
+        }
+        activeMusic = null;
+      }
+    }
+
+
+    const silentHold = { 1: 400, 2: 300, 6: 300, 14: 600, 19: 2700, 23: 600, 26: 500 };
+    const eventAt = { break: .19, tangle: .17, expiry: .22, exit: .64, battery: .13, photo: .64 };
+    const media = document.querySelector(".race-media");
+    const poster = media.querySelector("img");
+    const videos = [...media.querySelectorAll("video")];
+    const stills = new Map();
+    const clips = new Map();
+    let mediaPrefetch;
+    let priorityStill;
+    let suspendedRace;
+    let settleTimer;
+    let videoIndex = 0;
+
+    function cutId(number) {
+      const cut = number === 15 && session.bet === CONFIG.race.winner ? 14 : number;
+      return `c${String(cut).padStart(2, "0")}`;
+    }
+
+    async function fetchCut(id, extension) {
+      try {
+        const response = await fetch(`video/${id}.${extension}`);
+        if (!response.ok) return null;
+        const blob = await response.blob();
+        if (blob.type.startsWith("text/") || !blob.size) return null;
+        return URL.createObjectURL(blob);
+      } catch {
+        return null;
+      }
+    }
+
+    function readStill(id, urgent = false) {
+      if (stills.has(id)) return stills.get(id);
+      if (urgent && priorityStill) return null;
+      const item = { url: null };
+      item.ready = fetchCut(id, "webp").then(url => {
+        item.url = url;
+        if (priorityStill === item) priorityStill = null;
+        return url;
+      });
+      stills.set(id, item);
+      if (urgent) priorityStill = item;
+      return item;
+    }
+
+    function whenIdle() {
+      return new Promise(resolve => {
+        if ("requestIdleCallback" in window) requestIdleCallback(resolve, { timeout: 500 });
+        else setTimeout(resolve, 20);
+      });
+    }
+
+    function prefetchVideo() {
+      if (location.protocol === "file:") return;
+      mediaPrefetch ??= (async () => {
+        const saveData = () => navigator.connection?.saveData;
+        const manifest = saveData() ? Promise.resolve(null) : fetch("video/manifest.json")
+          .then(response => response.ok ? response.json() : null).catch(() => null);
+        const ids = Array.from({ length: 27 }, (_, index) => `c${String(index + 1).padStart(2, "0")}`);
+        for (const id of ids) {
+          await whenIdle();
+          const url = await readStill(id).ready;
+          if (url && race?.cut === id && !race.finished) setPoster(race, url);
+        }
+        const { clips: available } = await manifest || {};
+        for (const id of ids) {
+          if (saveData()) break;
+          if (!Number.isFinite(available?.[id]) || available[id] <= 0) continue;
+          await whenIdle();
+          const url = await fetchCut(id, "mp4");
+          if (url) clips.set(id, url);
+        }
+      })();
+    }
+
+    function playVideo(video) {
+      video.play()?.catch(() => {});
+    }
+
+    function unlockVideo() {
+      videos.forEach(playVideo);
+    }
+
+    function clearVideo(video) {
+      video.onplaying = video.onseeked = video.onerror = null;
+      video.pause();
+      video.classList.remove("visible");
+      if (video.hasAttribute("src")) {
+        video.removeAttribute("src");
+        video.load();
+      }
+    }
+
+    function setPoster(run, url) {
+      if (race !== run || (poster.getAttribute("src") === url && run.posterZoom)) return;
+      run.posterZoom?.cancel();
+      poster.onerror = () => {
+        poster.onerror = null;
+        poster.src = coursePhoto;
+      };
+      poster.src = url;
+      if (run.index < 0 || reducedMotion.matches) return;
+      run.posterZoom = poster.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }],
+        { duration: run.duration, fill: "forwards", easing });
+      run.posterZoom.currentTime = run.elapsed;
+      if (document.hidden) run.posterZoom.pause();
+    }
+
+    function showCut(run, number, { stillOnly = false, offset = 0, freeze = false } = {}) {
+      const id = cutId(number);
+      run.cut = id;
+      run.posterZoom?.cancel();
+      run.posterZoom = null;
+      const still = location.protocol === "file:" ? null : readStill(id, true);
+      setPoster(run, still?.url || (location.protocol === "file:" ? `video/${id}.webp` : coursePhoto));
+      if (still && !still.url) still.ready.then(url => {
+        if (url && run.cut === id) setPoster(run, url);
+      });
+
+      const outgoing = run.video;
+      if (outgoing) {
+        outgoing.onplaying = outgoing.onseeked = null;
+        outgoing.pause();
+        outgoing.classList.remove("visible");
+        outgoing.style.zIndex = 1;
+      }
+      run.video = null;
+      run.videoFrozen = freeze;
+      const url = !stillOnly && !navigator.connection?.saveData && clips.get(id);
+      if (!url) return;
+      const video = videos[videoIndex];
+      videoIndex = (videoIndex + 1) % videos.length;
+      clearVideo(video);
+      run.video = video;
+      video.style.zIndex = 2;
+      video.muted = true;
+      const reveal = () => {
+        if (race === run && run.video === video) video.classList.add("visible");
+      };
+      if (freeze) video.onseeked = reveal;
+      else video.onplaying = reveal;
+      video.onerror = () => video.classList.remove("visible");
+      video.src = url;
+      if (offset > 0) video.currentTime = offset;
+      if (!freeze && !document.hidden) playVideo(video);
+    }
+
+    function displayRank(run, number, positions) {
+      const order = [...CONFIG.horses].sort((a, b) =>
+        positions[b.no - 1] - positions[a.no - 1] ||
+        ((a.no === 8 && number >= 23) ? -1 : (b.no === 8 && number >= 23) ? 1 : a.no - b.no));
+      const numbers = number >= 26 ? finishOrder : order.map(horse => horse.no);
+      run.rank.setAttribute("aria-label", `現在の順位 ${numbers.join("、")}`);
+      numbers.forEach((value, index) => {
+        const badge = run.rank.children[value - 1];
+        badge.style.transform = `translateY(${index * 29}px)`;
+        badge.classList.toggle("retired", (value === 4 && run.withdrawals >= 1) || (value === 6 && run.withdrawals >= 2));
+      });
+      const remaining = Math.max(0, Math.round((CONFIG.race.distance - Math.max(...positions)) / 100) * 100);
+      run.distance.innerHTML = number >= 26 ? "確定" : `残り <strong>${remaining}m</strong>`;
+    }
+
+    function courseEvent(run, event) {
+      const motion = !reducedMotion.matches;
+      switch (event) {
+        case "gate":
+          if (motion) run.overlay.classList.add("race-flash");
+          playEffect("gate");
+          break;
+        case "break":
+        case "tangle":
+          if (motion) shake(media, 200);
+          if (event === "break") playEffect("snap");
+          break;
+        case "expiry":
+          playEffect("stamp");
+          vibrate(13);
+          break;
+        case "exit":
+        case "battery":
+          run.withdrawals = event === "exit" ? 1 : 2;
+          run.withdrawn.textContent = `競走中止　${event === "exit" ? 4 : 6}番`;
+          run.withdrawn.hidden = false;
+          if (event === "battery") {
+            if (motion) run.overlay.innerHTML = '<span class="battery"></span>';
+            playEffect("powerdown");
+          }
+          displayRank(run, run.beat.number, run.beat.positions);
+          break;
+        case "review":
+          run.review.hidden = false;
+          break;
+        case "photo":
+          if (motion) run.overlay.classList.add("race-finish-flash");
+          run.results.hidden = false;
+          playEffect("roar");
+          playEffect("shutter");
+          run.crossed = true;
+          if (activeMusic?.id === "race") {
+            retireMusic(activeMusic, 2.5);
+            activeMusic = null;
+          }
+          vibrate(27);
+          break;
+      }
+    }
+
+    function startBeat(run, index) {
+      run.index = index;
+      run.beat = run.script[index];
+      run.elapsed = 0;
+      run.eventFired = false;
+      run.nextHoof = 0;
+      run.overlay.className = "race-event";
+      run.overlay.replaceChildren();
+      run.live.innerHTML = run.beat.number === 12 ? "調整中" : "<i></i> LIVE";
+      if (run.beat.number === 12 && !reducedMotion.matches) run.overlay.classList.add("race-noise");
+      run.review.hidden = true;
+      run.review.textContent = "審議";
+      run.review.classList.remove("decided");
+      run.withdrawn.hidden = true;
+      run.winner.hidden = run.beat.number !== 27;
+      run.rank.parentElement.classList.toggle("faded", run.beat.number === 27);
+      const phrases = run.beat.text.split("|").map(emoji);
+      run.caption.innerHTML = `<p>${phrases.join("<br>")}</p>`;
+      const paragraph = run.caption.firstElementChild;
+      const lineHeight = parseFloat(getComputedStyle(paragraph).lineHeight);
+      if (paragraph.offsetHeight > lineHeight * 3 + 1) {
+        paragraph.innerHTML = phrases.join("<wbr>");
+        paragraph.style.textWrap = "balance";
+      }
+      run.duration = playCommentary(run.beat) ?? (run.beat.minimum + (silentHold[run.beat.number] || 0));
+      displayRank(run, run.beat.number, run.beat.positions);
+      showCut(run, run.beat.number);
+      syncRaceLoops();
+      syncMusic();
+      refreshMix(.04);
+    }
+
+    function raceFrame(now) {
+      const run = race;
+      if (!run || run.finished || document.hidden) return;
+      const delta = run.previousTime === null ? 0 : Math.max(0, now - run.previousTime);
+      run.previousTime = now;
+      if (run.index === -1) {
+        run.preroll -= delta;
+        if (run.preroll <= 0) startBeat(run, 0);
+      } else {
+        run.elapsed += delta;
+        const { beat, elapsed } = run;
+        const progress = elapsed / run.duration;
+        if (!run.eventFired && beat.event && progress >= (eventAt[beat.event] || 0)) {
+          courseEvent(run, beat.event);
+          run.eventFired = true;
+        }
+        if (beat.event === "review" && progress >= .45 && !run.review.classList.contains("decided")) {
+          run.review.textContent = "確定";
+          run.review.classList.add("decided");
+        }
+        const hooves = raceLoops.get("hooves");
+        if (hooves && !hooves.recorded && elapsed >= run.nextHoof) {
+          const stride = beat.number === 25 ? 220 : beat.number === 21 ? 460 : 295;
+          noise(.12, beat.number === 13 ? 185 : 275, .07, 0, .014, true);
+          noise(.075, 345, .029, .051, .012, true);
+          run.nextHoof = elapsed + stride;
+        }
+        if (elapsed >= run.duration) {
+          if (run.index === run.script.length - 1) {
+            settleRace();
+            return;
+          }
+          startBeat(run, run.index + 1);
+        }
+      }
+      run.frame = requestAnimationFrame(raceFrame);
+    }
+
+    function startRace(saved) {
+      prefetchAudio();
+      prefetchVideo();
+      media.hidden = false;
+      if (saved) {
+        race = saved;
+        showCut(race, race.beat.number, {
+          stillOnly: race.index < 0 || !race.hadVideo, offset: race.videoTime, freeze: race.videoEnded
+        });
+        if (race.index >= 0) {
+          if (race.voiceWasPlaying) playCommentary(race.beat, race.elapsed / 1000);
+          syncRaceLoops();
+          refreshMix(.04);
+        }
+        resumeRace();
+        return;
+      }
+      const stage = app.firstElementChild;
+      const script = raceScript();
+      race = {
+        stage, script, beat: script[0], index: -1, preroll: 400, previousTime: null, withdrawals: 0,
+        caption: stage.querySelector(".caption-line"), rank: stage.querySelector(".rank-bibs"),
+        distance: stage.querySelector(".distance"), review: stage.querySelector(".review"),
+        live: stage.querySelector(".live"), overlay: stage.querySelector(".race-event"),
+        withdrawn: stage.querySelector(".withdrawn"), results: stage.querySelector(".race-results"),
+        winner: stage.querySelector(".race-winner")
+      };
+      displayRank(race, 1, startPositions);
+      showCut(race, 1, { stillOnly: true });
+      if (!document.hidden) {
+        playEffect("fanfare");
+        resumeRace();
+      }
+    }
+
+    function settleRace(skipped = false) {
+      if (!race || race.finished) return;
+      cancelAnimationFrame(race.frame);
+      if (skipped) stopSound(.08);
+      else {
+        stopLoop("crowd");
+        stopLoop("hooves");
+      }
+      race.finished = true;
+      race.posterZoom?.pause();
+      videos.forEach(clearVideo);
+      session.seenRace = true;
+      save();
+      race.stage.classList.add("settled");
+      media.classList.add("settled");
+      syncMusic();
+      playEffect("sleigh");
+      settleTimer = setTimeout(() => go("payout", { animatePayout: true }), reducedMotion.matches ? 0 : 600);
+    }
+
+    function pauseRace() {
+      if (!race || race.finished) return;
+      cancelAnimationFrame(race.frame);
+      race.previousTime = null;
+      race.posterZoom?.pause();
+      race.video?.pause();
+      document.body.classList.add("race-paused");
+    }
+
+    function resumeRace() {
+      if (!race || race.finished || document.hidden) return;
+      document.body.classList.remove("race-paused");
+      race.posterZoom?.play();
+      if (race.video && !race.videoFrozen && !race.video.ended) playVideo(race.video);
+      cancelAnimationFrame(race.frame);
+      race.frame = requestAnimationFrame(raceFrame);
+    }
+
+    function leaveRace(keepProgress) {
+      if (race) {
+        pauseRace();
+        if (keepProgress && !race.finished) {
+          race.hadVideo = Boolean(race.video);
+          race.videoTime = race.video?.currentTime || 0;
+          race.videoEnded = race.videoFrozen || Boolean(race.video?.ended);
+          race.voiceWasPlaying = Boolean(commentary);
+          suspendedRace = { run: race, entry: race.entry, bet: session.bet };
+        }
+        stopSound(.08);
+        race.posterZoom?.cancel();
+        race = null;
+        videos.forEach(clearVideo);
+        media.classList.remove("settled");
+        media.hidden = true;
+      }
+      clearTimeout(settleTimer);
+      payoutTimers.forEach(clearTimeout);
+      payoutTimers = [];
+      document.body.classList.remove("race-paused");
+    }
+
+    function startPayout(animate) {
+      const sequence = app.querySelector(".payout-sequence");
+      const ticket = app.querySelector(".wager-ticket");
+      const lamp = app.querySelector(".payout-lamp");
+      const message = app.querySelector(".payout-message");
+      const reveal = () => {
+        app.querySelector(".payout-final").hidden = false;
+        const stamp = ticket.querySelector(".wager-stamp");
+        const wasMiss = stamp.classList.replace("miss-stamp", "hit-stamp");
+        stamp.textContent = "的中";
+        if (animate) {
+          if (wasMiss) motion(stamp, [{ opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1 }], 200);
+          payoutTimers.push(setTimeout(() => {
+            playEffect("stamp");
+            vibrate(19);
+          }, reducedMotion.matches ? 0 : 170));
+        } else {
+          stamp.style.animation = "none";
+        }
+      };
+      if (sequence.hidden || !animate) {
+        sequence.hidden = true;
+        reveal();
+        return;
+      }
+      payoutTimers = [
+        setTimeout(() => playEffect("stamp"), reducedMotion.matches ? 0 : 135),
+        setTimeout(() => {
+          lamp.hidden = false;
+          message.innerHTML = ph("ただいまの競走は、|審議です。");
+        }, 1600),
+        setTimeout(() => {
+          lamp.textContent = "確定";
+          lamp.classList.add("decided");
+          message.innerHTML = ph("主催者の判断により、|あきちゃんの馬券は、|すべて的中とします。");
+        }, 3800),
+        setTimeout(reveal, 5300)
+      ];
+    }
+
+    function screenHash(view) {
+      if (view === "certificate") return "q2";
+      if (view === "accepted") return "q3";
+      return view;
+    }
+
+    function hashRoute() {
+      const hash = location.hash.slice(1).toLowerCase();
+      return hashes.includes(hash) ? hash : null;
+    }
+
+    function recordRoute(method, view, depth, previous = null) {
+      history[method]({ sid: session.sid, view, depth, previous }, "", `#${screenHash(view)}`);
+    }
+
+
+    function render(view, { focus = true, lock = true, unlock = false, animatePayout = false, fromHistory = false } = {}) {
+      const saved = fromHistory && view === "race" && suspendedRace?.bet === session.bet &&
+        suspendedRace.entry === history.state?.depth ? suspendedRace.run : null;
+      leaveRace(fromHistory && view !== "race");
+      if (saved || view === "race") suspendedRace = null;
+      if (unlock && session.sound && !soundContext) primeSound();
+      clearTimeout(transitionTimer);
+      clearTimeout(foilTimer);
+      foil.replaceChildren();
+      questionCycle?.abort();
+      clearErrors();
+      questionCycle = new AbortController();
+      releasePress = null;
+      trickBusy = false;
+      acceptAfter = 0;
+      busy = false;
+      returning = false;
+      route = session.route = view;
+      if (questionStats[view]) session.stats[questionStats[view]] = 0;
+      save();
+
+      back.hidden = view === "cover" || view === "race";
+      document.documentElement.classList.toggle("race-live", view === "race");
+      document.body.classList.remove("bet-ready");
+      setScene(view);
+      syncSnow();
+      if (saved) app.replaceChildren(saved.stage);
+      else {
+        const screenClass = {
+          cover: "portrait-screen", q1: "portrait-screen question", q2: "portrait-screen question",
+          certificate: "portrait-screen centered", q3: "portrait-screen question", accepted: "portrait-screen",
+          prelude: "portrait-screen"
+        }[view];
+        app.innerHTML = `<section class="${view === "race" ? "" : "screen "}${view} ${screenClass || ""}" aria-labelledby="screen-title">${renderRoute[view]()}</section>`;
+      }
+      window.scrollTo(0, 0);
+      if (focus) document.getElementById("screen-title").focus({ preventScroll: true });
+      if (session.opened) prefetchVideo();
+      if (view === "bet") prefetchAudio();
+      if (view === "race") {
+        startRace(saved);
+        race.entry = history.state?.depth;
+      }
+      paintSound();
+      syncMusic();
+      if (view === "certificate") playEffect("stamp");
+      if (view === "payout") startPayout(animatePayout);
+      if (view === "result") {
+        paintNotification();
+        celebrate();
+        playEffect("sleigh");
+      }
+      availableAt = lock ? performance.now() + 300 : 0;
+    }
+
+    function allowedRoute(view) {
+      return ["race", "payout", "result"].includes(view) && !selected() ? "bet" : view;
+    }
+
+    function go(view, options) {
+      recordRoute("pushState", view, (history.state?.depth || 0) + 1, route);
+      render(view, options);
+    }
+
+    function goBack() {
+      if (route === "cover" || returning) return;
+      if (route === "race") {
+        pauseRace();
+        stopSound();
+      }
+      const entry = history.state;
+      if (route === "race" && (entry?.previous !== "bet" || !entry.depth)) {
+        recordRoute("replaceState", "bet", entry?.depth || 0);
+        render("bet");
+      } else if (entry?.depth > 0) {
+        returning = true;
+        history.back();
+      } else {
+        const previous = routeOrder[routeOrder.indexOf(route) - 1];
+        recordRoute("replaceState", previous, 0);
+        render(previous);
+      }
+    }
+
+    function syncHistory(event) {
+      const entry = event.state;
+      const hash = hashRoute() || "cover";
+      const ownEntry = entry?.sid === session.sid && routeOrder.includes(entry.view) && screenHash(entry.view) === hash;
+      const next = allowedRoute(ownEntry ? entry.view : entry?.sid && entry.sid !== session.sid ? "cover" : hash);
+      if (!ownEntry || next !== entry.view) recordRoute("replaceState", next, 0);
+      render(next, { fromHistory: true });
+    }
+
+    function restore() {
+      history.scrollRestoration = "manual";
+      const entry = history.state;
+      const hash = hashRoute();
+      if (entry?.sid === session.sid && routeOrder.includes(entry.view) && screenHash(entry.view) === hash) {
+        const view = allowedRoute(entry.view);
+        if (view !== entry.view) recordRoute("replaceState", view, 0);
+        render(view, { focus: false, lock: false });
+        return;
+      }
+
+      const view = allowedRoute(hash && screenHash(session.route) !== hash ? hash : session.route);
+      const path = routeOrder.slice(0, routeOrder.indexOf(view) + 1);
+      path.forEach((step, index) => recordRoute(index ? "pushState" : "replaceState", step, index, path[index - 1]));
+      render(view, { focus: false, lock: false });
+    }
+
+
+    const notificationText = {
+      sending: "届けています…",
+      success: "ちゃんと届いたよ。",
+      failure: "うまく届かなかったみたい。|下のボタンで教えて🥺"
+    };
+    const retryDelays = [2000, 5000];
+    const activeJobs = new Set();
+
+    function paintNotification() {
+      if (!CONFIG.notifyUrl || route !== "result") return;
+      const job = session.jobs.find(item => item.submission === session.submissions && item.payload.event === "chosen");
+      if (!job) return;
+      const status = document.getElementById("notification");
+      status.dataset.status = job.status;
+      status.innerHTML = ph(notificationText[job.status]);
+    }
+
+    function queueNotification(event, details = {}) {
+      if (!CONFIG.notifyUrl) return null;
+      const job = {
+        payload: { event, at: new Date().toISOString(), sid: session.sid, ...details },
+        submission: session.submissions,
+        attempt: 0,
+        nextAt: Date.now(),
+        status: "sending"
+      };
+      session.jobs.push(job);
+      return job;
+    }
+
+    async function deliver(job) {
+      if (!job || activeJobs.has(job) || job.status !== "sending") return;
+      activeJobs.add(job);
+      const owner = session;
+      const delay = job.nextAt - Date.now();
+      if (delay > 0) await new Promise(resolve => setTimeout(resolve, delay));
+      if (session !== owner) {
+        activeJobs.delete(job);
+        return;
+      }
+      const request = new AbortController();
+      const timeout = setTimeout(() => request.abort(), 9000);
+      let ok = false;
+      try {
+        const response = await fetch(CONFIG.notifyUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(job.payload),
+          keepalive: true,
+          signal: request.signal
+        });
+        ok = (await response.json()).ok === true;
+      } catch {
+        // 通信が途切れた場合も、同じ内容で再試行する。
+      } finally {
+        clearTimeout(timeout);
+        activeJobs.delete(job);
+      }
+      if (session !== owner) return;
+      if (ok) {
+        job.status = "success";
+      } else if (job.attempt < retryDelays.length) {
+        job.nextAt = Date.now() + retryDelays[job.attempt];
+        job.attempt += 1;
+      } else {
+        job.status = "failure";
+      }
+      save();
+      paintNotification();
+      if (job.status === "sending") deliver(job);
+    }
+
+
+    const questionStats = { q1: "kirai", q2: "ayashii", q3: "santaNo" };
+    let questionCycle;
+    let trickBusy = false;
+    let acceptAfter = 0;
+    let releasePress;
+
+    function react(text) {
+      app.querySelector(".reaction").innerHTML = emoji(text);
+    }
+
+    function countTrick(text) {
+      session.stats[questionStats[route]] += 1;
+      save();
+      react(text);
+    }
+
+    function wait(milliseconds, signal) {
+      return new Promise(resolve => {
+        if (signal.aborted) {
+          resolve(false);
+          return;
+        }
+        const cancel = () => {
+          clearTimeout(timer);
+          resolve(false);
+        };
+        const timer = setTimeout(() => {
+          signal.removeEventListener("abort", cancel);
+          resolve(true);
+        }, milliseconds);
+        signal.addEventListener("abort", cancel, { once: true });
+      });
+    }
+
+    function motion(element, frames, duration, options = {}) {
+      if (reducedMotion.matches) return null;
+      return element.animate(frames, { duration, easing, ...options });
+    }
+
+    function shake(element, duration) {
+      motion(element, [
+        { transform: "translateX(0)" }, { transform: "translateX(-3px)" },
+        { transform: "translateX(3px)" }, { transform: "translateX(-2px)" }, { transform: "translateX(0)" }
+      ], duration);
+    }
+
+    async function trick(button, play) {
+      if (trickBusy) return;
+      const { signal } = questionCycle;
+      const actions = app.querySelector(".actions");
+      const restoreFocus = document.activeElement === button;
+      trickBusy = actions.inert = true;
+      try {
+        await play(signal);
+      } finally {
+        if (!signal.aborted) {
+          trickBusy = actions.inert = false;
+          acceptAfter = performance.now() + 400;
+          if (restoreFocus || errors.hidden && document.activeElement === document.body) {
+            (button.isConnected ? button : actions.querySelector('[data-action]'))?.focus({ preventScroll: true });
+          }
+        }
+      }
+    }
+
+    function playError() {
+      if (effects.get("sleigh")?.buffer) playEffect("sleigh");
+      else {
+        tone(660, .15, .06);
+        tone(880, .18, .04, .08);
+      }
+    }
+
+    async function errorWindows(copy, label, count, signal) {
+      const stack = errors.firstElementChild;
+      errors.hidden = false;
+      app.inert = nav.inert = true;
+      try {
+        for (let index = 0; index < count; index += 1) {
+          if (index && !reducedMotion.matches && !await wait(120, signal)) return;
+          if (signal.aborted) return;
+          if (stack.lastElementChild) stack.lastElementChild.inert = true;
+          stack.insertAdjacentHTML("beforeend", `<section class="error-window glass" role="alertdialog"
+            aria-modal="true" aria-labelledby="error-title-${index}" aria-describedby="error-copy-${index}" style="--offset:${(index - (count - 1) / 2) * 9}px">
+              <p class="error-title fine" id="error-title-${index}"><span aria-hidden="true">!</span>エラー</p>
+              <p class="error-copy" id="error-copy-${index}">${copy}</p>
+              <button class="action" type="button">${label}</button>
+            </section>`);
+          const close = stack.lastElementChild.querySelector("button");
+          if (index < count - 1) close.setAttribute("aria-disabled", "true");
+          close.focus({ preventScroll: true });
+          playError();
+        }
+        while (stack.lastElementChild && !signal.aborted) {
+          const dialog = stack.lastElementChild;
+          dialog.inert = false;
+          const close = dialog.querySelector("button");
+          close.removeAttribute("aria-disabled");
+          close.focus({ preventScroll: true });
+          await new Promise(resolve => {
+            const done = () => {
+              signal.removeEventListener("abort", done);
+              resolve();
+            };
+            close.addEventListener("click", done, { once: true, signal });
+            signal.addEventListener("abort", done, { once: true });
+          });
+          dialog.remove();
+        }
+      } finally {
+        if (!signal.aborted) clearErrors();
+      }
+    }
+
+    function clearErrors() {
+      errors.hidden = true;
+      errors.firstElementChild.replaceChildren();
+      app.inert = nav.inert = false;
+    }
+
+    errors.addEventListener("keydown", event => {
+      if (event.key === "Tab") {
+        event.preventDefault();
+        errors.querySelector(".error-window:last-child button")?.focus({ preventScroll: true });
+      }
+    });
+
+    function tease(button) {
+      if (session.stats.kirai) {
+        if (performance.now() >= acceptAfter) answerFirst("きらいじゃない", "つまり、好きってことね🥰", 1700);
+        return;
+      }
+      trick(button, async signal => {
+        countTrick("打ち間違いかな？直しといたよ");
+        const label = button.firstElementChild;
+        const previous = label.textContent;
+        const next = "きらいじゃない";
+        if (!reducedMotion.matches) {
+          button.classList.add("typing");
+          for (let index = previous.length - 1; index >= 0; index -= 1) {
+            if (!await wait(250 / previous.length, signal)) return;
+            label.textContent = previous.slice(0, index);
+          }
+          for (let index = 1; index <= next.length; index += 1) {
+            if (!await wait(450 / next.length, signal)) return;
+            label.textContent = next.slice(0, index);
+          }
+          button.classList.remove("typing");
+        }
+        label.textContent = next;
+      });
+    }
+
+    function flightTarget(button) {
+      const screen = app.firstElementChild.getBoundingClientRect();
+      const bounds = button.getBoundingClientRect();
+      const view = window.visualViewport;
+      const bottom = Math.min(screen.bottom, (view?.offsetTop || 0) + (view?.height || innerHeight)) - bounds.height - 8;
+      const top = Math.max(screen.top + 44, view?.offsetTop || 0);
+      const left = screen.left + 8;
+      const right = screen.right - bounds.width - 8;
+      const avoid = [...app.querySelectorAll(".question > :not(.question-footer), [data-action=trust], .reaction")]
+        .map(element => element.getBoundingClientRect());
+      const candidates = [];
+      for (const x of [left, (left + right) / 2, right]) {
+        for (let y = top; y <= bottom; y += 12) {
+          if (Math.abs(y - bounds.top) < 75) continue;
+          if (avoid.some(rect => x < rect.right + 5 && x + bounds.width > rect.left - 5 &&
+              y < rect.bottom + 5 && y + bounds.height > rect.top - 5)) continue;
+          candidates.push({ x: x - bounds.left, y: y - bounds.top });
+        }
+      }
+      return candidates[Math.floor(Math.random() * candidates.length)] ||
+        { x: 0, y: app.querySelector("[data-action=trust]").getBoundingClientRect().top - bounds.top - bounds.height - 10 };
+    }
+
+    function resetSuspectButtons() {
+      app.querySelector(".question-footer .actions").innerHTML = action("信じてる", "trust") + suspectChoice();
+    }
+
+    function suspect(button) {
+      const next = session.stats.ayashii + 1;
+      if (next === 11) {
+        trust();
+        return;
+      }
+      if (next === 7 || next === 8) return;
+      trick(button, async signal => {
+        const choice = button.parentElement;
+        countTrick(escapeNotes[next]);
+        switch (next) {
+          case 1: {
+            const target = flightTarget(button);
+            const end = `translate(${target.x}px, ${target.y}px)`;
+            motion(button, [{ transform: "none" }, { transform: end }], 290);
+            button.style.transform = end;
+            if (!reducedMotion.matches) await wait(290, signal);
+            break;
+          }
+          case 2: {
+            const yes = app.querySelector("[data-action=trust]");
+            const before = [button.getBoundingClientRect(), yes.getBoundingClientRect()];
+            button.style.transform = "";
+            yes.before(choice);
+            [button, yes].forEach((option, index) => {
+              const after = option.getBoundingClientRect();
+              motion(option, [
+                { transform: `translate(${before[index].left - after.left}px, ${before[index].top - after.top}px)` },
+                { transform: "none" }
+              ], 300);
+            });
+            if (!reducedMotion.matches) await wait(300, signal);
+            break;
+          }
+          case 3: {
+            if (reducedMotion.matches) button.style.transform = "scale(.12)";
+            else motion(button, [{ transform: "none" }, { transform: "scale(.12)" }], 250, { fill: "forwards" });
+            if (!await wait(1400, signal)) return;
+            button.style.transform = "";
+            button.getAnimations().forEach(animation => animation.cancel());
+            motion(button, [{ transform: "scale(.12)" }, { transform: "none" }], 230);
+            if (!reducedMotion.matches) await wait(230, signal);
+            break;
+          }
+          case 4: {
+            const position = Math.floor(Math.random() * 6);
+            const group = document.createElement("div");
+            group.className = "split";
+            group.innerHTML = Array.from({ length: 6 }, (_, index) =>
+              index === position ? action("怪しいぞ☺️", "suspect") : action("信じてる", "trust")).join("");
+            choice.replaceWith(group);
+            motion(group, [{ opacity: 0, transform: "scale(.93)" }, { opacity: 1, transform: "none" }], 200);
+            if (!reducedMotion.matches) await wait(200, signal);
+            break;
+          }
+          case 5:
+            await errorWindows("「怪しいぞ」は、現在ご利用いただけません。", "閉じる", 3, signal);
+            if (!signal.aborted) resetSuspectButtons();
+            break;
+          case 6: {
+            button.style.transformOrigin = "top left";
+            if (!reducedMotion.matches) {
+              motion(button, [
+                { transform: "none" }, { transform: "rotate(70deg)", offset: .37 },
+                { transform: "translateY(100svh) rotate(70deg)" }
+              ], 820, { fill: "forwards" });
+              if (!await wait(1200, signal)) return;
+            }
+            choice.innerHTML = action("怪しいぞ☺️", "suspect");
+            const replacement = choice.firstElementChild;
+            motion(replacement, [{ transform: "translateY(-90svh)" }, { transform: "none" }], 320);
+            if (reducedMotion.matches || await wait(320, signal)) replacement.firstElementChild.textContent = "長押しで送信";
+            break;
+          }
+          case 9: {
+            choice.insertAdjacentHTML("beforeend", '<span class="snow-cap" aria-hidden="true"></span>');
+            const cap = choice.lastElementChild;
+            if (reducedMotion.matches) {
+              if (await wait(1800, signal)) cap.remove();
+              return;
+            }
+            motion(cap, [{ transform: "translateY(-55svh)" }, { transform: "none" }], 270);
+            if (!await wait(270, signal)) return;
+            motion(cap, [{ transformOrigin: "bottom", scale: "1" }, { transformOrigin: "bottom", scale: "1 0", opacity: 0 }], 1800, { fill: "forwards" });
+            if (await wait(1800, signal)) cap.remove();
+            break;
+          }
+          case 10:
+            button.firstElementChild.textContent = "信じてる";
+            button.dataset.action = "trust";
+            break;
+        }
+      });
+    }
+
+    function holdSuspect(button, signal) {
+      const finish = () => {
+        releasePress = null;
+        trick(button, async current => {
+          countTrick(escapeNotes[7]);
+          button.firstElementChild.textContent = "通信が混み合っています";
+          if (await wait(1200, current)) {
+            button.querySelector(".hold-ring")?.remove();
+            button.firstElementChild.innerHTML = emoji("怪しいぞ☺️");
+          }
+        });
+      };
+      if (reducedMotion.matches) {
+        finish();
+        return;
+      }
+      const yes = app.querySelector("[data-action=trust]");
+      yes.inert = true;
+      button.insertAdjacentHTML("beforeend", `<svg class="hold-ring" aria-hidden="true">
+        <rect x="1" y="1" width="99%" height="95%" rx="26" pathLength="100"/></svg>`);
+      const ring = button.lastElementChild;
+      const gauge = ring.firstElementChild.animate([{ strokeDashoffset: 100 }, { strokeDashoffset: 1 }],
+        { duration: 1150, easing: "linear", fill: "forwards" });
+      const timer = setTimeout(() => {
+        signal.removeEventListener("abort", abort);
+        finish();
+        yes.inert = false;
+      }, 1150);
+      const abort = () => {
+        clearTimeout(timer);
+        gauge.cancel();
+        ring.remove();
+        yes.inert = false;
+        releasePress = null;
+      };
+      signal.addEventListener("abort", abort, { once: true });
+      releasePress = () => {
+        signal.removeEventListener("abort", abort);
+        abort();
+        react("長押ししてね");
+      };
+    }
+
+    function disguiseSuspect(button, signal) {
+      trick(button, async current => {
+        countTrick(escapeNotes[8]);
+        button.firstElementChild.textContent = "信じてる";
+        if (reducedMotion.matches) await wait(420, current);
+        else await new Promise(resolve => {
+          releasePress = () => {
+            signal.removeEventListener("abort", releasePress);
+            releasePress = null;
+            resolve();
+          };
+          signal.addEventListener("abort", releasePress, { once: true });
+        });
+        if (!current.aborted) button.firstElementChild.innerHTML = emoji("怪しいぞ☺️");
+      });
+    }
+
+    function santaNo(button) {
+      const next = session.stats.santaNo + 1;
+      trick(button, async signal => {
+        const label = button.firstElementChild;
+        const choice = button.parentElement;
+        switch (next) {
+          case 1: {
+            countTrick("「いいえ」、凍っちゃった");
+            const ice = document.createElement("span");
+            ice.className = "ice";
+            ice.setAttribute("aria-hidden", "true");
+            // The ice is the only pointer target while the buttons are inert.
+            choice.append(ice);
+            app.querySelector(".actions").inert = false;
+            [...app.querySelectorAll(".actions button")].forEach(option => { option.inert = true; });
+            ice.addEventListener("pointerdown", () => shake(choice, 200));
+            motion(ice, [{ opacity: 1, offset: 0 }, { opacity: 1, offset: .72 }, { opacity: 0 }], 2400, { fill: "forwards" });
+            if (!await wait(2400, signal)) return;
+            ice.remove();
+            app.querySelectorAll(".actions button").forEach(option => { option.inert = false; });
+            break;
+          }
+          case 2: {
+            countTrick("あ、トナカイ");
+            choice.insertAdjacentHTML("beforeend", '<img class="reindeer-carry" src="img/h4.webp" width="360" height="360" decoding="async" alt="">');
+            const deer = choice.lastElementChild;
+            const right = app.firstElementChild.clientWidth;
+            if (reducedMotion.matches) {
+              button.style.visibility = "hidden";
+              if (!await wait(900, signal)) return;
+            } else {
+              motion(deer, [{ transform: `translateX(${right}px)` }, { transform: "none", offset: .34 }, { transform: "none", offset: .52 },
+                { transform: `translateX(-${right + 90}px)` }], 1600, { fill: "forwards" });
+              motion(button, [{ transform: "none" }, { transform: "none", offset: .52 },
+                { transform: `translateX(-${right + 90}px)` }], 1600, { fill: "forwards" });
+              if (!await wait(1600, signal)) return;
+            }
+            deer.remove();
+            react("「いいえ」、持ってかれちゃった");
+            if (!await wait(1300, signal)) return;
+            button.getAnimations().forEach(animation => animation.cancel());
+            button.style.visibility = "";
+            motion(button, [{ opacity: 0 }, { opacity: 1 }], 250);
+            react("……返してくれた");
+            break;
+          }
+          default: {
+            countTrick("では、抽選で決めます");
+            if (!reducedMotion.matches) {
+              label.className = "slot-window";
+              label.innerHTML = '<span class="slot-strip" aria-hidden="true"><span>いいえ</span><span>はい</span><span>もちろん</span><span>よろこんで</span><span>いいえ</span><span>はい</span><span>もちろん</span><span>はい</span></span>';
+              button.setAttribute("aria-label", "抽選中");
+              motion(label.firstElementChild, [{ transform: "none" }, { transform: "translateY(-196px)" }],
+                1500, { fill: "forwards", easing: "cubic-bezier(.12,.7,.2,1)" });
+              if (!await wait(1700, signal)) return;
+            }
+            label.className = "";
+            label.textContent = "はい";
+            button.removeAttribute("aria-label");
+            button.dataset.action = "yes";
+            react("抽選の結果、「はい」に決まりました🎅");
+            break;
+          }
+        }
+      });
+    }
+
+    function enter() {
+      busy = true;
+      prefetchVideo();
+      requestPhoto(coursePhoto);
+      requestPhoto(winnerPhoto);
+      if (!session.opened) {
+        session.opened = true;
+        const job = queueNotification("opened");
+        save();
+        deliver(job);
+      }
+      playEffect("sleigh");
+      transitionTimer = setTimeout(() => go("q1"), reducedMotion.matches ? 0 : 320);
+    }
+
+    function answerFirst(choice, reaction, pause = 1000) {
+      busy = true;
+      session.q1 = choice;
+      save();
+      react(reaction);
+      transitionTimer = setTimeout(() => go("q2"), pause);
+    }
+
+    function trust() {
+      session.q2 = "信じてる";
+      go("certificate");
+    }
+
+    function startBet() {
+      const horse = horseById(session.pick);
+      if (!horse) return;
+      let job;
+      if (session.bet !== horse.id) {
+        const resend = session.submissions > 0;
+        session.bet = horse.id;
+        session.submissions += 1;
+        job = queueNotification("chosen", {
+          category: horse.name, hint: "", resend, stats: { ...session.stats },
+          q1: session.q1 || "好き", ua: navigator.userAgent
+        });
+      }
+      unlockVideo();
+      go("race", { unlock: true });
+      deliver(job);
+    }
+
+    function restart() {
+      try { sessionStorage.removeItem(storageKey); } catch {}
+      setSound(false);
+      suspendedRace = null;
+      session = newSession();
+      recordRoute("replaceState", "cover", 0);
+      render("cover");
+    }
+
+    const commands = {
+      open: enter,
+      like() { answerFirst("好き", "知ってる🥰"); },
+      love() { answerFirst("大好き", "俺も大好きだよ❤️"); },
+      tease,
+      trust,
+      yes() {
+        session.q3 = "はい";
+        go("accepted");
+      },
+      no: santaNo,
+      suspect,
+      next() { go({ certificate: "q3", accepted: "prelude", prelude: "bet" }[route]); },
+      pickHorse(button) {
+        session.pick = button.dataset.horse;
+        save();
+        paintBet();
+        playEffect("stamp");
+
+      },
+      betSound(button) { setSound(button.dataset.sound === "on"); },
+      toggleSound() { setSound(!session.sound); },
+      startBet,
+      skipRace() { if (session.seenRace) settleRace(true); },
+      takePrize() { go("result"); },
+      replay() {
+        unlockVideo();
+        go("race", { unlock: true });
+      },
+      restart
+    };
+
+
+    let pressPointer;
+    let pressKey;
+    let suppressPointerClick = false;
+
+    function ready() {
+      return !busy && !returning && !trickBusy && !releasePress && performance.now() >= availableAt;
+    }
+
+    function pressSuspect(button) {
+      const count = session.stats.ayashii;
+      if (count === 0) suspect(button);
+      if (count === 6) holdSuspect(button, questionCycle.signal);
+      if (count === 7) disguiseSuspect(button, questionCycle.signal);
+    }
+
+    document.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      if (pressPointer != null) return;
+      suppressPointerClick = false;
+      const button = event.target.closest('[data-action="suspect"]');
+      if (!button || !ready() || ![0, 6, 7].includes(session.stats.ayashii)) return;
+      pressPointer = event.pointerId;
+      suppressPointerClick = true;
+      event.preventDefault();
+      pressSuspect(button);
+    });
+
+    for (const type of ["pointerup", "pointercancel"]) {
+      document.addEventListener(type, event => {
+        if (event.pointerId !== pressPointer) return;
+        pressPointer = null;
+        releasePress?.();
+      });
+    }
+
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const button = event.target.closest('[data-action="suspect"]');
+      if (event.key === pressKey || (button && [0, 6, 7].includes(session.stats.ayashii))) {
+        event.preventDefault();
+        if (!pressKey && !event.repeat && button && ready()) {
+          pressKey = event.key;
+          pressSuspect(button);
+        }
+      }
+    });
+
+    document.addEventListener("keyup", event => {
+      if (pressKey !== event.key) return;
+      event.preventDefault();
+      pressKey = null;
+      releasePress?.();
+    });
+
+    window.addEventListener("blur", () => {
+      pressPointer = pressKey = null;
+      releasePress?.();
+    });
+
+    document.addEventListener("click", event => {
+      if (suppressPointerClick && event.detail > 0 && !event.target.closest(".errors")) {
+        suppressPointerClick = false;
+        event.preventDefault();
+        return;
+      }
+      const button = event.target.closest("button[data-action]");
+      if (!button || !ready()) return;
+      const command = button.dataset.action;
+      if (["like", "love", "trust", "yes"].includes(command) && performance.now() < acceptAfter) return;
+      if (command === "suspect" && [6, 7].includes(session.stats.ayashii)) {
+        if (event.detail === 0) {
+          if (session.stats.ayashii === 6 && !reducedMotion.matches) react("長押ししてね");
+          else {
+            pressSuspect(button);
+            if (session.stats.ayashii === 8) releasePress?.();
+          }
+        }
+        return;
+      }
+      commands[command](button);
+    });
+
+    back.addEventListener("click", () => {
+      if (performance.now() >= availableAt) goBack();
+    });
+    window.addEventListener("popstate", syncHistory);
+    document.addEventListener("click", event => {
+      if (session.sound && soundContext?.state !== "running" &&
+          !event.target.closest('[data-action="toggleSound"]')) primeSound();
+    }, true);
+
+    function pausePlayback() {
+      pauseRace();
+      for (const track of music.values()) {
+        track.element.pause();
+        if (session.sound && track.retiringAt != null) clearTimeout(track.stopTimer);
+      }
+      soundContext?.suspend().catch(() => {});
+    }
+
+    function resumePlayback() {
+      if (session.sound) {
+        soundContext?.resume().catch(() => {});
+        syncMusic();
+        for (const track of music.values()) {
+          if (track.playing && track.retiringAt != null) {
+            playMusic(track);
+            scheduleMusicStop(track);
+          }
+        }
+      }
+      resumeRace();
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) pausePlayback();
+      else resumePlayback();
+    });
+    window.addEventListener("pagehide", pausePlayback);
+    window.addEventListener("pageshow", event => {
+      if (event.persisted && !document.hidden) resumePlayback();
+    });
+    function startGate() {
+      const frame = document.getElementById("frame");
+      const dots = gate.querySelector(".gate-dots");
+      const note = gate.querySelector(".gate-note");
+      const misses = ["ちがうよ🥺", "それ、誰との記念日？🥺", "付き合った日を、月と日の 4 けたで"];
+      let code = "";
+      let missed = 0;
+      let checking = false;
+
+      function paint() {
+        [...dots.children].forEach((dot, index) => dot.classList.toggle("on", index < code.length));
+        dots.setAttribute("aria-label", `入力 ${code.length} けた`);
+      }
+
+      async function matches(text) {
+        try {
+          const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`akichan-cup:${text}`));
+          return Array.from(new Uint8Array(bytes), part => part.toString(16).padStart(2, "0")).join("") === gateDigest;
+        } catch {
+          return false;
+        }
+      }
+
+      async function press(key) {
+        if (checking) return;
+        if (key === "delete") code = code.slice(0, -1);
+        else if (code.length < 4) code += key;
+        paint();
+        if (code.length < 4) return;
+        checking = true;
+        if (await matches(code)) {
+          try { sessionStorage.setItem(gateKey, "1"); } catch {}
+          gate.classList.add("solved");
+          note.innerHTML = emoji("正解🥰");
+          vibrate(13);
+          setTimeout(() => {
+            gate.classList.add("open");
+            frame.inert = false;
+            document.removeEventListener("keydown", type);
+            document.getElementById("screen-title")?.focus({ preventScroll: true });
+            setTimeout(() => { gate.hidden = true; }, 650);
+          }, reducedMotion.matches ? 300 : 800);
+          return;
+        }
+        note.innerHTML = emoji(misses[Math.min(missed, misses.length - 1)]);
+        missed += 1;
+        vibrate(27);
+        if (!reducedMotion.matches) shake(dots, 300);
+        setTimeout(() => {
+          code = "";
+          paint();
+          checking = false;
+        }, 450);
+      }
+
+      function type(event) {
+        if (/^[0-9]$/.test(event.key)) press(event.key);
+        else if (event.key === "Backspace") press("delete");
+      }
+
+      gate.querySelector("#gate-title").textContent = `${CONFIG.name}専用です`;
+      gate.hidden = false;
+      frame.inert = true;
+      gate.addEventListener("click", event => {
+        const key = event.target.closest("[data-key]");
+        if (key) press(key.dataset.key);
+      });
+      document.addEventListener("keydown", type);
+      gate.querySelector("#gate-title").focus({ preventScroll: true });
+    }
+
+    loadAudioManifest();
+    restore();
+    if (!gatePassed()) startGate();
+    if (CONFIG.notifyUrl) session.jobs.forEach(deliver);
+
+  </script>
+</body>
+</html>
