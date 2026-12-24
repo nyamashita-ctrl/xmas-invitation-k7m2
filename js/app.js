@@ -1823,6 +1823,17 @@
   const weekOf = date => Math.floor((dayOf(date).getTime() / 86400000 + 3) / 7);
   const webLink = url => (/^https:\/\//.test(url || "") ? String(url) : "");
 
+  /* 申請を受け付けない期間 */
+  let blocked = C.reserveBlocked || [];
+  const takeBlocked = list => { if (Array.isArray(list)) blocked = list.filter(span => span && DAY.test(span.from) && DAY.test(span.to)); };
+  const isBlocked = date => blocked.some(span => date >= span.from && date <= span.to);
+  /* 日付の入力欄で選べる最初の日（明後日から。受け付けない期間なら、その明け） */
+  function firstDay() {
+    let days = 2;
+    while (days < 90 && isBlocked(dayFromNow(days))) days++;
+    return dayFromNow(days);
+  }
+
   async function callReserve(query, body) {
     const request = new AbortController();
     const timeout = setTimeout(() => request.abort(), C.time.reserveWait);
@@ -1833,7 +1844,8 @@
         body: JSON.stringify(body)
       }));
       const data = await response.json();
-      if (!data || data.ok !== true) throw new Error("reserve");
+      if (data) takeBlocked(data.blocked);
+      if (!data || data.ok !== true) throw new Error(data && data.error === "blocked" ? "blocked" : "reserve");
       return data;
     } finally {
       clearTimeout(timeout);
@@ -1846,7 +1858,7 @@
     if (!Array.isArray(data.dates)) throw new Error("dates");
     const today = dayFromNow(0);
     const dates = data.dates
-      .filter(item => item && DAY.test(item.date) && item.date >= today)
+      .filter(item => item && DAY.test(item.date) && item.date >= today && !isBlocked(item.date))
       .map(item => ({ date: item.date, shops: (item.shops || []).filter(shop => shop && shop.key && shop.name) }))
       .filter(item => item.shops.length)
       .sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -1869,6 +1881,7 @@
     let failed = false;          // 候補日が読めなかった（日付の入力欄を出す）
     let day = null, shop = null;
     let sending = false, missed = false;
+    let refused = null;          // 受け口が、受け付けない期間として断った日
 
     const say = (text, cls) => `<p class="apply-say ${cls || ""}">${ph(text)}</p>`;
     const nowHTML = () => `<p class="apply-now"><b>${esc(t.applied)}</b><span class="ph">${esc(longDay(applied.date))}</span>${applied.shopName ? `<span class="ph">${esc(applied.shopName)}</span>` : ""}</p>`;
@@ -1896,11 +1909,14 @@
       if (failed) {
         state("free");
         body.innerHTML = `${now}${say(t.failed)}${say(t.lead, "lead")}
-          <input class="apply-date" type="date" min="${dayFromNow(2)}" value="${day || ""}" aria-label="${esc(t.title)}">
+          <input class="apply-date" type="date" min="${firstDay()}" value="${day || ""}" aria-label="${esc(t.title)}">
           ${sendHTML()}${say(t.none, "small")}`;
         const input = $(".apply-date", body);
         ["input", "change"].forEach(type => input.addEventListener(type, () => {
-          day = DAY.test(input.value) && input.value >= input.min ? input.value : null;
+          const away = DAY.test(input.value) && (isBlocked(input.value) || input.value === refused);
+          day = DAY.test(input.value) && input.value >= input.min && !away ? input.value : null;
+          $(".apply-miss", body).innerHTML = away ? ph(t.away) : "";
+          if (away) keepInView($(".apply-send", body));
           paint();
         }));
       } else if (!offer) {
@@ -1950,7 +1966,7 @@
       $$("button.apply-shop", body).forEach(node => node.setAttribute("aria-pressed", String(!!item && !!shop && item.shops[node.dataset.at].key === shop.key)));
       const send = $(".apply-send", body);
       if (!send) return;
-      send.disabled = sending || !day || (!failed && !shop);
+      send.disabled = sending || !day || day === refused || (!failed && !shop);
       send.classList.toggle("sending", sending);
       $$("button.apply-day, button.apply-shop, .apply-date", body).forEach(node => { node.disabled = sending; });
     }
@@ -1984,7 +2000,7 @@
     }
 
     async function send() {
-      if (sending || !day || (!failed && !shop)) return;
+      if (sending || !day || day === refused || (!failed && !shop)) return;
       sending = true;
       missed = false;
       $(".apply-miss", body).textContent = "";
@@ -1995,6 +2011,7 @@
         await callReserve("", { type: "pick", date: next.date, shop: next.shop, shopName: next.shopName, free });
       } catch (e) {
         missed = true;
+        if (e.message === "blocked") refused = next.date;
       }
       sending = false;
       if (!missed) {
@@ -2003,8 +2020,9 @@
       }
       if (!ctx.alive) return;
       if (missed) {
-        $(".apply-miss", body).textContent = t.sendFailed;
-        $(".apply-send", body).textContent = t.retry;
+        const away = refused === next.date;
+        $(".apply-miss", body).innerHTML = away ? ph(t.away) : esc(t.sendFailed);
+        $(".apply-send", body).textContent = away ? t.send : t.retry;
         paint();
         keepInView($(".apply-send", body));
         return;
@@ -2017,7 +2035,7 @@
     }
 
     onAct(box, {
-      applyDay(node) { if (sending) return; day = node.dataset.date; drawShops(); paint(); keepInView($(".apply-send", body)); },
+      applyDay(node) { if (sending) return; day = node.dataset.date; if (refused) $(".apply-miss", body).textContent = ""; drawShops(); paint(); keepInView($(".apply-send", body)); },
       applyShop(node) { if (sending) return; shop = offer.dates.find(entry => entry.date === day).shops[node.dataset.at]; paint(); },
       applySend: send,
       applyChange() { missed = false; day = shop = null; if (offer && offer.dates.length) draw(); else load(); keepInView(box); }
